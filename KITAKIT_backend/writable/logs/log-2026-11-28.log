@@ -1,0 +1,47 @@
+ERROR - 2026-11-28 09:41:38 --> Error connecting to the database: mysqli_sql_exception: Access denied for user ''@'localhost' (using password: NO) in C:\laragon\www\KITAKIT_backend\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 C:\laragon\www\KITAKIT_backend\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', '', Object(SensitiveParameterValue), '', 3306, '', 0)
+#1 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(1752): CodeIgniter\Database\BaseConnection->listTables()
+#5 C:\laragon\www\KITAKIT_backend\system\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 C:\laragon\www\KITAKIT_backend\system\Database\MigrationRunner.php(705): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 C:\laragon\www\KITAKIT_backend\system\Commands\Database\MigrateStatus.php(111): CodeIgniter\Database\MigrationRunner->getHistory('')
+#8 C:\laragon\www\KITAKIT_backend\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\MigrateStatus->run(Array)
+#9 C:\laragon\www\KITAKIT_backend\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate:status', Array)
+#10 C:\laragon\www\KITAKIT_backend\system\Boot.php(444): CodeIgniter\CLI\Console->run()
+#11 C:\laragon\www\KITAKIT_backend\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#12 C:\laragon\www\KITAKIT_backend\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#13 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Access denied for user ''@'localhost' (using password: NO) in C:\laragon\www\KITAKIT_backend\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 C:\laragon\www\KITAKIT_backend\system\Database\BaseConnection.php(1752): CodeIgniter\Database\BaseConnection->listTables()
+#4 C:\laragon\www\KITAKIT_backend\system\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 C:\laragon\www\KITAKIT_backend\system\Database\MigrationRunner.php(705): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 C:\laragon\www\KITAKIT_backend\system\Commands\Database\MigrateStatus.php(111): CodeIgniter\Database\MigrationRunner->getHistory('')
+#7 C:\laragon\www\KITAKIT_backend\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\MigrateStatus->run(Array)
+#8 C:\laragon\www\KITAKIT_backend\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate:status', Array)
+#9 C:\laragon\www\KITAKIT_backend\system\Boot.php(444): CodeIgniter\CLI\Console->run()
+#10 C:\laragon\www\KITAKIT_backend\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#11 C:\laragon\www\KITAKIT_backend\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-11-28 09:41:38 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: Access denied for user ''@'localhost' (using password: NO)
+[Method: CLI, Route: migrate:status]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FROM ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(1752): CodeIgniter\Database\BaseConnection->listTables()
+ 4 SYSTEMPATH\Database\MigrationRunner.php(831): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+ 5 SYSTEMPATH\Database\MigrationRunner.php(705): CodeIgniter\Database\MigrationRunner->ensureTable()
+ 6 SYSTEMPATH\Commands\Database\MigrateStatus.php(111): CodeIgniter\Database\MigrationRunner->getHistory('')
+ 7 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\MigrateStatus->run([])
+ 8 SYSTEMPATH\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('migrate:status', [])
+ 9 SYSTEMPATH\Boot.php(444): CodeIgniter\CLI\Console->run()
+10 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+11 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
