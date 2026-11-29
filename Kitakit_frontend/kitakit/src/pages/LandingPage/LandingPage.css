@@ -1,0 +1,2657 @@
+
+/* ==========================================================
+   KITAKIT — PREMIUM CINEMATIC LANDING PAGE
+
+   Design System:
+   Warm Obsidian / Ivory / Signature Orange
+
+   Typography:
+   Inter Variable / Playfair Display
+
+   Features:
+   - Animated metallic background
+   - Cinematic ambient lighting
+   - Floating artwork
+   - Bottom reflection glow
+   - Responsive layout
+   - Reference-inspired typography
+   - Refined hero proportions and artwork balance
+========================================================== */
+
+
+/* ==========================================================
+   01. DESIGN TOKENS & PAGE FOUNDATION
+========================================================== */
+
+.kitakit-page {
+  --landing-background: #100d0a;
+  --landing-surface: #191410;
+
+  --landing-text: #f8efe3;
+  --landing-text-secondary: #e6ddd3;
+  --landing-text-muted: #c8bdb1;
+
+  --landing-orange: #ff6023;
+  --landing-orange-light: #ff7938;
+  --landing-orange-dark: #e94d16;
+
+  --landing-champagne: #f8efe3;
+
+  --landing-border: rgba(255, 255, 255, 0.08);
+
+  --landing-font:
+    "Inter Variable",
+    "Inter",
+    sans-serif;
+
+  --landing-editorial-font:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  --landing-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --landing-transition:
+    280ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--landing-background);
+  color: var(--landing-text);
+
+  font-family: var(--landing-font);
+
+  overflow: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  color-scheme: dark;
+}
+
+.kitakit-page *,
+.kitakit-page *::before,
+.kitakit-page *::after {
+  box-sizing: border-box;
+}
+
+.kitakit-page a {
+  text-decoration: none;
+}
+
+.kitakit-page button,
+.kitakit-page a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kitakit-page ::selection {
+  background: rgba(255, 96, 35, 0.3);
+  color: #fff4e6;
+}
+
+
+/* ==========================================================
+   02. ORIGINAL AMBIENT BACKGROUND
+========================================================== */
+
+.kitakit-page .ambient-light {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 40%,
+      rgba(159, 64, 15, 0.08),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 15% 90%,
+      rgba(105, 40, 12, 0.035),
+      transparent 50%
+    );
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+
+/* ==========================================================
+   03. PREMIUM BACKGROUND CONFIGURATION
+
+   Customize animation intensity here.
+========================================================== */
+
+.kitakit-page .kit-luxury-background {
+  --wave-opacity: 0.58;
+  --ambient-opacity: 0.45;
+
+  --background-base: #100d0a;
+
+  --wave-drift-speed: 24s;
+  --ambient-speed: 12s;
+  --sweep-speed: 18s;
+
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  pointer-events: none;
+  user-select: none;
+
+  isolation: isolate;
+
+  background: transparent;
+
+  z-index: 1;
+}
+
+
+/* ==========================================================
+   04. BREATHING AMBIENT LIGHT
+========================================================== */
+
+.kitakit-page .kit-ambient-glow {
+  position: absolute;
+
+  top: -35%;
+  right: -22%;
+
+  width: 100%;
+  height: 125%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+
+    rgba(255, 96, 35, 0.10) 0%,
+
+    rgba(182, 107, 56, 0.045) 30%,
+
+    rgba(80, 48, 29, 0.015) 48%,
+
+    transparent 72%
+  );
+
+  opacity: var(--ambient-opacity);
+
+  filter: blur(45px);
+
+  z-index: 0;
+
+  animation:
+    kitAmbientBreathing
+    var(--ambient-speed)
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitAmbientBreathing {
+  0%,
+  100% {
+    transform:
+      translate(0, 0)
+      scale(1);
+
+    opacity: calc(var(--ambient-opacity) * 0.65);
+  }
+
+  50% {
+    transform:
+      translate(-25px, 35px)
+      scale(1.13);
+
+    opacity: var(--ambient-opacity);
+  }
+}
+
+
+/* ==========================================================
+   05. SECONDARY AMBIENT LIGHT
+========================================================== */
+
+.kitakit-page .kit-ambient-secondary {
+  position: absolute;
+
+  bottom: -48%;
+  left: 15%;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+
+    rgba(198, 91, 32, 0.10),
+
+    rgba(255, 96, 35, 0.025) 40%,
+
+    transparent 72%
+  );
+
+  filter: blur(65px);
+
+  z-index: 0;
+
+  animation:
+    kitSecondaryAmbient
+    17s
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitSecondaryAmbient {
+  0%,
+  100% {
+    transform:
+      translateX(-30px)
+      scale(1);
+
+    opacity: 0.25;
+  }
+
+  50% {
+    transform:
+      translateX(35px)
+      scale(1.12);
+
+    opacity: 0.55;
+  }
+}
+
+
+/* ==========================================================
+   06. FLOWING METALLIC SVG
+========================================================== */
+
+.kitakit-page .kit-flowing-waves {
+  position: absolute;
+
+  top: -10%;
+  left: -10%;
+
+  width: 120%;
+  height: 120%;
+
+  max-width: none;
+
+  overflow: visible;
+
+  opacity: var(--wave-opacity);
+
+  transform-origin: center;
+
+  z-index: 1;
+}
+
+
+/* ==========================================================
+   07. UPPER WAVE ANIMATION
+========================================================== */
+
+.kitakit-page .kit-wave-upper {
+  transform-box: view-box;
+  transform-origin: center;
+
+  animation:
+    kitUpperDrift
+    var(--wave-drift-speed)
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitUpperDrift {
+  0%,
+  100% {
+    transform:
+      translate(0, 0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translate(12px, 22px)
+      rotate(-1.2deg);
+  }
+}
+
+
+/* ==========================================================
+   08. LOWER WAVE ANIMATION
+========================================================== */
+
+.kitakit-page .kit-wave-lower {
+  transform-box: view-box;
+  transform-origin: center;
+
+  animation:
+    kitLowerDrift
+    32s
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitLowerDrift {
+  0%,
+  100% {
+    transform:
+      translate(0, 0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translate(-15px, -20px)
+      rotate(1.2deg);
+  }
+}
+
+
+/* ==========================================================
+   09. CINEMATIC LIGHT SWEEP
+========================================================== */
+
+.kitakit-page .kit-light-sweep {
+  position: absolute;
+
+  top: -35%;
+  left: -45%;
+
+  width: 80%;
+  height: 175%;
+
+  background: linear-gradient(
+    90deg,
+
+    transparent 0%,
+
+    rgba(255, 158, 85, 0.01) 35%,
+
+    rgba(255, 201, 151, 0.045) 50%,
+
+    rgba(255, 158, 85, 0.01) 65%,
+
+    transparent 100%
+  );
+
+  filter: blur(50px);
+
+  opacity: 0;
+
+  z-index: 2;
+
+  animation:
+    kitCinematicSweep
+    var(--sweep-speed)
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitCinematicSweep {
+  0% {
+    transform:
+      translateX(-45%)
+      rotate(-25deg);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.45;
+  }
+
+  65% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform:
+      translateX(220%)
+      rotate(-25deg);
+
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================================
+   10. BACKGROUND READABILITY OVERLAY
+========================================================== */
+
+.kitakit-page .kit-background-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+
+    rgba(16, 13, 10, 0.94) 0%,
+
+    rgba(16, 13, 10, 0.76) 22%,
+
+    rgba(16, 13, 10, 0.42) 44%,
+
+    rgba(16, 13, 10, 0.06) 72%,
+
+    transparent 100%
+  );
+
+  z-index: 3;
+}
+
+
+/* ==========================================================
+   11. CINEMATIC VIGNETTE
+========================================================== */
+
+.kitakit-page .kit-background-vignette {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 65% 40%,
+
+    transparent 25%,
+
+    rgba(0, 0, 0, 0.12) 65%,
+
+    rgba(0, 0, 0, 0.38) 100%
+  );
+
+  z-index: 4;
+}
+
+
+/* ==========================================================
+   12. BOTTOM BACKGROUND FADE
+========================================================== */
+
+.kitakit-page .kit-background-fade {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 20%;
+
+  background: linear-gradient(
+    to bottom,
+
+    transparent,
+
+    rgba(16, 13, 10, 0.5) 65%,
+
+    var(--background-base) 100%
+  );
+
+  z-index: 5;
+}
+
+
+/* ==========================================================
+   13. SUBTLE BACKGROUND TEXTURE
+========================================================== */
+
+.kitakit-page .background-grain {
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.14) 0.45px,
+    transparent 0.45px
+  );
+
+  background-size: 5px 5px;
+
+  opacity: 0.035;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+
+/* ==========================================================
+   14. MAIN PAGE CONTAINER
+========================================================== */
+
+.kitakit-page .page-container {
+  position: relative;
+
+  z-index: 3;
+
+  width: 100%;
+
+  max-width: 1800px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin-inline: auto;
+
+  padding-inline:
+    clamp(24px, 5.1vw, 100px);
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==========================================================
+   15. NAVIGATION BAR
+========================================================== */
+
+.kitakit-page .navbar {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding-block: 24px;
+
+  flex-shrink: 0;
+
+  z-index: 10;
+}
+
+
+/* ==========================================================
+   16. BRAND IDENTITY
+
+   Orange ticket symbol.
+   Ivory KITAKIT text.
+========================================================== */
+
+.kitakit-page .brand {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 15px;
+
+  color: var(--landing-text);
+
+  white-space: nowrap;
+}
+
+.kitakit-page .brand-symbol {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--landing-orange);
+
+  flex-shrink: 0;
+}
+
+.kitakit-page .brand-symbol svg {
+  position: absolute;
+
+  width: 37px;
+  height: 37px;
+
+  stroke-width: 1.9;
+
+  transition:
+    transform var(--landing-transition);
+}
+
+.kitakit-page .ticket-back {
+  transform:
+    translate(-5px, -4px)
+    rotate(-19deg);
+
+  opacity: 1;
+}
+
+.kitakit-page .ticket-front {
+  transform:
+    translate(5px, 3px)
+    rotate(-12deg);
+}
+
+.kitakit-page .brand:hover .ticket-back {
+  transform:
+    translate(-7px, -5px)
+    rotate(-25deg);
+}
+
+.kitakit-page .brand:hover .ticket-front {
+  transform:
+    translate(7px, 5px)
+    rotate(-5deg);
+}
+
+.kitakit-page .brand-name {
+  color: var(--landing-text);
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(24px, 2.25vw, 37px);
+
+  font-weight: 850;
+
+  letter-spacing: 0.4px;
+
+  line-height: 1;
+}
+
+
+/* ==========================================================
+   17. NAVIGATION ACTIONS
+========================================================== */
+
+.kitakit-page .nav-actions {
+  display: flex;
+  align-items: center;
+
+  gap: clamp(20px, 2.7vw, 45px);
+}
+
+
+/* ==========================================================
+   18. SIGN IN
+========================================================== */
+
+.kitakit-page .signin-link {
+  position: relative;
+
+  color: var(--landing-text);
+
+  font-size:
+    clamp(14px, 1.2vw, 20px);
+
+  font-weight: 550;
+
+  letter-spacing: -0.02em;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--landing-transition);
+}
+
+.kitakit-page .signin-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -5px;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--landing-orange);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition:
+    transform var(--landing-transition);
+}
+
+.kitakit-page .signin-link:hover {
+  color: var(--landing-orange);
+}
+
+.kitakit-page .signin-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* ==========================================================
+   19. SIGN UP BUTTON
+
+   Ivory background.
+   Warm-black typography.
+========================================================== */
+
+.kitakit-page .signup-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 49px;
+
+  padding: 13px 25px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: #f8efe3;
+  color: #18130f;
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(14px, 1.2vw, 20px);
+
+  font-weight: 650;
+
+  letter-spacing: -0.025em;
+
+  white-space: nowrap;
+
+  box-shadow: none;
+
+  overflow: hidden;
+
+  transition:
+    background-color var(--landing-transition),
+    box-shadow var(--landing-transition);
+}
+
+.kitakit-page .signup-button:hover {
+  background: #ffffff;
+  color: #18130f;
+
+  box-shadow:
+    0 5px 20px
+    rgba(255, 239, 220, 0.08);
+}
+
+.kitakit-page .signup-button svg {
+  color: #18130f;
+
+  flex-shrink: 0;
+
+  transition:
+    transform var(--landing-transition);
+}
+
+.kitakit-page .signup-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+
+/* ==========================================================
+   20. HERO LAYOUT
+========================================================== */
+
+.kitakit-page .hero {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.18fr)
+    minmax(0, 0.82fr);
+
+  align-items: center;
+
+  flex: 1;
+
+  gap: clamp(12px, 2.2vw, 36px);
+
+  padding-block:
+    clamp(24px, 4vh, 60px)
+    clamp(45px, 7vh, 90px);
+
+  background: transparent;
+}
+
+
+/* ==========================================================
+   21. HERO TEXT CONTENT
+========================================================== */
+
+.kitakit-page .hero-content {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  width: 100%;
+
+  min-width: 0;
+}
+
+
+/* ==========================================================
+   22. HERO EYEBROW
+
+   EVENT MANAGEMENT MADE SIMPLE
+========================================================== */
+
+.kitakit-page .hero-eyebrow {
+  margin: 0 0 24px;
+
+  display: block;
+
+  color: var(--landing-orange);
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(11px, 1.35vw, 23px);
+
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+.kitakit-page .hero-eyebrow::before {
+  display: none;
+}
+
+
+/* ==========================================================
+   23. MAIN HERO HEADING
+
+   Adjust the main text size here.
+========================================================== */
+
+.kitakit-page .hero-heading {
+  width: 100%;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  font-size: clamp(50px, 5.7vw, 98px);
+
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+
+/* ==========================================================
+   24. PRIMARY HEADING
+
+   From registration.
+========================================================== */
+
+.kitakit-page .heading-primary {
+  display: block;
+
+  color: #f8efe3;
+
+  font-family: var(--landing-font);
+
+  font-size: 1em;
+
+  font-weight: 800;
+
+  font-style: normal;
+
+  letter-spacing: -0.055em;
+
+  line-height: 1.12;
+
+  white-space: normal;
+  text-wrap: balance;
+}
+
+
+/* ==========================================================
+   25. ACCENT HEADING
+
+   To recognition.
+
+   Solid orange.
+   Playfair Display bold italic.
+========================================================== */
+
+.kitakit-page .heading-accent {
+  display: block;
+
+  color: #ff6023;
+
+  font-family: var(--landing-editorial-font);
+
+  font-size: 1.18em;
+
+  font-weight: 700;
+
+  font-style: italic;
+
+  letter-spacing: -0.045em;
+
+  line-height: 1.15;
+
+  white-space: normal;
+  text-wrap: balance;
+
+  background: none;
+
+  -webkit-text-fill-color: currentColor;
+}
+
+
+/* ==========================================================
+   26. HERO DESCRIPTION
+========================================================== */
+
+.kitakit-page .hero-description {
+  max-width: 650px;
+
+  margin: 22px 0 0;
+
+  color: var(--landing-text-secondary);
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(15px, 1.75vw, 29px);
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  letter-spacing: -0.025em;
+
+  text-wrap: pretty;
+}
+
+
+/* ==========================================================
+   27. HERO ACTIONS
+========================================================== */
+
+.kitakit-page .hero-actions {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 18px;
+
+  margin-top: 30px;
+}
+
+
+/* ==========================================================
+   28. GET STARTED BUTTON
+
+   Signature orange background.
+   Ivory typography.
+========================================================== */
+
+.kitakit-page .get-started-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  width:
+    clamp(220px, 21.6vw, 356px);
+
+  max-width: 100%;
+
+  min-height:
+    clamp(58px, 5.3vw, 88px);
+
+  padding: 16px 28px;
+
+  border: 1px solid transparent;
+  border-radius: 15px;
+
+  background: var(--landing-orange);
+
+  color: #fff5e9;
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(18px, 2vw, 33px);
+
+  font-weight: 650;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.03em;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 8px 25px
+    rgba(255, 96, 35, 0.10);
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  transition:
+    background-color var(--landing-transition),
+    box-shadow var(--landing-transition);
+}
+
+.kitakit-page .get-started-button::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+
+    transparent 30%,
+
+    rgba(255, 255, 255, 0.20) 50%,
+
+    transparent 70%
+  );
+
+  transform: translateX(-120%);
+
+  transition:
+    transform 650ms var(--landing-ease);
+
+  z-index: -1;
+}
+
+.kitakit-page .get-started-button:hover::before {
+  transform: translateX(120%);
+}
+
+.kitakit-page .get-started-button:hover {
+  background: var(--landing-orange-dark);
+
+  color: #fff5e9;
+
+  box-shadow:
+    0 12px 35px
+    rgba(255, 96, 35, 0.20);
+}
+
+.kitakit-page .get-started-button svg {
+  width:
+    clamp(22px, 2vw, 32px);
+
+  height:
+    clamp(22px, 2vw, 32px);
+
+  color: #fff5e9;
+
+  stroke-width: 2;
+
+  flex-shrink: 0;
+
+  transition:
+    transform var(--landing-transition);
+}
+
+.kitakit-page .get-started-button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+
+/* ==========================================================
+   29. HERO FOOTNOTE
+
+   One platform. Every step of your event.
+========================================================== */
+
+.kitakit-page .hero-footnote {
+  margin: 0;
+
+  color: #ded4c9;
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(12px, 1.3vw, 21px);
+
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  letter-spacing: -0.015em;
+}
+
+
+/* ==========================================================
+   30. HERO VISUAL CONTAINER
+========================================================== */
+
+.kitakit-page .hero-visual {
+  position: relative;
+
+  z-index: 1;
+
+  min-width: 0;
+
+  width: 100%;
+
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ==========================================================
+   31. ARTWORK STAGE
+========================================================== */
+
+.kitakit-page .artwork-stage {
+  position: relative;
+
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  max-width: 720px;
+
+  aspect-ratio: 1 / 1;
+
+  overflow: visible;
+}
+
+
+/* ==========================================================
+   32. PREMIUM TRANSPARENT PNG ARTWORK
+
+   Adjust artwork size here.
+========================================================== */
+
+.kitakit-page .hero-artwork {
+  position: relative;
+
+  z-index: 3;
+
+  display: block;
+
+  width: 112%;
+
+  max-width: none;
+  flex-shrink: 0;
+
+  height: auto;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  pointer-events: none;
+
+  /*
+    Neutral shadow only.
+    No additional orange halo around the artwork.
+  */
+
+  filter: drop-shadow(
+    0 18px 30px
+    rgba(0, 0, 0, 0.18)
+  );
+}
+
+
+/* ==========================================================
+   33. ARTWORK AMBIENT GLOW
+
+   Disabled to keep the orange glow at the bottom.
+========================================================== */
+
+.kitakit-page .artwork-glow {
+  display: none;
+}
+
+
+/* ==========================================================
+   34. ORANGE FLOOR GLOW
+
+   Soft reflection beneath the artwork.
+========================================================== */
+
+.kitakit-page .floor-glow {
+  position: absolute;
+
+  left: 50%;
+  bottom: 9%;
+
+  width: 90%;
+  height: 15%;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+
+    rgba(255, 153, 66, 0.35) 0%,
+
+    rgba(255, 96, 35, 0.17) 25%,
+
+    rgba(188, 72, 13, 0.06) 48%,
+
+    transparent 75%
+  );
+
+  border-radius: 50%;
+
+  filter: blur(18px);
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  animation:
+    kitFloorGlow
+    7s
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitFloorGlow {
+  0%,
+  100% {
+    opacity: 0.65;
+
+    transform:
+      translateX(-50%)
+      scaleX(1);
+  }
+
+  50% {
+    opacity: 0.40;
+
+    transform:
+      translateX(-50%)
+      scaleX(1.13);
+  }
+}
+
+
+/* ==========================================================
+   35. FINE METALLIC FLOOR REFLECTION
+========================================================== */
+
+.kitakit-page .floor-reflection {
+  position: absolute;
+
+  left: 50%;
+  bottom: 11%;
+
+  width: 75%;
+  height: 10%;
+
+  transform: translateX(-50%);
+
+  background:
+    radial-gradient(
+      ellipse at 25% 45%,
+
+      rgba(255, 134, 44, 0.38),
+
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 75% 45%,
+
+      rgba(255, 188, 105, 0.28),
+
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at center,
+
+      rgba(255, 112, 24, 0.10),
+
+      transparent 70%
+    );
+
+  filter: blur(10px);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: 2;
+
+  animation:
+    kitFloorReflection
+    7s
+    ease-in-out
+    infinite;
+}
+
+@keyframes kitFloorReflection {
+  0%,
+  100% {
+    opacity: 0.55;
+
+    transform:
+      translateX(-50%)
+      scale(1);
+  }
+
+  50% {
+    opacity: 0.30;
+
+    transform:
+      translateX(-50%)
+      scale(1.09, 0.85);
+  }
+}
+
+
+/* ==========================================================
+   36. ARTWORK CAPTION
+
+   Register. Check in. Get recognized.
+========================================================== */
+
+.kitakit-page .artwork-caption {
+  position: relative;
+
+  z-index: 4;
+
+  display: block;
+
+  margin-top: -2px;
+
+  color: var(--landing-text-secondary);
+
+  font-family: var(--landing-font);
+
+  font-size:
+    clamp(12px, 1.4vw, 22px);
+
+  font-weight: 400;
+
+  font-style: italic;
+
+  letter-spacing: 0.045em;
+
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* ==========================================================
+   37. KEYBOARD ACCESSIBILITY
+========================================================== */
+
+.kitakit-page a:focus-visible,
+.kitakit-page button:focus-visible {
+  outline: 2px solid var(--landing-champagne);
+
+  outline-offset: 5px;
+}
+
+
+/* ==========================================================
+   38. LARGE DESKTOP
+========================================================== */
+
+@media (min-width: 1600px) {
+
+  .kitakit-page .hero-heading {
+    font-size: clamp(90px, 5.7vw, 98px);
+  }
+
+  .kitakit-page .hero-description {
+    font-size: 29px;
+  }
+
+  .kitakit-page .hero {
+    gap: 35px;
+  }
+
+  .kitakit-page .hero-artwork {
+    width: 112%;
+  }
+
+  .kitakit-page .navbar {
+    min-height: 110px;
+  }
+
+}
+
+
+/* ==========================================================
+   39. LAPTOP RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 1280px) {
+
+  .kitakit-page .page-container {
+    padding-inline: 5vw;
+  }
+
+  .kitakit-page .hero {
+    gap: 18px;
+  }
+
+  .kitakit-page .hero-heading {
+    font-size: clamp(40px, 5.4vw, 72px);
+  }
+
+  .kitakit-page .hero-eyebrow {
+    font-size:
+      clamp(11px, 1.3vw, 17px);
+
+    letter-spacing: 0.15em;
+  }
+
+  .kitakit-page .hero-description {
+    max-width: 530px;
+
+    font-size:
+      clamp(15px, 1.65vw, 22px);
+  }
+
+  .kitakit-page .hero-actions {
+    margin-top: 26px;
+  }
+
+  .kitakit-page .hero-footnote {
+    font-size: 14px;
+  }
+
+  .kitakit-page .hero-artwork {
+    width: 112%;
+  }
+
+  .kitakit-page .artwork-caption {
+    font-size: 15px;
+  }
+
+}
+
+
+/* ==========================================================
+   40. TABLET LANDSCAPE
+========================================================== */
+
+@media (max-width: 1024px) {
+
+  .kitakit-page .page-container {
+    padding-inline: 36px;
+  }
+
+  .kitakit-page .navbar {
+    min-height: 84px;
+  }
+
+  .kitakit-page .hero {
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr);
+
+    gap: 10px;
+  }
+
+  .kitakit-page .hero-heading {
+    font-size: clamp(34px, 5.1vw, 54px);
+  }
+
+  .kitakit-page .hero-eyebrow {
+    margin-bottom: 18px;
+
+    font-size: 12px;
+
+    letter-spacing: 0.13em;
+  }
+
+  .kitakit-page .hero-description {
+    max-width: 450px;
+
+    font-size: 16px;
+
+    line-height: 1.55;
+  }
+
+  .kitakit-page .get-started-button {
+    width: 235px;
+
+    min-height: 60px;
+
+    font-size: 20px;
+  }
+
+  .kitakit-page .hero-artwork {
+    width: 110%;
+  }
+
+  .kitakit-page .artwork-caption {
+    font-size: 13px;
+  }
+
+  .kitakit-page .kit-luxury-background {
+    --wave-opacity: 0.45;
+    --ambient-opacity: 0.40;
+  }
+
+  .kitakit-page .kit-flowing-waves {
+    top: -10%;
+    left: -25%;
+
+    width: 160%;
+    height: 120%;
+  }
+
+  .kitakit-page .kit-background-overlay {
+    background: linear-gradient(
+      90deg,
+
+      rgba(16, 13, 10, 0.82),
+
+      rgba(16, 13, 10, 0.40) 50%,
+
+      transparent
+    );
+  }
+
+}
+
+
+/* ==========================================================
+   41. TABLET PORTRAIT / MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+
+  .kitakit-page .page-container {
+    padding-inline: 26px;
+  }
+
+  .kitakit-page .navbar {
+    min-height: 78px;
+
+    padding-block: 20px;
+
+    gap: 15px;
+  }
+
+  .kitakit-page .brand {
+    gap: 8px;
+  }
+
+  .kitakit-page .brand-name {
+    font-size: 27px;
+
+    letter-spacing: -0.5px;
+  }
+
+  .kitakit-page .brand-symbol {
+    width: 32px;
+    height: 32px;
+  }
+
+  .kitakit-page .brand-symbol svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .kitakit-page .nav-actions {
+    gap: 20px;
+  }
+
+  .kitakit-page .signin-link {
+    font-size: 13px;
+  }
+
+  .kitakit-page .signup-button {
+    min-height: 42px;
+
+    padding: 10px 15px;
+
+    gap: 6px;
+
+    font-size: 13px;
+
+    border-radius: 9px;
+  }
+
+  /* Single-column hero */
+
+  .kitakit-page .hero {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    padding-top: 55px;
+    padding-bottom: 38px;
+  }
+
+  .kitakit-page .hero-content {
+    align-items: center;
+
+    text-align: center;
+  }
+
+  .kitakit-page .hero-eyebrow {
+    margin-bottom: 21px;
+
+    font-size:
+      clamp(10px, 1.8vw, 14px);
+
+    letter-spacing: 0.14em;
+  }
+
+  .kitakit-page .hero-heading {
+    font-size: clamp(36px, 8vw, 66px);
+
+    gap: 5px;
+  }
+
+  .kitakit-page .heading-primary,
+  .kitakit-page .heading-accent {
+    white-space: normal;
+  }
+
+  .kitakit-page .heading-accent {
+   font-size: 1.18em;
+  }
+
+  .kitakit-page .hero-description {
+    max-width: 500px;
+
+    margin-top: 20px;
+
+    font-size:
+      clamp(15px, 2.5vw, 20px);
+
+    line-height: 1.6;
+  }
+
+  .kitakit-page .hero-actions {
+    align-items: center;
+
+    margin-top: 28px;
+
+    gap: 14px;
+  }
+
+  .kitakit-page .get-started-button {
+    width: 250px;
+
+    min-height: 60px;
+
+    padding: 14px 20px;
+
+    font-size: 21px;
+
+    border-radius: 12px;
+  }
+
+  .kitakit-page .get-started-button svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .kitakit-page .hero-footnote {
+    font-size: 13px;
+  }
+
+  /* Artwork */
+
+  .kitakit-page .hero-visual {
+    margin-inline: auto;
+
+    max-width: 510px;
+  }
+
+  .kitakit-page .artwork-stage {
+    max-width: 500px;
+  }
+
+  .kitakit-page .hero-artwork {
+    width: 105%;
+  }
+
+  .kitakit-page .artwork-caption {
+    margin-top: -10px;
+
+    font-size: 13px;
+
+    letter-spacing: 0.025em;
+  }
+
+  /* Background */
+
+  .kitakit-page .kit-luxury-background {
+    --wave-opacity: 0.35;
+    --ambient-opacity: 0.30;
+  }
+
+  .kitakit-page .kit-flowing-waves {
+    top: -5%;
+    left: -50%;
+
+    width: 210%;
+    height: 110%;
+  }
+
+  .kitakit-page .kit-background-overlay {
+    background: linear-gradient(
+      180deg,
+
+      rgba(16, 13, 10, 0.72),
+
+      rgba(16, 13, 10, 0.22) 45%,
+
+      rgba(16, 13, 10, 0.65)
+    );
+  }
+
+  .kitakit-page .kit-light-sweep {
+    display: none;
+  }
+
+  .kitakit-page .floor-glow {
+    width: 78%;
+
+    filter: blur(12px);
+  }
+
+  .kitakit-page .floor-reflection {
+    filter: blur(7px);
+  }
+
+}
+
+
+/* ==========================================================
+   42. SMALL MOBILE DEVICES
+========================================================== */
+
+@media (max-width: 480px) {
+
+  .kitakit-page .page-container {
+    padding-inline: 19px;
+  }
+
+  .kitakit-page .navbar {
+    min-height: 70px;
+
+    gap: 10px;
+
+    padding-block: 17px;
+  }
+
+  .kitakit-page .brand {
+    gap: 5px;
+  }
+
+  .kitakit-page .brand-name {
+    font-size: 21px;
+
+    letter-spacing: -0.7px;
+  }
+
+  .kitakit-page .brand-symbol {
+    width: 27px;
+    height: 27px;
+  }
+
+  .kitakit-page .brand-symbol svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .kitakit-page .nav-actions {
+    gap: 13px;
+  }
+
+  .kitakit-page .signin-link {
+    font-size: 12px;
+  }
+
+  .kitakit-page .signup-button {
+    min-height: 37px;
+
+    padding: 9px 11px;
+
+    font-size: 12px;
+  }
+
+  .kitakit-page .signup-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .kitakit-page .hero {
+    padding-top: 43px;
+    padding-bottom: 30px;
+
+    gap: 15px;
+  }
+
+  .kitakit-page .hero-eyebrow {
+    margin-bottom: 18px;
+
+    font-size: 10px;
+
+    letter-spacing: 0.1em;
+  }
+
+  .kitakit-page .hero-heading {
+    font-size: clamp(31px, 8.7vw, 44px);
+
+    line-height: 1.16;
+
+    letter-spacing: -0.052em;
+  }
+
+  .kitakit-page .heading-accent {
+    font-size: 1.18em;
+  }
+
+  .kitakit-page .hero-description {
+    max-width: 350px;
+
+    margin-top: 20px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+  }
+
+  .kitakit-page .hero-actions {
+    margin-top: 24px;
+  }
+
+  .kitakit-page .get-started-button {
+    width: 225px;
+
+    min-height: 55px;
+
+    padding: 13px 18px;
+
+    font-size: 19px;
+  }
+
+  .kitakit-page .hero-footnote {
+    font-size: 11px;
+  }
+
+  .kitakit-page .hero-visual {
+    max-width: 390px;
+  }
+
+  .kitakit-page .hero-artwork {
+    width: 106%;
+  }
+
+  .kitakit-page .artwork-caption {
+    font-size: 11px;
+
+    letter-spacing: 0.02em;
+  }
+
+  .kitakit-page .kit-luxury-background {
+    --wave-opacity: 0.28;
+  }
+
+  .kitakit-page .kit-flowing-waves {
+    width: 240%;
+
+    left: -65%;
+  }
+
+}
+
+
+/* ==========================================================
+   43. EXTRA SMALL MOBILE DEVICES
+========================================================== */
+
+@media (max-width: 350px) {
+
+  .kitakit-page .page-container {
+    padding-inline: 14px;
+  }
+
+  .kitakit-page .brand-name {
+    font-size: 19px;
+  }
+
+  .kitakit-page .nav-actions {
+    gap: 9px;
+  }
+
+  .kitakit-page .signup-button {
+    padding-inline: 8px;
+  }
+
+  .kitakit-page .signup-button svg {
+    display: none;
+  }
+
+  .kitakit-page .hero-heading {
+    font-size: 30px;
+  }
+
+  .kitakit-page .hero-eyebrow {
+    font-size: 9px;
+  }
+
+  .kitakit-page .hero-description {
+    font-size: 13px;
+  }
+
+  .kitakit-page .hero-footnote {
+    font-size: 10px;
+  }
+
+}
+
+
+/* ==========================================================
+   44. SHORT DESKTOP / LAPTOP SCREENS
+
+   Keeps the content comfortable on smaller laptops.
+========================================================== */
+
+@media (min-width: 769px)
+  and (max-height: 760px) {
+
+  .kitakit-page .navbar {
+    min-height: 76px;
+
+    padding-block: 18px;
+  }
+
+  .kitakit-page .hero {
+    padding-top: 15px;
+    padding-bottom: 28px;
+  }
+
+  .kitakit-page .hero-heading {
+    font-size: clamp(34px, 5.4vw, 94px);
+  }
+
+  .kitakit-page .hero-eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .kitakit-page .hero-description {
+    margin-top: 16px;
+
+    font-size:
+      clamp(15px, 1.55vw, 23px);
+  }
+
+  .kitakit-page .hero-actions {
+    margin-top: 23px;
+
+    gap: 12px;
+  }
+
+  .kitakit-page .get-started-button {
+    min-height: 58px;
+  }
+
+  .kitakit-page .artwork-stage {
+    max-width: min(100%, 68vh);
+  }
+
+}
+
+
+/* ==========================================================
+   45. REDUCED MOTION ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .kitakit-page *,
+  .kitakit-page *::before,
+  .kitakit-page *::after {
+    animation: none !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+  .kitakit-page .kit-light-sweep {
+    display: none;
+  }
+
+  .kitakit-page .floor-glow {
+    opacity: 0.65;
+  }
+
+  .kitakit-page .floor-reflection {
+    opacity: 0.55;
+  }
+
+}
+
+/* ==========================================================
+   KITAKIT — ENLARGED & COMPACT HERO REFINEMENT
+========================================================== */
+
+.kitakit-page {
+  --hero-heading-size: clamp(50px, 6.1vw, 106px);
+  --hero-accent-scale: 1.18;
+
+  --hero-artwork-size: 128%;
+  --hero-artwork-offset: -22px;
+  --hero-artwork-vertical: 0px;
+}
+
+/* Main container */
+
+.kitakit-page .page-container {
+  max-width: 1800px;
+
+  padding-inline: clamp(24px, 4.5vw, 85px);
+}
+
+/* Bring the text and artwork closer */
+
+.kitakit-page .hero {
+  grid-template-columns:
+    minmax(0, 1.16fr)
+    minmax(0, 0.84fr);
+
+  gap: 0;
+
+  align-items: center;
+
+  padding-block:
+    clamp(20px, 3vh, 45px)
+    clamp(35px, 5vh, 70px);
+}
+
+/* Main heading */
+
+.kitakit-page .hero-heading {
+  gap: 0px;
+
+  font-size: var(--hero-heading-size);
+
+  line-height: 1.05;
+  font-weight: 800;
+
+  letter-spacing: -0.058em;
+}
+
+.kitakit-page .heading-primary {
+  line-height: 1.08;
+}
+
+.kitakit-page .heading-accent {
+  font-size: calc(var(--hero-accent-scale) * 1em);
+
+  line-height: 1.12;
+}
+
+/* Eyebrow */
+
+.kitakit-page .hero-eyebrow {
+  margin-bottom: 22px;
+
+  font-size: clamp(12px, 1.4vw, 24px);
+}
+
+/* Description */
+
+.kitakit-page .hero-description {
+  max-width: 680px;
+
+  margin-top: 25px;
+
+  font-size: clamp(20px, 1.85vw, 30px);
+
+  line-height: 1.45;
+}
+
+/* Artwork stage */
+
+.kitakit-page .artwork-stage {
+  max-width: 780px;
+
+  left: var(--hero-artwork-offset);
+  top: var(--hero-artwork-vertical);
+
+  overflow: visible;
+}
+
+/* Enlarge the calendar illustration */
+
+.kitakit-page .hero-artwork {
+  width: var(--hero-artwork-size);
+
+  max-width: none;
+  height: auto;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 18px 30px rgba(0, 0, 0, 0.18)
+  );
+}
+
+/* Bottom reflection only */
+
+.kitakit-page .artwork-glow {
+  display: none;
+}
+
+.kitakit-page .floor-glow {
+  bottom: 2%;
+
+  width: 98%;
+  height: 13%;
+
+  filter: blur(16px);
+}
+
+.kitakit-page .floor-reflection {
+  bottom: 4%;
+
+  width: 82%;
+  height: 9%;
+}
+
+/* Artwork caption */
+
+.kitakit-page .artwork-caption {
+  font-family: "Inter Variable", sans-serif;
+
+  font-style: italic;
+  font-weight: 400;
+
+  font-size: clamp(11px, 1.15vw, 19px);
+
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+
+  margin-top: -8px;
+
+  color: #e6ddd3;
+
+  text-align: center;
+}
+
+/* ==========================================================
+   LARGE DESKTOP
+========================================================== */
+
+@media (min-width: 1600px) {
+  .kitakit-page {
+    --hero-heading-size: clamp(94px, 6.1vw, 106px);
+
+    --hero-artwork-size: 128%;
+    --hero-artwork-offset: -25px;
+  }
+}
+
+/* ==========================================================
+   LAPTOP
+========================================================== */
+
+@media (max-width: 1280px) {
+  .kitakit-page {
+    --hero-heading-size: clamp(42px, 5.9vw, 78px);
+
+    --hero-artwork-size: 124%;
+    --hero-artwork-offset: -16px;
+  }
+
+  .kitakit-page .hero-description {
+    font-size: clamp(15px, 1.75vw, 23px);
+  }
+
+  .kitakit-page .hero {
+    gap: 0;
+  }
+}
+
+/* ==========================================================
+   TABLET LANDSCAPE
+========================================================== */
+
+@media (max-width: 1024px) {
+  .kitakit-page {
+    --hero-heading-size: clamp(35px, 5.6vw, 58px);
+
+    --hero-accent-scale: 1.16;
+
+    --hero-artwork-size: 118%;
+    --hero-artwork-offset: -10px;
+  }
+
+  .kitakit-page .hero {
+    grid-template-columns:
+      minmax(0, 1.17fr)
+      minmax(0, 0.83fr);
+
+    gap: 0;
+  }
+
+  .kitakit-page .hero-description {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================================
+   TABLET PORTRAIT / MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+  .kitakit-page {
+    --hero-heading-size: clamp(38px, 8.3vw, 68px);
+
+    --hero-accent-scale: 1.16;
+
+    --hero-artwork-size: 115%;
+    --hero-artwork-offset: 0px;
+    --hero-artwork-vertical: -8px;
+  }
+
+  .kitakit-page .hero {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+
+    padding-top: 45px;
+    padding-bottom: 35px;
+  }
+
+  .kitakit-page .hero-description {
+    font-size: clamp(15px, 2.5vw, 20px);
+  }
+
+  .kitakit-page .hero-visual {
+    max-width: 510px;
+  }
+
+  .kitakit-page .artwork-stage {
+    max-width: 500px;
+  }
+
+  .kitakit-page .artwork-caption {
+    margin-top: 8px;
+    margin-left: 0;
+
+    font-size: 13px;
+  }
+
+  .kitakit-page .floor-glow {
+    width: 88%;
+    filter: blur(12px);
+  }
+}
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 480px) {
+  .kitakit-page {
+    --hero-heading-size: clamp(31px, 9vw, 44px);
+
+    --hero-accent-scale: 1.15;
+
+    --hero-artwork-size: 112%;
+  }
+
+  .kitakit-page .hero {
+    gap: 8px;
+
+    padding-top: 38px;
+    padding-bottom: 28px;
+  }
+
+  .kitakit-page .hero-eyebrow {
+    font-size: 10px;
+  }
+
+  .kitakit-page .hero-description {
+    font-size: 14px;
+  }
+
+  .kitakit-page .artwork-caption {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================
+   EXTRA SMALL MOBILE
+========================================================== */
+
+@media (max-width: 350px) {
+  .kitakit-page {
+    --hero-heading-size: 29px;
+
+    --hero-artwork-size: 108%;
+  }
+}
+
+/* ==========================================================
+   SHORT LAPTOP / DESKTOP SCREENS
+========================================================== */
+
+@media (min-width: 1025px) and (max-height: 760px) {
+  .kitakit-page {
+    --hero-heading-size: clamp(42px, 5.8vw, 90px);
+
+    --hero-artwork-size: 122%;
+  }
+
+  .kitakit-page .hero {
+    padding-top: 12px;
+    padding-bottom: 25px;
+  }
+
+  .kitakit-page .artwork-stage {
+    max-width: min(100%, 70vh);
+  }
+}
+/* ==========================================================
+   HERO DESCRIPTION — THREE-LINE TYPOGRAPHY
+========================================================== */
+
+.kitakit-page .hero-description {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 680px;
+
+  margin: 24px 0 0;
+
+  color: var(--landing-text-secondary);
+
+  font-family: var(--landing-font);
+  font-size: clamp(16px, 1.85vw, 30px);
+  font-weight: 400;
+
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
+.kitakit-page .hero-description span {
+  display: block;
+}
+
+/* Laptop */
+
+@media (max-width: 1280px) {
+  .kitakit-page .hero-description {
+    font-size: clamp(15px, 1.75vw, 23px);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .kitakit-page .hero-description {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .kitakit-page .hero-description {
+    align-items: center;
+    text-align: center;
+
+    max-width: 100%;
+
+    font-size: clamp(14px, 2.5vw, 20px);
+    line-height: 1.6;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  .kitakit-page .hero-description {
+    font-size: 13px;
+    margin-top: 20px;
+  }
+}
+
+/* ==========================================================
+   HERO — COMPACT TEXT SPACING
+========================================================== */
+
+/* Event management made simple */
+.kitakit-page .hero-eyebrow {
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+/* Main heading container */
+.kitakit-page .hero-heading {
+  gap: 0;
+  line-height: 1;
+}
+
+/* From registration. */
+.kitakit-page .heading-primary {
+  line-height: 1.02;
+}
+
+/* To recognition. */
+.kitakit-page .heading-accent {
+  line-height: 1.06;
+  margin-top: -4px;
+}
+
+/* Three-line description */
+.kitakit-page .hero-description {
+  margin-top: 16px;
+  line-height: 1.3;
+  gap: 0;
+}
+
+.kitakit-page .hero-description span {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Get Started button and footnote */
+.kitakit-page .hero-actions {
+  margin-top: 22px;
+  gap: 12px;
+}
+
+.kitakit-page .hero-footnote {
+  line-height: 1.3;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .kitakit-page .hero-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .kitakit-page .heading-accent {
+    margin-top: -2px;
+  }
+
+  .kitakit-page .hero-description {
+    margin-top: 14px;
+    line-height: 1.4;
+  }
+
+  .kitakit-page .hero-actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+}
+/* ==========================================================
+   COMPACT GET STARTED BUTTON
+========================================================== */
+
+.kitakit-page .get-started-button {
+  width: 210px;
+  min-height: 48px;
+
+  padding: 12px 20px;
+
+  gap: 10px;
+
+  font-size: 17px;
+  font-weight: 650;
+
+  border-radius: 10px;
+}
+
+/* Arrow icon */
+.kitakit-page .get-started-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .kitakit-page .get-started-button {
+    width: 185px;
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    font-size: 15px;
+  }
+
+  .kitakit-page .get-started-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+/* ==========================================================
+   HERO ARTWORK — SIZE & POSITION REFINEMENT
+========================================================== */
+
+.kitakit-page {
+  --hero-artwork-size: 134%;
+  --hero-artwork-offset: -35px;
+}
+
+/* Artwork positioning */
+
+.kitakit-page .artwork-stage {
+  left: var(--hero-artwork-offset);
+}
+
+/* Artwork size */
+
+.kitakit-page .hero-artwork {
+  width: var(--hero-artwork-size);
+  max-width: none;
+  flex-shrink: 0;
+  height: auto;
+}
+
+/* Large desktop */
+
+@media (min-width: 1600px) {
+  .kitakit-page {
+    --hero-artwork-size: 134%;
+    --hero-artwork-offset: -38px;
+  }
+}
+
+/* Laptop */
+
+@media (max-width: 1280px) {
+  .kitakit-page {
+    --hero-artwork-size: 130%;
+    --hero-artwork-offset: -25px;
+  }
+}
+
+/* Tablet landscape */
+
+@media (max-width: 1024px) {
+  .kitakit-page {
+    --hero-artwork-size: 124%;
+    --hero-artwork-offset: -15px;
+  }
+}
+
+/* Tablet portrait */
+
+@media (max-width: 768px) {
+  .kitakit-page {
+    --hero-artwork-size: 120%;
+    --hero-artwork-offset: 0px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .kitakit-page {
+    --hero-artwork-size: 118%;
+    --hero-artwork-offset: 0px;
+  }
+}
+
+/* Extra small mobile */
+
+@media (max-width: 350px) {
+  .kitakit-page {
+    --hero-artwork-size: 113%;
+  }
+}
+
+/* Short desktop and laptop screens */
+
+@media (min-width: 1025px) and (max-height: 760px) {
+  .kitakit-page {
+    --hero-artwork-size: 128%;
+  }
+}

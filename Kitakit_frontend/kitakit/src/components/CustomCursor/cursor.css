@@ -1,0 +1,145 @@
+
+/* =====================================================
+   KITAKIT — PREMIUM ANIMATED CURSOR
+===================================================== */
+
+.custom-cursor-layer {
+  --cursor-color: #ff6023;
+
+  /* CUSTOMIZE CURSOR SIZE */
+  --cursor-dot-size: 7px;
+  --cursor-ring-size: 34px;
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* =====================================================
+   CURSOR POSITION
+===================================================== */
+
+.cursor-dot-position,
+.cursor-ring-position {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  pointer-events: none;
+
+  will-change: transform;
+}
+
+
+/* =====================================================
+   INNER CURSOR DOT
+===================================================== */
+
+.cursor-dot {
+  position: absolute;
+
+  width: var(--cursor-dot-size);
+  height: var(--cursor-dot-size);
+
+  left: calc(var(--cursor-dot-size) / -2);
+  top: calc(var(--cursor-dot-size) / -2);
+
+  border-radius: 50%;
+
+  background: var(--cursor-color);
+
+  box-shadow:
+    0 0 8px rgba(255, 96, 35, 0.65),
+    0 0 16px rgba(255, 96, 35, 0.25);
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   OUTER CURSOR RING
+===================================================== */
+
+.cursor-ring {
+  position: absolute;
+
+  width: var(--cursor-ring-size);
+  height: var(--cursor-ring-size);
+
+  left: calc(var(--cursor-ring-size) / -2);
+  top: calc(var(--cursor-ring-size) / -2);
+
+  border: 1px solid rgba(255, 96, 35, 0.75);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 18px rgba(255, 96, 35, 0.12),
+    inset 0 0 10px rgba(255, 96, 35, 0.04);
+
+  pointer-events: none;
+
+  will-change: transform, opacity;
+}
+
+
+/* =====================================================
+   HIDE DEFAULT CURSOR
+===================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  html.custom-cursor-enabled,
+  html.custom-cursor-enabled * {
+    cursor: none !important;
+  }
+
+  /* Preserve native cursor for text fields */
+
+  html.custom-cursor-enabled input,
+  html.custom-cursor-enabled textarea,
+  html.custom-cursor-enabled [contenteditable="true"],
+  html.custom-cursor-enabled [contenteditable="true"] * {
+    cursor: text !important;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE AND TABLET TOUCH DEVICES
+===================================================== */
+
+@media (hover: none), (pointer: coarse) {
+
+  .custom-cursor-layer {
+    display: none;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .custom-cursor-layer {
+    display: none;
+  }
+
+  html.custom-cursor-enabled,
+  html.custom-cursor-enabled * {
+    cursor: revert !important;
+  }
+
+}
