@@ -2,268 +2,242 @@
 
 namespace App\Controllers\Api;
 
-use App\Controllers\BaseController;
+use App\Exceptions\ApiException;
+use App\Libraries\CurrentUser;
 use App\Models\AdminModel;
 use App\Models\OrganizerModel;
-use App\Models\ApiTokenModel;
+use App\Services\TokenService;
 
-class AuthController extends BaseController
+/**
+ * Login, signup and profile endpoints for administrators and organizers.
+ */
+class AuthController extends BaseApiController
 {
-    private function json($data, $status = 200)
-    {
-        return $this->response
-            ->setStatusCode($status)
-            ->setJSON($data);
-    }
-
-    private function createToken($userType, $userId)
-    {
-        $plainToken = bin2hex(random_bytes(32));
-
-        $tokens = new ApiTokenModel();
-
-        $tokens->insert([
-            'user_type'  => $userType,
-            'user_id'    => $userId,
-            'token_hash' => hash('sha256', $plainToken),
-            'expires_at' => date(
-                'Y-m-d H:i:s',
-                strtotime('+7 days')
-            ),
-        ]);
-
-        return $plainToken;
-    }
-
-    // ORGANIZER REGISTRATION
-    public function registerOrganizer()
-    {
-        $data = $this->request->getJSON(true);
-
-        if (!is_array($data)) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Invalid JSON request.'
-            ], 400);
-        }
-
-        $rules = [
-            'name' => 'required|min_length[2]|max_length[150]',
-            'email' => 'required|valid_email|max_length[150]',
-            'password' => 'required|min_length[8]',
-            'organization_name' => 'permit_empty|max_length[200]',
-            'contact_number' => 'permit_empty|max_length[30]',
-        ];
-
-        if (!$this->validateData($data, $rules)) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Validation failed.',
-                'errors' => $this->validator->getErrors()
-            ], 422);
-        }
-
-        $organizers = new OrganizerModel();
-
-        if ($organizers->where('email', $data['email'])->first()) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Email is already registered.'
-            ], 409);
-        }
-
-        $organizerId = $organizers->insert([
-            'name' => $data['name'],
-            'email' => strtolower(trim($data['email'])),
-            'password' => password_hash(
-                $data['password'],
-                PASSWORD_DEFAULT
-            ),
-            'organization_name' => $data['organization_name'] ?? null,
-            'contact_number' => $data['contact_number'] ?? null,
-            'is_active' => 1,
-        ]);
-
-        if (!$organizerId) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Unable to register organizer.'
-            ], 500);
-        }
-
-        return $this->json([
-            'status' => 'success',
-            'message' => 'Organizer registered successfully.',
-            'organizer_id' => $organizerId
-        ], 201);
-    }
-
-    // ORGANIZER LOGIN
-    public function organizerLogin()
-    {
-        return $this->loginUser('organizer');
-    }
-
-    // ADMIN LOGIN
+    /**
+     * POST /api/auth/admin/login  {login (username or email), password}
+     */
     public function adminLogin()
     {
-        return $this->loginUser('admin');
-    }
+        $input = $this->payload();
+        $input['login'] ??= $input['email'] ?? $input['username'] ?? null;
 
-    private function loginUser($userType)
-    {
-        $data = $this->request->getJSON(true);
-
-        if (!is_array($data)) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Invalid JSON request.'
-            ], 400);
-        }
-
-        $email = strtolower(trim($data['email'] ?? ''));
-        $password = $data['password'] ?? '';
-
-        if (
-            !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-            !is_string($password) ||
-            $password === ''
-        ) {
-
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Valid email and password are required.'
-            ], 422);
-        }
-
-        if ($userType === 'admin') {
-            $model = new AdminModel();
-        } else {
-            $model = new OrganizerModel();
-        }
-
-        $user = $model->where('email', $email)->first();
-
-        if (
-            !$user ||
-            !password_verify($password, $user['password']) ||
-            (int) $user['is_active'] !== 1
-        ) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Invalid credentials or inactive account.'
-            ], 401);
-        }
-
-        $token = $this->createToken($userType, $user['id']);
-
-        unset($user['password']);
-
-        return $this->json([
-            'status' => 'success',
-            'message' => 'Login successful.',
-            'token' => $token,
-            'token_type' => 'Bearer',
-            'expires_in' => 604800,
-            'user_type' => $userType,
-            'user' => $user
+        $data = $this->validateOrFail($input, [
+            'login'    => 'required|string|max_length[150]',
+            'password' => 'required|string|max_length[255]',
         ]);
-    }
 
-    // LOGOUT
-    public function logout()
-    {
-        $header = $this->request->getHeaderLine('Authorization');
-
-        if (!preg_match('/^Bearer\s+(\S+)$/i', $header, $matches)) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Authentication token required.'
-            ], 401);
-        }
-
-        $tokenHash = hash('sha256', $matches[1]);
-
-        $tokens = new ApiTokenModel();
-
-        $tokens->where('token_hash', $tokenHash)->delete();
-
-        return $this->json([
-            'status' => 'success',
-            'message' => 'Logged out successfully.'
-        ]);
-    }
-
-    // CURRENT USER PROFILE
-    public function me()
-    {
-        $identity = $this->getIdentity();
-
-        if (!$identity) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'Unauthorized.'
-            ], 401);
-        }
-
-        $model = $identity['type'] === 'admin'
-            ? new AdminModel()
-            : new OrganizerModel();
-
-        $user = $model->find($identity['id']);
-
-        if (!$user) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'User not found.'
-            ], 404);
-        }
-
-        unset($user['password']);
-
-        return $this->json([
-            'status' => 'success',
-            'user_type' => $identity['type'],
-            'user' => $user
-        ]);
-    }
-
-    private function getIdentity()
-    {
-        $header = $this->request->getHeaderLine('Authorization');
-
-        if (!preg_match('/^Bearer\s+(\S+)$/i', $header, $matches)) {
-            return null;
-        }
-
-        $tokenHash = hash('sha256', $matches[1]);
-
-        $token = (new ApiTokenModel())
-            ->where('token_hash', $tokenHash)
-            ->where('expires_at >', date('Y-m-d H:i:s'))
+        $admin = (new AdminModel())
+            ->groupStart()->where('username', $data['login'])->orWhere('email', $data['login'])->groupEnd()
             ->first();
 
-        if (!$token) {
-            return null;
+        $this->assertPassword($admin, $data['password']);
+        if (! (bool) $admin['is_active']) {
+            throw ApiException::forbidden('This administrator account is deactivated.');
         }
 
-        if (!in_array($token['user_type'], ['admin', 'organizer'], true)) {
-            return null;
+        $this->rehashIfNeeded(new AdminModel(), $admin, $data['password']);
+
+        return $this->success(
+            $this->sessionPayload('admin', AdminModel::present($admin)),
+            'Logged in.'
+        );
+    }
+
+    /**
+     * POST /api/auth/organizer/login  {email, password}
+     */
+    public function organizerLogin()
+    {
+        $data = $this->validateOrFail($this->payload(), [
+            'email'    => 'required|valid_email|max_length[150]',
+            'password' => 'required|string|max_length[255]',
+        ]);
+
+        $organizer = (new OrganizerModel())->where('email', strtolower(trim($data['email'])))->first();
+
+        $this->assertPassword($organizer, $data['password']);
+        if (! (bool) $organizer['is_active']) {
+            throw ApiException::forbidden('Your organizer account is not active yet. Please contact the administrator.');
         }
 
-        $model = $token['user_type'] === 'admin'
-            ? new AdminModel()
-            : new OrganizerModel();
+        $this->rehashIfNeeded(new OrganizerModel(), $organizer, $data['password']);
 
-        $user = $model->find($token['user_id']);
+        return $this->success(
+            $this->sessionPayload('organizer', OrganizerModel::present($organizer)),
+            'Logged in.'
+        );
+    }
 
-        if (!$user || (int) $user['is_active'] !== 1) {
-            return null;
+    /**
+     * POST /api/auth/organizer/register
+     * {name, email, password, password_confirmation?, organization_name?, contact_number?}
+     */
+    public function organizerRegister()
+    {
+        /** @var \Config\Kitakit $config */
+        $config = config('Kitakit');
+        if (! $config->allowOrganizerSignup) {
+            throw ApiException::forbidden('Organizer sign-up is disabled. Please ask an administrator for an account.');
         }
 
-        return [
-            'type' => $token['user_type'],
-            'id' => (int) $token['user_id']
-        ];
+        $input = $this->payload();
+        if (isset($input['email'])) {
+            $input['email'] = strtolower(trim((string) $input['email']));
+        }
+
+        $data = $this->validateOrFail($input, [
+            'name'                  => 'required|string|max_length[150]',
+            'email'                 => 'required|valid_email|max_length[150]|is_unique[organizers.email]',
+            'password'              => 'required|string|min_length[8]|max_length[72]',
+            'password_confirmation' => 'permit_empty|matches[password]',
+            'organization_name'     => 'permit_empty|string|max_length[200]',
+            'contact_number'        => 'permit_empty|string|max_length[30]',
+        ], [
+            'email' => ['is_unique' => 'An organizer account with this email already exists.'],
+        ]);
+
+        $model = new OrganizerModel();
+        $id    = $model->insert([
+            'name'              => trim($data['name']),
+            'email'             => $data['email'],
+            'password'          => password_hash($data['password'], PASSWORD_DEFAULT),
+            'organization_name' => ($data['organization_name'] ?? '') ?: null,
+            'contact_number'    => ($data['contact_number'] ?? '') ?: null,
+            'is_active'         => $config->organizerSignupAutoActivate ? 1 : 0,
+        ], true);
+
+        $organizer = OrganizerModel::present($model->find($id));
+
+        if (! $config->organizerSignupAutoActivate) {
+            return $this->created(['user_type' => 'organizer', 'user' => $organizer, 'token' => null],
+                'Account created. An administrator must activate it before you can log in.');
+        }
+
+        return $this->created($this->sessionPayload('organizer', $organizer), 'Account created.');
+    }
+
+    /**
+     * GET /api/auth/me
+     */
+    public function me()
+    {
+        return $this->success(['user_type' => CurrentUser::type(), 'user' => CurrentUser::account()]);
+    }
+
+    /**
+     * PUT /api/auth/me
+     * admin: {username?, email?}   organizer: {name?, email?, organization_name?, contact_number?}
+     */
+    public function updateProfile()
+    {
+        $id    = CurrentUser::id();
+        $input = $this->payload();
+        if (isset($input['email'])) {
+            $input['email'] = strtolower(trim((string) $input['email']));
+        }
+
+        if (CurrentUser::isAdmin()) {
+            $model = new AdminModel();
+            $data  = $this->validateOrFail($input, [
+                'username' => "if_exist|required|alpha_dash|min_length[3]|max_length[100]|is_unique[admins.username,id,{$id}]",
+                'email'    => "if_exist|required|valid_email|max_length[150]|is_unique[admins.email,id,{$id}]",
+            ]);
+        } else {
+            $model = new OrganizerModel();
+            $data  = $this->validateOrFail($input, [
+                'name'              => 'if_exist|required|string|max_length[150]',
+                'email'             => "if_exist|required|valid_email|max_length[150]|is_unique[organizers.email,id,{$id}]",
+                'organization_name' => 'permit_empty|string|max_length[200]',
+                'contact_number'    => 'permit_empty|string|max_length[30]',
+            ]);
+            foreach (['organization_name', 'contact_number'] as $field) {
+                if (array_key_exists($field, $data) && $data[$field] === '') {
+                    $data[$field] = null;
+                }
+            }
+        }
+
+        if ($data !== []) {
+            $model->update($id, $data);
+        }
+
+        $account = $model->find($id);
+
+        return $this->success(
+            ['user_type' => CurrentUser::type(), 'user' => CurrentUser::isAdmin() ? AdminModel::present($account) : OrganizerModel::present($account)],
+            'Profile updated.'
+        );
+    }
+
+    /**
+     * PUT /api/auth/password  {current_password, new_password, new_password_confirmation?}
+     * Signs out every other session of the account.
+     */
+    public function changePassword()
+    {
+        $data = $this->validateOrFail($this->payload(), [
+            'current_password'          => 'required|string',
+            'new_password'              => 'required|string|min_length[8]|max_length[72]',
+            'new_password_confirmation' => 'permit_empty|matches[new_password]',
+        ]);
+
+        $model   = CurrentUser::isAdmin() ? new AdminModel() : new OrganizerModel();
+        $account = $model->find(CurrentUser::id());
+
+        if (! password_verify($data['current_password'], (string) $account['password'])) {
+            throw ApiException::validation(['current_password' => 'Your current password is incorrect.']);
+        }
+
+        $model->update($account['id'], ['password' => password_hash($data['new_password'], PASSWORD_DEFAULT)]);
+        (new TokenService())->revokeAll((string) CurrentUser::type(), (int) $account['id'], CurrentUser::tokenId());
+
+        return $this->success(null, 'Password changed. Other sessions were signed out.');
+    }
+
+    /**
+     * POST /api/auth/logout
+     */
+    public function logout()
+    {
+        (new TokenService())->revoke((int) CurrentUser::tokenId());
+
+        return $this->success(null, 'Logged out.');
+    }
+
+    // ------------------------------------------------------------------
+
+    /**
+     * @param array<string, mixed>|null $account
+     */
+    private function assertPassword(?array $account, string $password): void
+    {
+        // Verify against a dummy hash when the account does not exist to keep timing uniform.
+        $hash = $account['password'] ?? '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG';
+
+        if (! password_verify($password, (string) $hash) || $account === null) {
+            throw ApiException::unauthorized('Invalid login credentials.');
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $account
+     */
+    private function rehashIfNeeded(AdminModel|OrganizerModel $model, array $account, string $password): void
+    {
+        if (password_needs_rehash((string) $account['password'], PASSWORD_DEFAULT)) {
+            $model->update($account['id'], ['password' => password_hash($password, PASSWORD_DEFAULT)]);
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $account
+     *
+     * @return array<string, mixed>
+     */
+    private function sessionPayload(string $type, array $account): array
+    {
+        $token = (new TokenService())->issue($type, (int) $account['id']);
+
+        return $token + ['user_type' => $type, 'user' => $account];
     }
 }

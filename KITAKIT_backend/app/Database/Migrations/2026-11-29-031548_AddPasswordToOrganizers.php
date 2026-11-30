@@ -17,11 +17,14 @@ class AddPasswordToOrganizers extends Migration
             ],
         ];
 
-        $this->forge->addColumn('organizers', $fields);
+        // CreateOrganizersTable already creates this column on fresh installs.
+        if (! $this->db->fieldExists('password', 'organizers')) {
+            $this->forge->addColumn('organizers', $fields);
+        }
     }
 
     public function down()
     {
-        $this->forge->dropColumn('organizers', 'password');
+        // Kept: the column belongs to CreateOrganizersTable on fresh installs.
     }
 }

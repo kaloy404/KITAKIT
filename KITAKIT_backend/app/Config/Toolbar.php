@@ -144,4 +144,17 @@ class Toolbar extends BaseConfig
         'HX-Request'       => 'true',           // HTMX requests
         'X-Up-Version'     => null,             // Unpoly partial requests
     ];
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        // CodeIgniter Shield adds an "Auth" collector through its Registrar. It opens a session and
+        // reads the `settings` table on every request, which the token-based REST API does not need
+        // (and which fails on databases migrated without --all). Keep the toolbar lightweight.
+        $this->collectors = array_values(array_filter(
+            $this->collectors,
+            static fn (string $collector): bool => $collector !== 'CodeIgniter\\Shield\\Collectors\\Auth',
+        ));
+    }
 }

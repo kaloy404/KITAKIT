@@ -4,15 +4,19 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 
+/**
+ * Administrator accounts.
+ * Table: admins
+ */
 class AdminModel extends Model
 {
-    protected $table = 'admins';
-
-    protected $primaryKey = 'id';
-
-    protected $returnType = 'array';
-
-    protected $allowedFields = [
+    protected $table            = 'admins';
+    protected $primaryKey       = 'id';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
+    protected $allowedFields    = [
         'username',
         'email',
         'password',
@@ -20,8 +24,35 @@ class AdminModel extends Model
     ];
 
     protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
 
-    protected $createdField = 'created_at';
+    /**
+     * Field casting (CodeIgniter 4.5+). Ignored on older versions.
+     *
+     * @var array<string, string>
+     */
+    protected array $casts = [
+        'id'        => 'int',
+        'is_active' => 'bool',
+    ];
 
-    protected $updatedField = 'updated_at';
+    /**
+     * Removes the password hash before a row is returned to a client.
+     *
+     * @param array<string, mixed>|null $row
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function present(?array $row): ?array
+    {
+        if ($row === null) {
+            return null;
+        }
+
+        unset($row['password'], $row['password_hash']);
+
+        return $row;
+    }
 }

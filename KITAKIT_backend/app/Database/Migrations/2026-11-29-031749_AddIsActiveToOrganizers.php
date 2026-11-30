@@ -8,6 +8,11 @@ class AddIsActiveToOrganizers extends Migration
 {
     public function up()
     {
+        // CreateOrganizersTable already creates this column on fresh installs.
+        if ($this->db->fieldExists('is_active', 'organizers')) {
+            return;
+        }
+
         $this->forge->addColumn('organizers', [
             'is_active' => [
                 'type'       => 'TINYINT',
@@ -20,6 +25,6 @@ class AddIsActiveToOrganizers extends Migration
 
     public function down()
     {
-        $this->forge->dropColumn('organizers', 'is_active');
+        // Kept: the column belongs to CreateOrganizersTable on fresh installs.
     }
 }

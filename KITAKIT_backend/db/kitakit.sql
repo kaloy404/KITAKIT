@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 29, 2026 at 05:48 AM
+-- Generation Time: Nov 29, 2026 at 11:40 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -69,7 +69,11 @@ INSERT INTO `api_tokens` (`id`, `user_type`, `user_id`, `token_hash`, `expires_a
 (3, 'admin', 1, '0809cd7e6e8445c14c9a5bef3ce1fbbe61ade2fdcbe201ca92e4cab0dd72febd', '2026-12-06 04:13:10', NULL),
 (4, 'admin', 1, '97ae618004bcc613e0407847f4ba54092d5fd0bf6c36da8a5641a9901fc4b18d', '2026-12-06 04:14:44', NULL),
 (5, 'admin', 1, '04882538e422a50ceb3f86c646fa4e23e8011c8b6e247577955ed0ddb826ae07', '2026-12-06 04:45:18', NULL),
-(6, 'organizer', 1, '8497c3fe86111a9268b4b7aff108224dddd4c5a6d54acb119fd4885116bbbb6f', '2026-12-06 05:17:03', NULL);
+(6, 'organizer', 1, '8497c3fe86111a9268b4b7aff108224dddd4c5a6d54acb119fd4885116bbbb6f', '2026-12-06 05:17:03', NULL),
+(7, 'admin', 1, '66d046064e7a99cc033d0bf61c0bf26eb5a515f20dc08e4df6091c6f3a382f18', '2026-12-06 09:15:39', NULL),
+(8, 'organizer', 1, '23575c4aadd2b6a18d9f41b4ece5727e1afcc2ddd47dffc32e1d887ff941d703', '2026-12-06 09:15:54', NULL),
+(9, 'organizer', 1, 'd6f9aeb62cd9b61f8fd214fd388f3d92afb4ceda2ca9e00822b33bd4f8a34749', '2026-12-06 09:16:01', NULL),
+(10, 'organizer', 1, '54f5883716c7f4643dcabf023872b2e53821c67ef75631a301d29aefad01ca0c', '2026-12-06 10:29:35', NULL);
 
 -- --------------------------------------------------------
 
@@ -171,6 +175,63 @@ CREATE TABLE `auth_token_logins` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `events`
+--
+
+CREATE TABLE `events` (
+  `id` int UNSIGNED NOT NULL,
+  `organizer_id` int UNSIGNED NOT NULL,
+  `title` varchar(200) COLLATE utf8mb4_general_ci NOT NULL,
+  `description` text COLLATE utf8mb4_general_ci,
+  `category` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `location` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `venue_name` varchar(200) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `address` varchar(500) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `event_date` datetime NOT NULL,
+  `end_date` datetime DEFAULT NULL,
+  `registration_deadline` datetime DEFAULT NULL,
+  `capacity` int UNSIGNED DEFAULT NULL,
+  `image` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `status` varchar(30) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'draft',
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `events`
+--
+
+INSERT INTO `events` (`id`, `organizer_id`, `title`, `description`, `category`, `location`, `venue_name`, `address`, `event_date`, `end_date`, `registration_deadline`, `capacity`, `image`, `status`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 1, 'KitaKits Music Festival 2026', 'Updated event description.', 'Music', 'Cebu City', 'Sample Events Center', 'Cebu City, Philippines', '2026-12-20 09:00:00', '2026-12-20 18:00:00', '2026-12-18 23:59:00', 600, NULL, 'published', '2026-11-29 10:33:41', '2026-11-29 10:35:14', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `event_registrations`
+--
+
+CREATE TABLE `event_registrations` (
+  `id` int UNSIGNED NOT NULL,
+  `event_id` int UNSIGNED NOT NULL,
+  `full_name` varchar(150) COLLATE utf8mb4_general_ci NOT NULL,
+  `email` varchar(190) COLLATE utf8mb4_general_ci NOT NULL,
+  `contact_number` varchar(30) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `status` varchar(20) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'registered',
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `event_registrations`
+--
+
+INSERT INTO `event_registrations` (`id`, `event_id`, `full_name`, `email`, `contact_number`, `status`, `created_at`, `updated_at`) VALUES
+(1, 1, 'Maria Santos', 'maria@example.com', '09123456789', 'registered', '2026-11-29 11:38:34', '2026-11-29 11:38:34');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `migrations`
 --
 
@@ -202,7 +263,10 @@ INSERT INTO `migrations` (`id`, `version`, `class`, `group`, `namespace`, `time`
 (11, '2026-11-28-172358', 'App\\Database\\Migrations\\CreateOrganizersTable', 'default', 'App', 1795886677, 5),
 (12, '2026-11-29-031548', 'App\\Database\\Migrations\\AddPasswordToOrganizers', 'default', 'App', 1795922175, 6),
 (13, '2026-11-29-031749', 'App\\Database\\Migrations\\AddIsActiveToOrganizers', 'default', 'App', 1795922284, 7),
-(14, '2026-11-29-040806', 'App\\Database\\Migrations\\CreateAdminsTable', 'default', 'App', 1795925509, 8);
+(14, '2026-11-29-040806', 'App\\Database\\Migrations\\CreateAdminsTable', 'default', 'App', 1795925509, 8),
+(15, '2026-11-29-084945', 'App\\Database\\Migrations\\CreateEventsTable', 'default', 'App', 1795942503, 9),
+(16, '2026-11-29-093406', 'App\\Database\\Migrations\\AddEventDetailsToEvents', 'default', 'App', 1795946887, 10),
+(17, '2026-11-29-110323', 'App\\Database\\Migrations\\CreateEventRegistrations', 'default', 'App', 1795950218, 11);
 
 -- --------------------------------------------------------
 
@@ -333,6 +397,22 @@ ALTER TABLE `auth_token_logins`
   ADD KEY `user_id` (`user_id`);
 
 --
+-- Indexes for table `events`
+--
+ALTER TABLE `events`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `organizer_id` (`organizer_id`);
+
+--
+-- Indexes for table `event_registrations`
+--
+ALTER TABLE `event_registrations`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_event_attendee_email` (`event_id`,`email`),
+  ADD KEY `event_id` (`event_id`),
+  ADD KEY `status` (`status`);
+
+--
 -- Indexes for table `migrations`
 --
 ALTER TABLE `migrations`
@@ -372,7 +452,7 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `api_tokens`
 --
 ALTER TABLE `api_tokens`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `auth_groups_users`
@@ -411,10 +491,22 @@ ALTER TABLE `auth_token_logins`
   MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `events`
+--
+ALTER TABLE `events`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `event_registrations`
+--
+ALTER TABLE `event_registrations`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `organizers`
@@ -461,6 +553,18 @@ ALTER TABLE `auth_permissions_users`
 --
 ALTER TABLE `auth_remember_tokens`
   ADD CONSTRAINT `auth_remember_tokens_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `events`
+--
+ALTER TABLE `events`
+  ADD CONSTRAINT `events_organizer_id_foreign` FOREIGN KEY (`organizer_id`) REFERENCES `organizers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `event_registrations`
+--
+ALTER TABLE `event_registrations`
+  ADD CONSTRAINT `event_registrations_event_id_foreign` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
