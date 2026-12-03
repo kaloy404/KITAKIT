@@ -1,0 +1,56 @@
+.kit-ticket-logo {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: var(--ticket-logo-size, 48px);
+  height: var(--ticket-logo-size, 48px);
+
+  color: #ff6023;
+}
+
+.kit-ticket-logo .kit-ticket-icon {
+  position: absolute;
+
+  width: 77.083%;
+  height: 77.083%;
+
+  color: inherit;
+  stroke-width: 1.9;
+
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kit-ticket-logo .kit-ticket-icon--back {
+  transform:
+    translate(-13.5%, -10.8%)
+    rotate(-19deg);
+}
+
+.kit-ticket-logo .kit-ticket-icon--front {
+  transform:
+    translate(13.5%, 8.1%)
+    rotate(-12deg);
+}
+
+a:hover .kit-ticket-logo .kit-ticket-icon--back {
+  transform:
+    translate(-18.9%, -13.5%)
+    rotate(-25deg);
+}
+
+a:hover .kit-ticket-logo .kit-ticket-icon--front {
+  transform:
+    translate(18.9%, 13.5%)
+    rotate(-5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-ticket-logo .kit-ticket-icon {
+    transition: none;
+  }
+}

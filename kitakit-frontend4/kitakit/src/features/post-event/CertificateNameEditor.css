@@ -1,0 +1,24 @@
+/* Scoped to certificate layout; uses the existing Organizer theme. */
+.pe .pce-editor { min-width: 0; display: grid; gap: 16px; }
+.pce-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pe .pce-heading p { margin-bottom: 0; font-size: 13px; }
+.pce-tag, .pce-caption { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--kit-text-secondary, #bcad9e); }
+.pce-tag { padding: 7px 10px; border: 1px solid var(--kit-border, #3b3026); border-radius: 8px; color: var(--kit-accent-foreground, #ff9b6b); }
+.pce-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 270px; padding: 28px; text-align: center; background: var(--kit-surface-secondary, #181512); border: 1px dashed var(--kit-border-strong, #514031); border-radius: 14px; }
+.pce-icon { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 18px; margin-bottom: 16px; color: var(--kit-accent-foreground, #ff9b6b); background: var(--kit-accent-soft, rgba(255,104,38,.1)); }
+.pe .pce-placeholder p { max-width: 270px; margin-bottom: 0; font-size: 13px; }
+.pce-canvas { position: relative; container-type: inline-size; width: 100%; overflow: hidden; border-radius: 8px; background: var(--kit-surface-secondary, #181512); isolation: isolate; outline: 1px solid var(--kit-border, #3b3026); }
+.pce-canvas > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; user-select: none; pointer-events: none; image-orientation: none; }
+.pe .pce-canvas .pce-name { position: absolute; z-index: 1; display: block; width: max-content; max-width: none; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; outline: 1px dashed #c9632c; outline-offset: 3px; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; line-height: 1.1; white-space: nowrap; cursor: grab; touch-action: none; user-select: none; }
+.pe .pce-canvas .pce-name:active { cursor: grabbing; }
+.pe .pce-canvas .pce-name:focus-visible { outline: 2px solid #e56c32; }
+.pe .pce-canvas .pce-name:disabled { cursor: default; }
+.pe .pce-controls { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--kit-border, #3b3026); }
+.pce-range { display: grid; gap: 8px; font-size: 13px; }
+.pce-range > span { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pce-range strong { color: var(--kit-accent-foreground, #ff9b6b); font-variant-numeric: tabular-nums; }
+.pe .pce-range input[type="range"] { padding: 0; border: 0; background: transparent; accent-color: var(--kit-accent, #ff6826); cursor: pointer; }
+.pce-properties { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.pce-properties .pe-field { margin-bottom: 0; }
+.pce-controls > .pe-button { justify-self: start; }
+@media (max-width: 600px) { .pe .pce-editor { padding: 16px; } .pce-placeholder { min-height: 220px; padding: 20px; } }

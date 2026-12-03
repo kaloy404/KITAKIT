@@ -1,0 +1,3209 @@
+/* ==========================================================
+   KITAKIT — AI ASSISTANT & PROMOTION STUDIO
+
+   Shared design system
+   Floating promotional assistant
+   Full event promotion workspace
+   Adaptive light and dark appearance
+========================================================== */
+
+/* ==========================================================
+   01. SHARED DESIGN TOKENS
+========================================================== */
+
+.org-ai-studio,
+.ais-floating {
+  --ais-surface: var(--kit-surface, #ffffff);
+  --ais-secondary: var(--kit-surface-secondary, #f8f7f5);
+  --ais-hover: var(--kit-hover, #faf8f5);
+
+  --ais-text: var(--kit-text, #211c17);
+  --ais-description: var(--kit-text-secondary, #625950);
+  --ais-muted: var(--kit-text-muted, #736b62);
+
+  --ais-border: var(--kit-border, #e7e3dd);
+  --ais-border-strong: var(--kit-border-strong, #d4d0c8);
+
+  --ais-accent: var(--kit-accent-foreground, #c64a16);
+  --ais-accent-solid: var(--kit-accent, #ff6023);
+  --ais-accent-soft: var(--kit-accent-soft, #fff0e8);
+  --ais-accent-border: var(--kit-accent-border, #ffd9c8);
+
+  --ais-input: var(--kit-input-background, #ffffff);
+
+  --ais-elevated-start: #ffffff;
+  --ais-elevated-end: #fcf8f4;
+  --ais-elevated-border: #ded5ca;
+
+  --ais-highlight: rgba(255, 255, 255, 0.95);
+  --ais-ambient: rgba(255, 96, 35, 0.065);
+
+  --ais-facebook: #1877f2;
+  --ais-facebook-icon: #1877f2;
+
+  --ais-panel-shadow:
+    0 6px 16px rgba(35, 27, 18, 0.08),
+    0 24px 65px rgba(35, 27, 18, 0.13);
+
+  --ais-card-shadow:
+    0 2px 5px rgba(35, 27, 18, 0.035),
+    0 8px 24px rgba(35, 27, 18, 0.045);
+
+  --ais-radius: 15px;
+
+  --ais-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ais-transition:
+    background-color 240ms var(--ais-ease),
+    border-color 240ms var(--ais-ease),
+    color 240ms var(--ais-ease),
+    box-shadow 240ms var(--ais-ease);
+
+  font-family:
+    "Inter Variable",
+    "Inter",
+    sans-serif;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: var(--ais-text);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ==========================================================
+   02. DARK MODE
+========================================================== */
+
+:root[data-organizer-theme="dark"]
+:is(.org-ai-studio, .ais-floating) {
+  --ais-elevated-start: #34291f;
+  --ais-elevated-end: #261f19;
+  --ais-elevated-border: #514034;
+
+  --ais-highlight: rgba(255, 224, 193, 0.075);
+  --ais-ambient: rgba(255, 96, 35, 0.085);
+
+  --ais-facebook-icon: #6ba5ff;
+
+  --ais-panel-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.22),
+    0 25px 70px rgba(0, 0, 0, 0.42);
+
+  --ais-card-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12),
+    0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+
+/* ==========================================================
+   03. SCOPED COMPONENT RESET
+========================================================== */
+
+:is(.org-ai-studio, .ais-floating),
+:is(.org-ai-studio, .ais-floating) *,
+:is(.org-ai-studio, .ais-floating) *::before,
+:is(.org-ai-studio, .ais-floating) *::after {
+  box-sizing: border-box;
+}
+
+:is(.org-ai-studio, .ais-floating)
+:is(h2, h3, p) {
+  margin: 0;
+}
+
+:is(.org-ai-studio, .ais-floating)
+:is(button, textarea, select, input) {
+  font-family: inherit;
+}
+
+:is(.org-ai-studio, .ais-floating) button {
+  cursor: pointer;
+}
+
+:is(.org-ai-studio, .ais-floating)
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:is(.org-ai-studio, .ais-floating)
+button:focus-visible {
+  outline: 2px solid var(--ais-accent-solid);
+  outline-offset: 3px;
+}
+
+:is(.org-ai-studio, .ais-floating) svg {
+  flex-shrink: 0;
+}
+
+:is(.org-ai-studio, .ais-floating) [hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================================
+   04. ORIGINAL NEURAL ORB
+
+   Shared between:
+   - Floating assistant launcher
+   - Floating assistant header
+   - Full workspace header
+   - Full workspace empty state
+========================================================== */
+
+:is(.org-ai-studio, .ais-floating) .ais-orb {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 64px;
+  height: 64px;
+
+  min-width: 0;
+  max-width: 100%;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+:is(.org-ai-studio, .ais-floating) .ais-orb > svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  overflow: hidden;
+}
+
+:is(.org-ai-studio, .ais-floating) .ais-orbit {
+  transform-origin: center;
+  transform-box: view-box;
+
+  animation:
+    kitakitOrbit
+    32s linear infinite;
+}
+
+:is(.org-ai-studio, .ais-floating) .ais-wireframe {
+  transform-origin: center;
+  transform-box: view-box;
+
+  animation:
+    kitakitWireframe
+    24s linear infinite;
+}
+
+:is(.org-ai-studio, .ais-floating) .ais-orb-core {
+  fill: var(--ais-accent);
+
+  transform-origin: center;
+  transform-box: fill-box;
+
+  animation:
+    kitakitOrbPulse
+    4s ease-in-out infinite;
+}
+
+:root[data-organizer-theme="dark"]
+:is(.org-ai-studio, .ais-floating)
+.ais-orb-core {
+  fill: #fff1df;
+}
+
+
+/* ORIGINAL ORBITAL ANIMATIONS */
+
+@keyframes kitakitOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kitakitWireframe {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kitakitOrbPulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================
+   05. GLOBAL FLOATING ASSISTANT
+
+   Fixed independently from page scrolling and sidebar width.
+========================================================== */
+
+.ais-floating {
+  --ais-float-size: 76px;
+  --ais-float-inset: 24px;
+
+  position: fixed;
+
+  right:
+    max(
+      var(--ais-float-inset),
+      env(safe-area-inset-right, 0px)
+    );
+
+  bottom:
+    max(
+      var(--ais-float-inset),
+      env(safe-area-inset-bottom, 0px)
+    );
+
+  z-index: 80;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 14px;
+
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+
+  pointer-events: none;
+}
+
+.ais-floating > * {
+  pointer-events: auto;
+}
+
+
+/* ==========================================================
+   06. FLOATING NEURAL ORB LAUNCHER
+
+   Premium obsidian surface in both themes.
+   Preserves the original orange neural orb.
+========================================================== */
+
+.ais-floating .ais-floating-trigger {
+  position: relative;
+
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: var(--ais-float-size);
+  height: var(--ais-float-size);
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid #8c5132;
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 18%,
+      rgba(255, 126, 62, 0.17),
+      transparent 75%
+    ),
+    linear-gradient(
+      145deg,
+      #38251b,
+      #1a1411 78%
+    );
+
+  color: #fff1df;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 190, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.18),
+    0 0 22px rgba(255, 96, 35, 0.10);
+
+  overflow: visible;
+
+  transition:
+    border-color 300ms var(--ais-ease),
+    box-shadow 300ms var(--ais-ease),
+    background-color 300ms var(--ais-ease);
+}
+
+
+/* Metallic edge highlight */
+
+.ais-floating .ais-floating-trigger::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 1px;
+
+  z-index: -1;
+
+  border-radius: 23px;
+
+  border-top:
+    1px solid rgba(255, 218, 188, 0.16);
+
+  pointer-events: none;
+}
+
+
+/* Subtle ambient illumination */
+
+.ais-floating .ais-floating-trigger::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -7px;
+
+  z-index: -2;
+
+  border-radius: 30px;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255, 96, 35, 0.13),
+      transparent 72%
+    );
+
+  opacity: 0.75;
+
+  pointer-events: none;
+
+  animation:
+    kitakitAssistantGlow
+    5s ease-in-out infinite;
+}
+
+@keyframes kitakitAssistantGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+
+/* Original neural orb dimensions */
+
+.ais-floating
+.ais-floating-trigger
+.ais-orb {
+  width: calc(var(--ais-float-size) - 6px);
+  height: calc(var(--ais-float-size) - 6px);
+
+  max-width: none;
+  max-height: none;
+}
+
+.ais-floating
+.ais-floating-trigger
+.ais-orb-core {
+  fill: #fff1df;
+}
+
+
+/* ==========================================================
+   07. LAUNCHER INTERACTION
+========================================================== */
+
+@media (hover: hover) {
+  .ais-floating .ais-floating-trigger:hover {
+    border-color: #ff9b65;
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 220, 190, 0.24),
+      0 6px 18px rgba(0, 0, 0, 0.26),
+      0 14px 36px rgba(0, 0, 0, 0.22),
+      0 0 28px rgba(255, 96, 35, 0.24);
+  }
+
+  .ais-floating
+  .ais-floating-trigger:hover
+  .ais-wireframe {
+    filter:
+      drop-shadow(
+        0 0 2px rgba(255, 145, 92, 0.4)
+      );
+  }
+}
+
+.ais-floating .ais-floating-trigger.is-open {
+  border-color: #ff945c;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 190, 0.2),
+    0 0 0 3px rgba(255, 96, 35, 0.09),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ==========================================================
+   08. FLOATING TOOLTIP
+========================================================== */
+
+.ais-floating .ais-floating-tooltip {
+  position: absolute;
+
+  top: 50%;
+  right: calc(100% + 13px);
+
+  z-index: 2;
+
+  padding: 8px 12px;
+
+  border: 1px solid #59402f;
+  border-radius: 8px;
+
+  background: #241b15;
+
+  color: #fff1df;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.5;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform:
+    translate(6px, -50%);
+
+  pointer-events: none;
+
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, 0.15);
+
+  transition:
+    opacity 200ms ease,
+    visibility 200ms ease,
+    transform 240ms var(--ais-ease);
+}
+
+.ais-floating .ais-floating-tooltip::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  right: -4px;
+
+  width: 7px;
+  height: 7px;
+
+  border-top: 1px solid #59402f;
+  border-right: 1px solid #59402f;
+
+  background: #241b15;
+
+  transform:
+    translateY(-50%)
+    rotate(45deg);
+}
+
+.ais-floating
+.ais-floating-trigger:focus-visible
+.ais-floating-tooltip {
+  opacity: 1;
+  visibility: visible;
+
+  transform:
+    translate(0, -50%);
+}
+
+@media (hover: hover) {
+  .ais-floating
+  .ais-floating-trigger:hover
+  .ais-floating-tooltip {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+      translate(0, -50%);
+  }
+}
+
+
+/* ==========================================================
+   09. FLOATING ASSISTANT PANEL
+
+   Non-modal, compact promotional productivity tool.
+========================================================== */
+
+.ais-floating .ais-floating-panel {
+  position: absolute;
+
+  right: 0;
+  bottom: calc(var(--ais-float-size) + 14px);
+
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  width:
+    min(
+      380px,
+      calc(100vw - 32px)
+    );
+
+  max-height:
+    calc(
+      100vh -
+      var(--ais-float-size) -
+      var(--ais-float-inset) -
+      35px
+    );
+
+  max-height:
+    calc(
+      100dvh -
+      var(--ais-float-size) -
+      max(
+        var(--ais-float-inset),
+        env(safe-area-inset-bottom, 0px)
+      ) -
+      35px
+    );
+
+  min-height: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--ais-elevated-border);
+
+  border-radius: 20px;
+
+  background: var(--ais-surface);
+
+  color: var(--ais-text);
+
+  box-shadow:
+    inset 0 1px 0 var(--ais-highlight),
+    var(--ais-panel-shadow);
+
+  transform-origin: bottom right;
+}
+
+.ais-floating .ais-floating-panel::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 12%;
+  right: 12%;
+
+  z-index: 2;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 145, 92, 0.65),
+      rgba(203, 155, 247, 0.35),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   10. FLOATING PANEL HEADER
+========================================================== */
+
+.ais-floating .ais-floating-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 14px;
+
+  border-bottom:
+    1px solid var(--ais-border);
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      var(--ais-ambient),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      var(--ais-elevated-start),
+      var(--ais-elevated-end)
+    );
+}
+
+.ais-floating
+.ais-floating-header
+.ais-orb {
+  width: 48px;
+  height: 48px;
+}
+
+.ais-floating .ais-floating-title {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ais-floating .ais-floating-title h2 {
+  color: var(--ais-text);
+
+  font-size: 15px;
+  font-weight: 750;
+
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.ais-floating .ais-floating-title p {
+  margin-top: 3px;
+
+  color: var(--ais-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* Close control */
+
+.ais-floating .ais-floating-close {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 9px;
+
+  background: var(--ais-surface);
+
+  color: var(--ais-description);
+
+  transition: var(--ais-transition);
+}
+
+.ais-floating .ais-floating-close:hover {
+  border-color: var(--ais-accent-border);
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+}
+
+
+/* ==========================================================
+   11. SCROLLABLE FLOATING CONTENT
+========================================================== */
+
+.ais-floating .ais-floating-body {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 13px;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 18px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior-y: contain;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--ais-border-strong)
+    transparent;
+}
+
+.ais-floating .ais-floating-body > * {
+  flex-shrink: 0;
+
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+/* ==========================================================
+   12. ASSISTANT INTRODUCTION
+========================================================== */
+
+.ais-floating .ais-floating-intro {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin-bottom: 2px;
+}
+
+.ais-floating .ais-floating-intro h3 {
+  color: var(--ais-text);
+
+  font-size: 22px;
+  font-weight: 750;
+
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.ais-floating .ais-floating-intro p {
+  color: var(--ais-description);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================================
+   13. FLOATING EVENT SELECTOR
+========================================================== */
+
+.ais-floating .ais-floating-label {
+  margin-bottom: -6px;
+
+  color: var(--ais-description);
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ais-floating .ais-floating-select {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+
+  padding: 0 12px;
+
+  border:
+    1px solid var(--ais-border-strong);
+
+  border-radius: 10px;
+
+  background: var(--ais-input);
+
+  transition: var(--ais-transition);
+}
+
+.ais-floating
+.ais-floating-select
+> svg:first-child {
+  color: var(--ais-accent);
+}
+
+.ais-floating
+.ais-floating-select
+> svg:last-child {
+  position: absolute;
+
+  top: 50%;
+  right: 12px;
+
+  color: var(--ais-muted);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+}
+
+.ais-floating .ais-floating-select select {
+  display: block;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 11px 20px 11px 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--ais-text);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  text-overflow: ellipsis;
+
+  box-shadow: none;
+}
+
+.ais-floating
+.ais-floating-select
+select:focus {
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  box-shadow: none;
+}
+
+.ais-floating
+.ais-floating-select
+select option {
+  background: var(--ais-surface);
+
+  color: var(--ais-text);
+}
+
+.ais-floating
+.ais-floating-select:focus-within {
+  border-color: var(--ais-accent-solid);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 96, 35, 0.08);
+}
+
+
+/* ==========================================================
+   14. PROMOTIONAL TASK CARDS
+========================================================== */
+
+.ais-floating .ais-floating-tasks {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.ais-floating .ais-floating-task {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 55px;
+
+  padding: 9px 11px;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 11px;
+
+  background: var(--ais-secondary);
+
+  color: var(--ais-text);
+
+  font-size: 12px;
+  font-weight: 550;
+
+  text-align: left;
+  line-height: 1.5;
+
+  transition:
+    var(--ais-transition),
+    transform 220ms var(--ais-ease);
+}
+
+.ais-floating
+.ais-floating-task-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid var(--ais-accent-border);
+
+  border-radius: 9px;
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+
+  transition: var(--ais-transition);
+}
+
+.ais-floating
+.ais-floating-task
+> span:nth-child(2) {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.ais-floating
+.ais-floating-task
+> svg:last-child {
+  color: var(--ais-muted);
+
+  transition:
+    transform 220ms var(--ais-ease),
+    color 220ms ease;
+}
+
+@media (hover: hover) {
+  .ais-floating
+  .ais-floating-task:hover:not(:disabled) {
+    border-color: var(--ais-accent-border);
+
+    background: var(--ais-hover);
+
+    transform: translateX(2px);
+  }
+
+  .ais-floating
+  .ais-floating-task:hover:not(:disabled)
+  > svg:last-child {
+    color: var(--ais-accent);
+
+    transform: translateX(2px);
+  }
+}
+
+.ais-floating
+.ais-floating-task:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+
+/* Selected promotional task */
+
+.ais-floating .ais-floating-task.is-selected {
+  border-color: var(--ais-accent-solid);
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-text);
+
+  box-shadow:
+    inset 3px 0 0 var(--ais-accent-solid),
+    0 0 0 2px rgba(255, 96, 35, 0.045);
+}
+
+.ais-floating
+.ais-floating-task.is-selected
+.ais-floating-task-icon {
+  border-color: var(--ais-accent-solid);
+
+  background: var(--ais-accent-solid);
+
+  color: #21140d;
+}
+
+.ais-floating
+.ais-floating-task.is-selected
+> svg:last-child {
+  color: var(--ais-accent);
+}
+
+
+/* ==========================================================
+   15. FLOATING ASSISTANT BUTTONS
+========================================================== */
+
+.ais-floating .ais-floating-primary,
+.ais-floating .ais-floating-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+  min-height: 42px;
+
+  padding: 11px 13px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.5;
+
+  transition:
+    var(--ais-transition),
+    transform 220ms var(--ais-ease);
+}
+
+
+/* Prepare caption */
+
+.ais-floating .ais-floating-primary {
+  margin-top: 3px;
+
+  border-color:
+    rgba(255, 145, 92, 0.45);
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffb286,
+      #ff6023 78%
+    );
+
+  color: #21140d;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 5px 16px rgba(255, 96, 35, 0.14);
+}
+
+.ais-floating
+.ais-floating-primary:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 7px 20px rgba(255, 96, 35, 0.23);
+
+  transform: translateY(-1px);
+}
+
+
+/* Open workspace / Continue existing draft */
+
+.ais-floating .ais-floating-secondary {
+  margin-top: -5px;
+
+  border-color: var(--ais-border);
+
+  background: var(--ais-secondary);
+
+  color: var(--ais-description);
+}
+
+.ais-floating
+.ais-floating-secondary:hover:not(:disabled) {
+  border-color: var(--ais-accent-border);
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+}
+
+.ais-floating
+:is(
+  .ais-floating-primary,
+  .ais-floating-secondary
+):active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.ais-floating
+.ais-floating-primary:disabled {
+  border-color: var(--ais-border);
+
+  background: var(--ais-secondary);
+
+  color: var(--ais-muted);
+
+  opacity: 0.65;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   16. FLOATING STATUS & APPROVAL NOTE
+========================================================== */
+
+.ais-floating .ais-floating-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 0;
+
+  color: var(--ais-muted);
+
+  font-size: 10px;
+
+  text-align: center;
+  line-height: 1.65;
+}
+
+.ais-floating .ais-floating-note svg {
+  margin-top: 1px;
+
+  color: var(--ais-accent);
+}
+
+
+/* ==========================================================
+   17. FULL EVENT PROMOTION WORKSPACE
+========================================================== */
+
+.org-ai-studio {
+  position: relative;
+
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--ais-elevated-border);
+
+  border-radius: var(--ais-radius);
+
+  background: var(--ais-surface);
+
+  box-shadow: var(--ais-card-shadow);
+
+  container-name: ai-studio;
+  container-type: inline-size;
+
+  transition: var(--ais-transition);
+}
+
+
+/* Workspace ambient lighting */
+
+.org-ai-studio::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      var(--ais-ambient),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(180, 126, 229, 0.025),
+      transparent 45%
+    );
+
+  pointer-events: none;
+}
+
+.org-ai-studio::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 145, 92, 0.5),
+      rgba(203, 155, 247, 0.3),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   18. WORKSPACE HEADER
+========================================================== */
+
+.org-ai-studio .ais-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  min-width: 0;
+
+  padding-bottom: 15px;
+
+  border-bottom:
+    1px solid var(--ais-border);
+}
+
+.org-ai-studio .ais-identity {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.org-ai-studio
+.ais-identity
+> div:last-child {
+  min-width: 0;
+}
+
+.org-ai-studio .ais-identity .ais-orb {
+  width: 58px;
+  height: 58px;
+}
+
+.org-ai-studio .ais-identity h2 {
+  color: var(--ais-text);
+
+  font-size: 19px;
+  font-weight: 750;
+
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+
+.org-ai-studio .ais-identity p {
+  margin-top: 4px;
+
+  color: var(--ais-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.org-ai-studio .ais-header-actions {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 7px;
+}
+
+
+/* ==========================================================
+   19. REUSABLE WORKSPACE ACTIONS
+========================================================== */
+
+.org-ai-studio .ais-icon-action,
+.org-ai-studio .ais-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 37px;
+
+  padding: 9px 12px;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 9px;
+
+  background: var(--ais-surface);
+
+  color: var(--ais-description);
+
+  font-size: 11px;
+  font-weight: 550;
+
+  line-height: 1.5;
+
+  transition:
+    var(--ais-transition),
+    transform 220ms var(--ais-ease);
+}
+
+.org-ai-studio .ais-icon-action {
+  min-width: 37px;
+
+  white-space: nowrap;
+}
+
+.org-ai-studio
+:is(
+  .ais-icon-action,
+  .ais-secondary-action
+):hover:not(:disabled) {
+  border-color: var(--ais-accent-border);
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+}
+
+.org-ai-studio
+:is(
+  .ais-icon-action,
+  .ais-secondary-action
+):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.org-ai-studio
+.ais-secondary-action
+svg {
+  color: var(--ais-accent);
+}
+
+
+/* ==========================================================
+   20. TWO-COLUMN WORKSPACE
+========================================================== */
+
+.org-ai-studio .ais-workspace {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.org-ai-studio .ais-workspace > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+/* ==========================================================
+   21. CONTENT CREATION AREA
+========================================================== */
+
+.org-ai-studio .ais-conversation {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-conversation-body {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 20px;
+
+  min-width: 0;
+  min-height: 310px;
+
+  max-height: 540px;
+
+  padding: 10px 6px 10px 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior-y: contain;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--ais-border-strong)
+    transparent;
+}
+
+
+/* ==========================================================
+   22. WORKSPACE EMPTY STATE
+========================================================== */
+
+.org-ai-studio .ais-welcome {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 300px;
+
+  padding: 24px 16px;
+
+  text-align: center;
+}
+
+.org-ai-studio .ais-welcome .ais-orb {
+  width: 120px;
+  height: 120px;
+
+  max-width: 120px;
+  max-height: 120px;
+
+  margin-bottom: 13px;
+}
+
+.org-ai-studio .ais-welcome h3 {
+  color: var(--ais-text);
+
+  font-size: clamp(20px, 2.8cqi, 27px);
+
+  font-weight: 750;
+
+  letter-spacing: -0.05em;
+  line-height: 1.25;
+}
+
+.org-ai-studio .ais-welcome p {
+  max-width: 320px;
+
+  margin-top: 10px;
+
+  color: var(--ais-muted);
+
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+
+/* ==========================================================
+   23. PROMOTIONAL REQUEST
+========================================================== */
+
+.org-ai-studio .ais-user-message {
+  align-self: flex-end;
+
+  width: fit-content;
+  max-width: 88%;
+
+  padding: 12px 15px;
+
+  border:
+    1px solid var(--ais-accent-border);
+
+  border-radius:
+    13px 13px 4px 13px;
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-text);
+
+  font-size: 13px;
+  line-height: 1.75;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+
+/* ==========================================================
+   24. AI CONTENT RESPONSE
+========================================================== */
+
+.org-ai-studio .ais-ai-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-message-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid var(--ais-accent-border);
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--ais-accent-soft),
+      var(--ais-secondary)
+    );
+
+  color: var(--ais-accent);
+}
+
+.org-ai-studio .ais-message-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-assistant-name {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--ais-text);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.org-ai-studio .ais-response-intro {
+  color: var(--ais-description);
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+
+/* ==========================================================
+   25. GENERATED CAPTION CARD
+========================================================== */
+
+.org-ai-studio .ais-caption-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--ais-elevated-border);
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--ais-elevated-start),
+      var(--ais-elevated-end)
+    );
+
+  box-shadow:
+    inset 0 1px 0 var(--ais-highlight);
+
+  transition: var(--ais-transition);
+}
+
+.org-ai-studio .ais-caption-card:focus-within {
+  border-color: var(--ais-accent);
+}
+
+.org-ai-studio .ais-caption-text {
+  min-width: 0;
+
+  padding: 16px;
+
+  color: var(--ais-text);
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   26. CAPTION EDITOR
+========================================================== */
+
+.org-ai-studio .ais-caption-editor {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 150px;
+
+  padding: 16px;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--ais-text);
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  resize: vertical;
+
+  box-shadow: none;
+}
+
+.org-ai-studio .ais-caption-editor:focus {
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   27. CAPTION ACTIONS
+========================================================== */
+
+.org-ai-studio .ais-caption-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 8px 12px;
+
+  border-top:
+    1px solid var(--ais-border);
+}
+
+.org-ai-studio .ais-caption-actions button {
+  display: grid;
+  place-items: center;
+
+  width: 33px;
+  height: 33px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: var(--ais-description);
+
+  transition: var(--ais-transition);
+}
+
+.org-ai-studio
+.ais-caption-actions
+button:hover:not(:disabled) {
+  border-color: var(--ais-accent-border);
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+}
+
+
+/* ==========================================================
+   28. LOADING INDICATOR
+========================================================== */
+
+.org-ai-studio .ais-loading {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  width: fit-content;
+  max-width: 100%;
+
+  padding: 11px 13px;
+
+  border:
+    1px solid var(--ais-accent-border);
+
+  border-radius: 10px;
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+
+  font-size: 12px;
+}
+
+:is(.org-ai-studio, .ais-floating) .ais-spinner {
+  animation:
+    kitakitAISpin
+    1s linear infinite;
+}
+
+@keyframes kitakitAISpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================================================
+   29. TASK & REVISION SUGGESTIONS
+========================================================== */
+
+.org-ai-studio .ais-suggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-suggestions button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  min-height: 32px;
+
+  padding: 7px 11px;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 30px;
+
+  background: var(--ais-secondary);
+
+  color: var(--ais-description);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  transition:
+    var(--ais-transition),
+    transform 200ms var(--ais-ease);
+}
+
+.org-ai-studio
+.ais-suggestions
+button svg {
+  color: var(--ais-accent);
+}
+
+.org-ai-studio
+.ais-suggestions
+button:hover:not(:disabled) {
+  border-color: var(--ais-accent-border);
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+
+  transform: translateY(-1px);
+}
+
+.org-ai-studio
+.ais-suggestions
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+
+/* ==========================================================
+   30. PROMOTIONAL INSTRUCTION COMPOSER
+========================================================== */
+
+.org-ai-studio .ais-composer {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px;
+
+  border:
+    1px solid var(--ais-border-strong);
+
+  border-radius: 13px;
+
+  background: var(--ais-input);
+
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.025);
+
+  transition: var(--ais-transition);
+}
+
+.org-ai-studio .ais-composer:focus-within {
+  border-color: var(--ais-accent-solid);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 96, 35, 0.07);
+}
+
+.org-ai-studio .ais-composer textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  max-height: 180px;
+
+  padding: 4px;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--ais-text);
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  resize: vertical;
+
+  box-shadow: none;
+}
+
+.org-ai-studio
+.ais-composer
+textarea::placeholder {
+  color: var(--ais-muted);
+
+  opacity: 1;
+}
+
+.org-ai-studio
+.ais-composer
+textarea:is(:focus, :disabled) {
+  border: 0;
+
+  background: transparent;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   31. COMPOSER TOOLBAR
+========================================================== */
+
+.org-ai-studio .ais-composer-toolbar {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding-top: 10px;
+
+  border-top:
+    1px solid var(--ais-border);
+}
+
+
+/* ==========================================================
+   32. WORKSPACE EVENT SELECTOR
+========================================================== */
+
+.org-ai-studio .ais-select {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  flex: 0 1 auto;
+
+  gap: 7px;
+
+  min-width: 0;
+  max-width: 245px;
+
+  min-height: 36px;
+
+  padding: 0 9px;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 9px;
+
+  background: var(--ais-secondary);
+
+  transition: var(--ais-transition);
+}
+
+.org-ai-studio
+.ais-select
+> svg:first-child {
+  color: var(--ais-accent);
+}
+
+.org-ai-studio
+.ais-select
+> svg:last-child {
+  position: absolute;
+
+  right: 8px;
+
+  color: var(--ais-muted);
+
+  pointer-events: none;
+}
+
+.org-ai-studio .ais-select select {
+  display: block;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 8px 18px 8px 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--ais-text);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  text-overflow: ellipsis;
+
+  box-shadow: none;
+}
+
+.org-ai-studio .ais-select select:focus {
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  box-shadow: none;
+}
+
+.org-ai-studio .ais-select select option {
+  background: var(--ais-surface);
+
+  color: var(--ais-text);
+}
+
+.org-ai-studio .ais-select:focus-within {
+  border-color: var(--ais-accent);
+
+  outline:
+    2px solid var(--ais-accent);
+
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   33. FACEBOOK PLATFORM INDICATOR
+========================================================== */
+
+.org-ai-studio .ais-platform {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 7px;
+
+  min-height: 36px;
+
+  padding: 6px 10px;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 9px;
+
+  background: var(--ais-secondary);
+
+  color: var(--ais-description);
+
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.org-ai-studio .ais-platform svg {
+  color: var(--ais-facebook-icon);
+}
+
+
+/* ==========================================================
+   34. GENERATE CAPTION BUTTON
+========================================================== */
+
+.org-ai-studio .ais-send {
+  display: grid;
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  margin-left: auto;
+
+  padding: 0;
+
+  border:
+    1px solid rgba(255, 145, 92, 0.4);
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffb286,
+      #ff6023 75%
+    );
+
+  color: #21140d;
+
+  box-shadow:
+    0 3px 12px rgba(255, 96, 35, 0.16);
+
+  transition:
+    transform 220ms var(--ais-ease),
+    box-shadow 220ms ease,
+    opacity 220ms ease;
+}
+
+.org-ai-studio
+.ais-send:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 18px rgba(255, 96, 35, 0.24);
+}
+
+.org-ai-studio
+.ais-send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.org-ai-studio .ais-send:disabled {
+  opacity: 0.38;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   35. FACEBOOK PREVIEW PANEL
+========================================================== */
+
+.org-ai-studio .ais-preview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 16px;
+
+  border:
+    1px solid var(--ais-elevated-border);
+
+  border-radius: 13px;
+
+  background: var(--ais-secondary);
+
+  box-shadow:
+    inset 0 1px 0 var(--ais-highlight);
+}
+
+.org-ai-studio .ais-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-preview-header > div {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-preview-header svg {
+  color: var(--ais-facebook-icon);
+}
+
+.org-ai-studio .ais-preview-header h3 {
+  color: var(--ais-text);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: -0.025em;
+}
+
+.org-ai-studio .ais-draft-label {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 7px;
+
+  background: var(--ais-surface);
+
+  color: var(--ais-muted);
+
+  font-size: 10px;
+  font-weight: 550;
+
+  white-space: nowrap;
+}
+
+.org-ai-studio .ais-draft-label::before {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--ais-accent);
+}
+
+
+/* ==========================================================
+   36. FACEBOOK POST CARD
+========================================================== */
+
+.org-ai-studio .ais-facebook-post {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+
+  min-width: 0;
+
+  padding: 14px;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--ais-border);
+
+  border-radius: 11px;
+
+  background: var(--ais-surface);
+}
+
+
+/* Facebook page identity */
+
+.org-ai-studio .ais-facebook-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-page-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 37px;
+  height: 37px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid var(--ais-accent-border);
+
+  border-radius: 50%;
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-accent);
+}
+
+.org-ai-studio
+.ais-facebook-profile
+> div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-facebook-profile strong {
+  color: var(--ais-text);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+.org-ai-studio .ais-facebook-profile small {
+  color: var(--ais-muted);
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+
+/* Facebook caption */
+
+.org-ai-studio .ais-facebook-caption {
+  min-width: 0;
+
+  max-height: 280px;
+
+  overflow-y: auto;
+
+  color: var(--ais-text);
+
+  font-size: 12px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  scrollbar-width: thin;
+}
+
+
+/* ==========================================================
+   37. EVENT POSTER PREVIEW
+========================================================== */
+
+.org-ai-studio .ais-poster {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: 420px;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+
+  background: var(--ais-secondary);
+}
+
+.org-ai-studio .ais-poster-empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 180px;
+
+  aspect-ratio: 16 / 10;
+
+  padding: 18px;
+
+  border:
+    1px dashed var(--ais-border-strong);
+
+  border-radius: 9px;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      var(--ais-ambient),
+      transparent 65%
+    ),
+    var(--ais-secondary);
+
+  color: var(--ais-accent);
+
+  text-align: center;
+
+  transition: var(--ais-transition);
+}
+
+.org-ai-studio
+.ais-poster-empty:hover:not(:disabled) {
+  border-color: var(--ais-accent);
+
+  background-color: var(--ais-accent-soft);
+}
+
+.org-ai-studio .ais-poster-empty strong {
+  color: var(--ais-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+.org-ai-studio .ais-poster-empty small {
+  color: var(--ais-muted);
+
+  font-size: 11px;
+}
+
+
+/* ==========================================================
+   38. DECORATIVE FACEBOOK SOCIAL ACTIONS
+========================================================== */
+
+.org-ai-studio .ais-social-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  gap: 12px;
+
+  padding: 12px 4px 2px;
+
+  border-top:
+    1px solid var(--ais-border);
+
+  color: var(--ais-muted);
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   39. PUBLISHING ACTIONS
+========================================================== */
+
+.org-ai-studio .ais-publishing-actions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.org-ai-studio .ais-publishing-actions > * {
+  min-width: 0;
+}
+
+.org-ai-studio
+.ais-publishing-actions
+.ais-publish {
+  grid-column: 1 / -1;
+}
+
+
+/* ==========================================================
+   40. FACEBOOK PUBLISH BUTTON
+========================================================== */
+
+.org-ai-studio .ais-publish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 43px;
+
+  padding: 10px 14px;
+
+  border:
+    1px solid transparent;
+
+  border-radius: 9px;
+
+  background: var(--ais-facebook);
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.5;
+
+  box-shadow:
+    0 3px 10px rgba(24, 119, 242, 0.12);
+
+  transition:
+    background-color 220ms ease,
+    transform 220ms var(--ais-ease),
+    box-shadow 220ms ease;
+}
+
+.org-ai-studio
+.ais-publish:hover:not(:disabled) {
+  background: #1468d8;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 15px rgba(24, 119, 242, 0.18);
+}
+
+.org-ai-studio
+.ais-publish:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.org-ai-studio .ais-publish:disabled {
+  opacity: 0.4;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   41. ORGANIZER APPROVAL NOTE
+========================================================== */
+
+.org-ai-studio .ais-approval-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 6px;
+
+  color: var(--ais-muted);
+
+  font-size: 10px;
+
+  text-align: center;
+  line-height: 1.65;
+}
+
+.org-ai-studio .ais-approval-note svg {
+  margin-top: 2px;
+}
+
+
+/* ==========================================================
+   42. PUBLICATION REVIEW PANEL
+========================================================== */
+
+.org-ai-studio .ais-review-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  border:
+    1px solid var(--ais-accent-border);
+
+  border-radius: 11px;
+
+  background: var(--ais-accent-soft);
+
+  color: var(--ais-text);
+}
+
+.org-ai-studio .ais-review-panel > svg {
+  color: var(--ais-accent);
+}
+
+.org-ai-studio .ais-review-description {
+  flex: 1;
+
+  min-width: 150px;
+}
+
+.org-ai-studio .ais-review-description strong {
+  display: block;
+
+  color: var(--ais-text);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.org-ai-studio .ais-review-description p {
+  margin-top: 4px;
+
+  color: var(--ais-description);
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+
+/* ==========================================================
+   43. VALIDATION & STATUS FEEDBACK
+========================================================== */
+
+.org-ai-studio .ais-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding: 11px 13px;
+
+  border:
+    1px solid
+    var(--kit-warning-border, #f0ddb2);
+
+  border-radius: 10px;
+
+  background:
+    var(--kit-warning-soft, #fdf2dc);
+
+  color:
+    var(--kit-warning, #a7620b);
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+.org-ai-studio .ais-message svg {
+  margin-top: 2px;
+}
+
+.org-ai-studio .ais-message > span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   44. MEDIUM WORKSPACE RESPONSIVENESS
+========================================================== */
+
+@container ai-studio (max-width: 1000px) {
+  .org-ai-studio .ais-workspace {
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+
+    gap: 15px;
+  }
+
+  .org-ai-studio .ais-preview {
+    padding: 13px;
+  }
+
+  .org-ai-studio .ais-facebook-post {
+    padding: 11px;
+  }
+
+  .org-ai-studio .ais-publishing-actions {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .org-ai-studio .ais-select {
+    max-width: 190px;
+  }
+}
+
+
+/* ==========================================================
+   45. TABLET & NARROW WORKSPACE
+========================================================== */
+
+@container ai-studio (max-width: 740px) {
+  .org-ai-studio .ais-workspace {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 16px;
+  }
+
+  .org-ai-studio .ais-conversation-body {
+    min-height: 270px;
+
+    max-height: 480px;
+  }
+
+  .org-ai-studio .ais-welcome {
+    min-height: 260px;
+  }
+
+  .org-ai-studio .ais-welcome .ais-orb {
+    width: 105px;
+    height: 105px;
+  }
+
+  .org-ai-studio .ais-preview {
+    padding: 14px;
+  }
+
+  .org-ai-studio .ais-publishing-actions {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .org-ai-studio .ais-select {
+    max-width: 240px;
+  }
+
+  .org-ai-studio .ais-poster {
+    max-height: 350px;
+  }
+
+  .org-ai-studio .ais-poster-empty {
+    min-height: 170px;
+
+    max-height: 250px;
+  }
+}
+
+
+/* ==========================================================
+   46. MOBILE WORKSPACE
+========================================================== */
+
+@container ai-studio (max-width: 480px) {
+  .org-ai-studio .ais-header {
+    gap: 8px;
+  }
+
+  .org-ai-studio .ais-identity {
+    gap: 9px;
+  }
+
+  .org-ai-studio .ais-identity h2 {
+    font-size: 16px;
+  }
+
+  .org-ai-studio .ais-identity p {
+    font-size: 11px;
+  }
+
+  .org-ai-studio .ais-identity .ais-orb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .org-ai-studio .ais-icon-action {
+    min-width: 35px;
+    min-height: 35px;
+
+    padding: 7px;
+  }
+
+  .org-ai-studio .ais-icon-action span {
+    display: none;
+  }
+
+  .org-ai-studio .ais-welcome {
+    min-height: 240px;
+
+    padding: 20px 10px;
+  }
+
+  .org-ai-studio .ais-welcome .ais-orb {
+    width: 90px;
+    height: 90px;
+  }
+
+  .org-ai-studio .ais-welcome h3 {
+    font-size: 21px;
+  }
+
+  .org-ai-studio .ais-user-message {
+    max-width: 94%;
+
+    font-size: 12px;
+  }
+
+  .org-ai-studio .ais-ai-message {
+    gap: 7px;
+  }
+
+  .org-ai-studio .ais-message-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .org-ai-studio .ais-caption-text {
+    padding: 12px;
+
+    font-size: 12px;
+  }
+
+  .org-ai-studio .ais-suggestions {
+    gap: 5px;
+  }
+
+  .org-ai-studio .ais-suggestions button {
+    min-height: 34px;
+
+    font-size: 11px;
+  }
+
+  .org-ai-studio .ais-composer {
+    padding: 10px;
+  }
+
+  .org-ai-studio .ais-composer-toolbar {
+    gap: 6px;
+  }
+
+  .org-ai-studio .ais-select {
+    flex: 1;
+
+    max-width: none;
+  }
+
+  .org-ai-studio .ais-select select {
+    font-size: 11px;
+  }
+
+  .org-ai-studio .ais-platform {
+    gap: 0;
+
+    padding: 7px 9px;
+
+    font-size: 0;
+  }
+
+  .org-ai-studio .ais-preview,
+  .org-ai-studio .ais-facebook-post {
+    padding: 11px;
+  }
+
+  .org-ai-studio .ais-review-description {
+    flex-basis: calc(100% - 35px);
+  }
+
+  .org-ai-studio .ais-review-panel button {
+    flex: 1;
+  }
+}
+
+
+/* ==========================================================
+   47. EXTRA SMALL WORKSPACE
+========================================================== */
+
+@container ai-studio (max-width: 320px) {
+  .org-ai-studio .ais-header {
+    flex-wrap: wrap;
+  }
+
+  .org-ai-studio .ais-identity h2 {
+    font-size: 15px;
+  }
+
+  .org-ai-studio .ais-identity .ais-orb {
+    width: 38px;
+    height: 38px;
+  }
+
+  .org-ai-studio .ais-composer-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .org-ai-studio .ais-select {
+    flex-basis: 100%;
+  }
+
+  .org-ai-studio .ais-publishing-actions {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* ==========================================================
+   48. MOBILE FLOATING ASSISTANT
+
+   Responsive independent from organizer sidebar.
+========================================================== */
+
+@media (max-width: 640px) {
+  .org-ai-studio {
+    gap: 13px;
+
+    padding: 13px;
+
+    border-radius: 12px;
+  }
+
+  .ais-floating {
+    --ais-float-size: 66px;
+    --ais-float-inset: 16px;
+  }
+
+  .ais-floating .ais-floating-trigger {
+    border-radius: 21px;
+  }
+
+  .ais-floating .ais-floating-trigger::before {
+    border-radius: 19px;
+  }
+
+  .ais-floating .ais-floating-panel {
+    width:
+      min(
+        360px,
+        calc(100vw - 32px)
+      );
+
+    border-radius: 17px;
+  }
+
+  .ais-floating .ais-floating-header {
+    padding: 12px;
+  }
+
+  .ais-floating .ais-floating-body {
+    gap: 12px;
+
+    padding: 15px;
+  }
+
+  .ais-floating .ais-floating-intro h3 {
+    font-size: 21px;
+  }
+
+  .ais-floating .ais-floating-task {
+    min-height: 54px;
+  }
+
+  .ais-floating
+  :is(
+    .ais-floating-primary,
+    .ais-floating-secondary,
+    .ais-floating-select
+  ) {
+    min-height: 44px;
+  }
+
+  .ais-floating .ais-floating-tooltip {
+    display: none;
+  }
+}
+
+
+/* ==========================================================
+   49. EXTRA SMALL MOBILE DEVICES
+========================================================== */
+
+@media (max-width: 360px) {
+  .ais-floating {
+    --ais-float-size: 60px;
+    --ais-float-inset: 12px;
+
+    max-width: calc(100vw - 24px);
+  }
+
+  .ais-floating .ais-floating-panel {
+    width: calc(100vw - 24px);
+
+    border-radius: 15px;
+  }
+
+  .ais-floating
+  .ais-floating-header
+  .ais-orb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ais-floating .ais-floating-title h2 {
+    font-size: 13px;
+  }
+
+  .ais-floating .ais-floating-title p {
+    font-size: 10px;
+  }
+
+  .ais-floating .ais-floating-body {
+    gap: 10px;
+
+    padding: 12px;
+  }
+
+  .ais-floating .ais-floating-intro h3 {
+    font-size: 19px;
+  }
+
+  .ais-floating .ais-floating-task {
+    gap: 8px;
+
+    padding: 8px;
+  }
+
+  .ais-floating .ais-floating-task-icon {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+
+/* ==========================================================
+   50. SHORT VIEWPORTS & LANDSCAPE DEVICES
+========================================================== */
+
+@media (max-height: 560px) {
+  .ais-floating {
+    --ais-float-size: 58px;
+    --ais-float-inset: 12px;
+  }
+
+  .ais-floating .ais-floating-panel {
+    bottom:
+      calc(var(--ais-float-size) + 9px);
+
+    max-height:
+      calc(
+        100dvh -
+        var(--ais-float-size) -
+        max(
+          var(--ais-float-inset),
+          env(safe-area-inset-bottom, 0px)
+        ) -
+        22px
+      );
+  }
+
+  .ais-floating .ais-floating-header {
+    padding: 10px 13px;
+  }
+
+  .ais-floating
+  .ais-floating-header
+  .ais-orb {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ais-floating .ais-floating-body {
+    padding: 13px;
+  }
+
+  .ais-floating .ais-floating-trigger {
+    border-radius: 19px;
+  }
+
+  .ais-floating .ais-floating-trigger::before {
+    border-radius: 17px;
+  }
+}
+
+
+/* ==========================================================
+   51. OLDER BROWSER FALLBACK
+========================================================== */
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1100px) {
+    .org-ai-studio .ais-workspace {
+      grid-template-columns:
+        minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .org-ai-studio .ais-composer-toolbar {
+      flex-wrap: wrap;
+    }
+
+    .org-ai-studio .ais-select {
+      flex: 1;
+
+      max-width: none;
+    }
+
+    .org-ai-studio .ais-publishing-actions {
+      grid-template-columns:
+        minmax(0, 1fr);
+    }
+  }
+}
+
+
+/* ==========================================================
+   52. REDUCED MOTION ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.org-ai-studio, .ais-floating) *,
+  :is(.org-ai-studio, .ais-floating) *::before,
+  :is(.org-ai-studio, .ais-floating) *::after {
+    animation: none !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .ais-floating .ais-floating-trigger::after {
+    opacity: 0.5;
+  }
+}
+
+.org-ai-studio a.ais-platform {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.org-ai-studio a.ais-platform:hover {
+  border-color: #ff792b;
+  color: #ffad7b;
+}
+
+.org-ai-studio a.ais-platform:focus-visible {
+  outline: 2px solid #ffad7b;
+  outline-offset: 3px;
+}
+
+.ais-page-avatar {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.ais-page-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* ==========================================================
+   END OF KITAKIT AI ASSISTANT & PROMOTION STUDIO
+========================================================== */

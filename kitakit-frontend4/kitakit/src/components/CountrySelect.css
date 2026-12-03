@@ -1,0 +1,69 @@
+/* =========================================================
+   KITAKIT — COUNTRY / TERRITORY SELECT
+   Shared authentication design system
+========================================================= */
+
+.kit-auth-country select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+/* Placeholder */
+
+.kit-auth-country select:invalid {
+  color: #a18d7c;
+}
+
+/* Leading icon */
+
+.kit-auth-country > .kit-auth-country-globe {
+  position: absolute;
+  left: 15px;
+
+  color: #b39a84;
+  pointer-events: none;
+}
+
+/* Dropdown chevron */
+
+.kit-auth-country > .kit-auth-country-chevron {
+  position: absolute;
+  left: auto;
+  right: 15px;
+
+  color: #b39a84;
+  pointer-events: none;
+
+  transition: transform 180ms ease;
+}
+
+/* Native dropdown options */
+
+.kit-auth-country select option {
+  background: #17120e;
+  color: var(--auth-text);
+  font-size: 14px;
+}
+
+.kit-auth-country select option:disabled {
+  color: var(--auth-muted);
+}
+
+/* Disabled state */
+
+.kit-auth-country select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-auth-country > .kit-auth-country-chevron {
+    transition: none;
+  }
+}

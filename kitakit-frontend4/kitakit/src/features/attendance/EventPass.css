@@ -1,0 +1,29 @@
+.kit-event-pass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.kit-event-pass canvas {
+  display: block;
+
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+}
+
+.kit-event-pass [hidden] {
+  display: none !important;
+}
+
+.kit-event-pass .ka-button {
+  max-width: 100%;
+  white-space: normal;
+}

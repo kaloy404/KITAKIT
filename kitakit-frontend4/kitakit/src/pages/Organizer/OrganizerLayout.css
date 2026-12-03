@@ -1,0 +1,843 @@
+/* ==========================================================
+   KITAKIT — ORGANIZER LAYOUT
+
+   Global workspace foundation
+   Responsive navigation
+   Shared interface components
+   Floating AI assistant coordination
+========================================================== */
+
+/* ==========================================================
+   01. ORGANIZER FOUNDATION
+========================================================== */
+
+.org-dashboard {
+  /* Existing organizer palette */
+
+  --org-bg: #120f0c;
+  --org-sidebar: #17130f;
+
+  --org-surface: #1c1713;
+  --org-surface-hover: #251d17;
+  --org-surface-raised: #292019;
+
+  --org-primary: #ff6023;
+  --org-primary-hover: #ff783f;
+  --org-primary-soft: #3b2419;
+
+  --org-text: #f8efe2;
+  --org-text-secondary: #b5a79b;
+  --org-muted: #8f8074;
+
+  --org-border: #362b23;
+  --org-border-light: #49392d;
+
+  --org-green: #75c79b;
+  --org-yellow: #e7b869;
+  --org-red: #f27d76;
+
+  /* Workspace dimensions */
+
+  --org-sidebar-width: 234px;
+  --org-sidebar-collapsed: 76px;
+
+  --org-header-height: 68px;
+  --org-page-padding: 26px;
+
+  --org-radius: 15px;
+
+  --org-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shared overlay coordination */
+
+  --org-toast-inset: 24px;
+
+  --org-assistant-clearance: 114px;
+
+  --org-overlay-z: 90;
+  --org-toast-z: 200;
+
+  position: relative;
+
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--org-sidebar-width)
+    minmax(0, 1fr);
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background:
+    var(--kit-background, var(--org-bg));
+
+  color:
+    var(--kit-text, var(--org-text));
+
+  font-family:
+    "Inter Variable",
+    "Inter",
+    sans-serif;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  color-scheme: light;
+
+  transition:
+    grid-template-columns
+      420ms var(--org-ease),
+    background-color
+      280ms var(--org-ease),
+    color
+      280ms var(--org-ease);
+}
+
+:root[data-organizer-theme="dark"]
+.org-dashboard {
+  color-scheme: dark;
+}
+
+.org-dashboard.sidebar-collapsed {
+  grid-template-columns:
+    var(--org-sidebar-collapsed)
+    minmax(0, 1fr);
+}
+
+
+/* ==========================================================
+   02. SCOPED ORGANIZER RESET
+========================================================== */
+
+.org-dashboard,
+.org-dashboard *,
+.org-dashboard *::before,
+.org-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.org-dashboard
+:is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.org-dashboard
+:is(
+  button,
+  input,
+  select,
+  textarea
+) {
+  font: inherit;
+}
+
+.org-dashboard
+:is(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.org-dashboard button {
+  cursor: pointer;
+}
+
+.org-dashboard button:disabled {
+  cursor: not-allowed;
+}
+
+.org-dashboard a {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+.org-dashboard
+:is(
+  button,
+  a,
+  input,
+  select,
+  textarea
+):focus-visible {
+  outline:
+    2px solid var(--org-primary);
+
+  outline-offset: 3px;
+}
+
+.org-dashboard ::selection {
+  background: var(--org-primary);
+
+  color: #21140d;
+}
+
+
+/* ==========================================================
+   03. MAIN ORGANIZER WORKSPACE
+========================================================== */
+
+.org-main {
+  min-width: 0;
+
+  width: 100%;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.org-content {
+  width: 100%;
+  min-width: 0;
+
+  max-width: 1680px;
+
+  margin-inline: auto;
+
+  padding: var(--org-page-padding);
+
+  padding-bottom: 18px;
+}
+
+
+/* Additional bottom space prevents the floating
+   launcher from obscuring the final page controls. */
+
+.org-dashboard.has-ai-assistant
+.org-content {
+  padding-bottom:
+    max(
+      18px,
+      var(--org-assistant-clearance)
+    );
+}
+
+
+/* ==========================================================
+   04. SHARED BUTTON FOUNDATION
+========================================================== */
+
+.org-dashboard
+:is(
+  .org-primary-button,
+  .org-secondary-button,
+  .org-cream-button
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding: 10px 15px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  white-space: nowrap;
+
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms var(--org-ease);
+}
+
+.org-dashboard
+:is(
+  .org-primary-button,
+  .org-secondary-button,
+  .org-cream-button
+) svg {
+  flex-shrink: 0;
+}
+
+.org-dashboard
+:is(
+  .org-primary-button,
+  .org-secondary-button,
+  .org-cream-button
+):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.org-dashboard
+:is(
+  .org-primary-button,
+  .org-secondary-button,
+  .org-cream-button
+):disabled {
+  opacity: 0.45;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   05. PRIMARY BUTTON
+========================================================== */
+
+.org-dashboard .org-primary-button {
+  background: var(--org-primary);
+
+  color: #190d07;
+}
+
+.org-dashboard
+.org-primary-button:hover:not(:disabled) {
+  background: var(--org-primary-hover);
+
+  box-shadow:
+    0 5px 14px rgba(255, 96, 35, 0.14);
+
+  transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   06. SECONDARY BUTTON
+========================================================== */
+
+.org-dashboard .org-secondary-button {
+  border-color:
+    var(--kit-border, var(--org-border));
+
+  background:
+    var(--kit-surface, var(--org-surface));
+
+  color:
+    var(--kit-text, var(--org-text));
+}
+
+.org-dashboard
+.org-secondary-button:hover:not(:disabled) {
+  border-color:
+    var(
+      --kit-border-strong,
+      var(--org-border-light)
+    );
+
+  background:
+    var(
+      --kit-hover,
+      var(--org-surface-hover)
+    );
+}
+
+
+/* ==========================================================
+   07. CREAM BUTTON
+========================================================== */
+
+.org-dashboard .org-cream-button {
+  background: #f8efe2;
+
+  color: #24170f;
+}
+
+.org-dashboard
+.org-cream-button:hover:not(:disabled) {
+  background: #ffd5b8;
+}
+
+
+/* ==========================================================
+   08. ICON BUTTONS
+========================================================== */
+
+.org-dashboard .org-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color:
+    var(
+      --kit-text-secondary,
+      var(--org-text-secondary)
+    );
+
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms var(--org-ease);
+}
+
+.org-dashboard
+.org-icon-button:hover:not(:disabled) {
+  border-color:
+    var(--kit-border, var(--org-border));
+
+  background:
+    var(
+      --kit-hover,
+      var(--org-surface-hover)
+    );
+
+  color:
+    var(--kit-text, var(--org-text));
+}
+
+.org-dashboard
+.org-icon-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+
+/* ==========================================================
+   09. SHARED TEXT UTILITIES
+========================================================== */
+
+.org-dashboard .org-eyebrow {
+  display: inline-block;
+
+  color:
+    var(
+      --kit-accent-foreground,
+      #c64a16
+    );
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.org-dashboard .org-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color:
+    var(
+      --kit-accent-foreground,
+      #c64a16
+    );
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color 200ms ease;
+}
+
+.org-dashboard
+.org-text-button:hover:not(:disabled) {
+  color:
+    var(--kit-text, var(--org-text));
+}
+
+
+/* ==========================================================
+   10. SHARED SELECT
+========================================================== */
+
+.org-dashboard .org-select {
+  min-height: 39px;
+
+  max-width: 100%;
+
+  padding: 8px 12px;
+
+  border:
+    1px solid
+    var(--kit-border, var(--org-border));
+
+  border-radius: 9px;
+
+  background:
+    var(
+      --kit-input-background,
+      var(--org-surface)
+    );
+
+  color:
+    var(--kit-text, var(--org-text));
+
+  font-size: 12px;
+
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.org-dashboard .org-select:focus {
+  border-color: var(--org-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 96, 35, 0.07);
+}
+
+
+/* ==========================================================
+   11. TOAST NOTIFICATIONS
+
+   Premium dark toast in either organizer theme.
+========================================================== */
+
+.org-dashboard .org-toast {
+  position: fixed;
+
+  right:
+    max(
+      var(--org-toast-inset),
+      env(safe-area-inset-right, 0px)
+    );
+
+  bottom:
+    max(
+      var(--org-toast-inset),
+      env(safe-area-inset-bottom, 0px)
+    );
+
+  z-index: var(--org-toast-z);
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: max-content;
+
+  min-width:
+    min(280px, calc(100vw - 32px));
+
+  max-width:
+    min(420px, calc(100vw - 32px));
+
+  padding: 13px;
+
+  border: 1px solid #654734;
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #34291f,
+      #241b15
+    );
+
+  color: #f8efe2;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 193, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+
+/* Position beside the floating orb on desktop */
+
+.org-dashboard.has-ai-assistant
+.org-toast {
+  right:
+    max(
+      var(--org-assistant-clearance),
+      calc(
+        env(safe-area-inset-right, 0px)
+        + 90px
+      )
+    );
+}
+
+.org-dashboard .org-toast-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border:
+    1px solid #62412e;
+
+  border-radius: 9px;
+
+  background: #40291d;
+
+  color: #ff945c;
+}
+
+.org-dashboard .org-toast-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.org-dashboard .org-toast-content strong {
+  color: #fff1df;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  letter-spacing: 0.04em;
+}
+
+.org-dashboard .org-toast-content span {
+  color: #d2c0b0;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.org-dashboard .org-toast .org-icon-button {
+  color: #cbb7a5;
+}
+
+.org-dashboard
+.org-toast
+.org-icon-button:hover:not(:disabled) {
+  border-color: #654734;
+
+  background: #443023;
+
+  color: #fff1df;
+}
+
+
+/* ==========================================================
+   12. MOBILE NAVIGATION OVERLAY
+========================================================== */
+
+.org-dashboard .org-mobile-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: var(--org-overlay-z);
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+
+  background: rgba(0, 0, 0, 0.56);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.org-dashboard .org-mobile-menu,
+.org-dashboard .org-mobile-close {
+  display: none;
+}
+
+
+/* Additional protection against overlapping
+   the mobile navigation overlay. */
+
+.org-dashboard.is-mobile-navigation-open
+.ais-floating {
+  visibility: hidden;
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   13. ADAPTIVE SCROLLBAR
+========================================================== */
+
+.org-dashboard * {
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--kit-border-strong, #47382c)
+    transparent;
+}
+
+
+/* ==========================================================
+   14. LARGE LAPTOP RESPONSIVENESS
+========================================================== */
+
+@media (max-width: 1200px) {
+  .org-dashboard {
+    --org-page-padding: 22px;
+    --org-sidebar-width: 220px;
+  }
+}
+
+
+/* ==========================================================
+   15. TABLET NAVIGATION
+========================================================== */
+
+@media (max-width: 900px) {
+  .org-dashboard,
+  .org-dashboard.sidebar-collapsed {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    --org-page-padding: 20px;
+  }
+
+  .org-dashboard .org-mobile-menu,
+  .org-dashboard .org-mobile-close {
+    display: inline-flex;
+  }
+}
+
+
+/* ==========================================================
+   16. MOBILE WORKSPACE
+========================================================== */
+
+@media (max-width: 640px) {
+  .org-dashboard {
+    --org-page-padding: 15px;
+    --org-header-height: 62px;
+
+    --org-toast-inset: 16px;
+
+    --org-assistant-clearance: 96px;
+  }
+
+  .org-dashboard .org-toast {
+    right:
+      max(
+        16px,
+        env(safe-area-inset-right, 0px)
+      );
+
+    bottom:
+      max(
+        16px,
+        env(safe-area-inset-bottom, 0px)
+      );
+
+    width: calc(100% - 32px);
+
+    min-width: 0;
+    max-width: 420px;
+  }
+
+  /* Place toast above the floating assistant */
+
+  .org-dashboard.has-ai-assistant
+  .org-toast {
+    right:
+      max(
+        16px,
+        env(safe-area-inset-right, 0px)
+      );
+
+    bottom:
+      max(
+        96px,
+        calc(
+          env(safe-area-inset-bottom, 0px)
+          + 80px
+        )
+      );
+  }
+}
+
+
+/* ==========================================================
+   17. EXTRA SMALL DEVICES
+========================================================== */
+
+@media (max-width: 360px) {
+  .org-dashboard {
+    --org-page-padding: 12px;
+
+    --org-assistant-clearance: 86px;
+  }
+
+  .org-dashboard .org-toast {
+    right: 12px;
+
+    width: calc(100% - 24px);
+
+    gap: 9px;
+
+    padding: 11px;
+  }
+
+  .org-dashboard.has-ai-assistant
+  .org-toast {
+    right:
+      max(
+        12px,
+        env(safe-area-inset-right, 0px)
+      );
+
+    bottom:
+      max(
+        86px,
+        calc(
+          env(safe-area-inset-bottom, 0px)
+          + 74px
+        )
+      );
+  }
+
+  .org-dashboard .org-toast-icon {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+
+/* ==========================================================
+   18. REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .org-dashboard,
+  .org-dashboard *,
+  .org-dashboard *::before,
+  .org-dashboard *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================
+   END OF ORGANIZER LAYOUT
+========================================================== */

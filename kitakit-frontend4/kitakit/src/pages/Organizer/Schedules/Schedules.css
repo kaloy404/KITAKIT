@@ -1,0 +1,2181 @@
+/* ============================================================
+   KITAKIT — SCHEDULES
+   Complete stylesheet: workspace foundation + calendar refinements.
+   Uses OrganizerTheme.css tokens; no changes to JSX or API required.
+============================================================ */
+
+/* 01 — Workspace foundation */
+.kk-calendar {
+  --kc-bg: var(--kit-background, #121110);
+  --kc-panel: var(--kit-surface, #211812);
+  --kc-input: var(--kit-input-background, #171310);
+  --kc-hover: var(--kit-hover, #30241c);
+  --kc-text: var(--kit-text, #f8efe2);
+  --kc-muted: var(--kit-text-muted, #b5a79b);
+  --kc-line: var(--kit-border, #49392d);
+  --kc-accent: var(--kit-accent, #ff6023);
+  --kc-accent-text: var(--kit-accent-text, #241107);
+  --kc-accent-foreground: var(--kit-accent-foreground, #ffa475);
+  --kc-success: var(--kit-success, #80c6a0);
+  --kc-warning: var(--kit-warning, #e6b16e);
+  --kc-danger: var(--kit-danger, #ed8984);
+  --kc-success-bg: var(--kit-success-soft, #203329);
+  --kc-warning-bg: var(--kit-warning-soft, #342c20);
+  --kc-danger-bg: var(--kit-danger-soft, #382320);
+  --kc-event: var(--kc-accent-foreground);
+  --kc-session: var(--kit-info, #91aef2);
+  --kc-registration: var(--kc-warning);
+  --kc-checkin: var(--kc-success);
+  --kc-hour: 64px; /* Must match Schedules.jsx positioning calculations. */
+  --kc-transition: 180ms cubic-bezier(.22, 1, .36, 1);
+  container-type: inline-size;
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  color: var(--kc-text);
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+:where([data-organizer-theme="light"], [data-theme="light"], .light, .light-mode, .theme-light) .kk-calendar {
+  --kc-bg: var(--kit-background, #f5f4f1);
+  --kc-panel: var(--kit-surface, #fff);
+  --kc-input: var(--kit-input-background, #fcfbf9);
+  --kc-hover: var(--kit-hover, #f8f6f2);
+  --kc-text: var(--kit-text, #201d1a);
+  --kc-muted: var(--kit-text-muted, #746d65);
+  --kc-line: var(--kit-border, #e2ded7);
+  --kc-accent-foreground: var(--kit-accent-foreground, #b94315);
+  --kc-success: var(--kit-success, #19734c);
+  --kc-warning: var(--kit-warning, #93600e);
+  --kc-danger: var(--kit-danger, #b93832);
+  --kc-success-bg: var(--kit-success-soft, #e8f4ed);
+  --kc-warning-bg: var(--kit-warning-soft, #fcf1dc);
+  --kc-danger-bg: var(--kit-danger-soft, #fcebea);
+  --kc-session: var(--kit-info, #315e9b);
+}
+.kk-calendar *, .kk-calendar *::before, .kk-calendar *::after { box-sizing: border-box; }
+.kk-calendar :where(h1,h2,h3,p) { margin: 0; }
+.kk-calendar :where(button,input,select) { font: inherit; }
+.kk-calendar :where(button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 34px; padding: 8px 11px; border: 1px solid var(--kc-line);
+  border-radius: 8px; background: var(--kc-input); color: var(--kc-text);
+  cursor: pointer; font-size: 12px; font-weight: 550;
+  transition: background var(--kc-transition), border-color var(--kc-transition), color var(--kc-transition);
+}
+.kk-calendar :where(button:not(:disabled):hover) { background: var(--kc-hover); border-color: var(--kc-accent); }
+.kk-calendar :where(button:disabled) { opacity: .5; cursor: not-allowed; }
+.kk-calendar :where(button svg) { flex-shrink: 0; }
+.kk-calendar :where(input,select) {
+  width: 100%; min-width: 0; padding: 10px 12px;
+  border: 1px solid var(--kc-line); border-radius: 8px;
+  background: var(--kc-input); color: var(--kc-text);
+}
+.kk-calendar :where(select option) { background: var(--kc-panel); color: var(--kc-text); }
+.kk-calendar .kc-primary {
+  background: var(--kc-accent); border-color: transparent; color: var(--kc-accent-text);
+  font-weight: 700;
+}
+.kk-calendar .kc-primary:hover:not(:disabled) { background: var(--kit-accent-hover, #ff824e); }
+
+/* 02 — Header and calendar shell */
+.kc-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.kc-eyebrow { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 750; letter-spacing: .13em; color: var(--kc-muted); }
+.kk-calendar .kc-header h1 { font-size: clamp(28px, 3vw, 38px); line-height: 1.12; font-weight: 720; letter-spacing: -.045em; }
+.kc-header h1 span { color: var(--kc-accent-foreground); }
+.kc-header p { margin-top: 7px; color: var(--kc-muted); font-size: 13px; }
+.kc-actions, .kc-nav, .kc-views { display: flex; align-items: center; flex-wrap: wrap; }
+.kc-actions { justify-content: flex-end; }
+.kc-workspace {
+  display: grid; min-width: 0; border: 1px solid var(--kc-line);
+  border-radius: 16px; background: var(--kc-panel); overflow: hidden;
+}
+.kc-side { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--kc-line); }
+.kc-side > label { display: grid; gap: 8px; color: var(--kc-muted); min-width: 0; }
+.kc-main { display: flex; flex-direction: column; min-width: 0; background: var(--kc-panel); }
+.kk-calendar > .kc-main, .kk-calendar > .kc-empty {
+  border: 1px solid var(--kc-line); border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb,var(--kc-accent) 5%, transparent), transparent 65%), var(--kc-panel);
+}
+.kc-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--kc-line); }
+.kc-nav { gap: 4px; }
+.kk-calendar .kc-nav button svg { width: 15px; height: 15px; }
+.kc-views { background: var(--kc-input); border-radius: 9px; }
+.kk-calendar .kc-views button { background: transparent; border-color: transparent; }
+
+/* 03 — Mini calendar and event summary */
+.kc-mini-head { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.kk-calendar .kc-mini-head .kc-nav button { width: 26px; min-height: 26px; padding: 0; background: transparent; }
+.kc-mini-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; }
+.kc-mini-grid > small { padding: 4px 0; font-size: 10px; color: var(--kc-muted); }
+.kk-calendar .kc-mini-grid button { min-width: 0; padding: 0; border-color: transparent; background: transparent; }
+.kk-calendar .kc-mini-grid button.outside { color: var(--kc-muted); opacity: .5; }
+.kk-calendar .kc-mini-grid button.today { border-color: var(--kc-accent); }
+.kc-summary { display: flex; flex-direction: column; }
+.kc-summary-count { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 9px; row-gap: 2px; background: color-mix(in srgb,var(--kc-accent) 8%,var(--kc-panel)); border: 1px solid color-mix(in srgb,var(--kc-accent) 20%,var(--kc-line)); }
+.kc-summary-count > svg { color: var(--kc-accent-foreground); }
+.kc-summary-count > span { grid-column: 2; color: var(--kc-muted); }
+.kk-calendar .kc-window { display: grid; width: 100%; text-align: left; }
+.kc-window > svg:first-child { color: var(--kc-accent-foreground); }
+.kc-legend { display: grid; gap: 9px; }
+.kc-legend span { display: flex; align-items: center; gap: 7px; color: var(--kc-muted); }
+.kc-event { --kind: var(--kc-event); }
+.kc-session { --kind: var(--kc-session); }
+.kc-registration { --kind: var(--kc-registration); }
+.kc-checkin { --kind: var(--kc-checkin); }
+.kc-legend i { display: inline-block; border-radius: 3px; background: var(--kind); }
+
+/* 04 — Day/week grid. Keep 64px hours for event placement. */
+.kc-timegrid { display: grid; align-items: stretch; }
+.kc-dayhead { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: sticky; top: 0; z-index: 5; border-right: 1px solid var(--kc-line); border-bottom: 1px solid var(--kc-line); }
+.kc-dayhead small, .kc-zone { color: var(--kc-muted); }
+.kk-calendar .kc-dayhead button { padding: 0; border-color: transparent; background: transparent; }
+.kc-all, .kc-all-label { min-height: 52px; border-bottom: 1px solid var(--kc-line); border-right: 1px solid var(--kc-line); padding: 5px; }
+.kc-all-label { display: grid; place-items: center; position: sticky; background: var(--kc-panel); color: var(--kc-muted); font-size: 10px; }
+.kc-hours { position: sticky; left: 0; background: var(--kc-panel); border-right: 1px solid var(--kc-line); }
+.kc-hours > div { border-bottom: 1px solid var(--kc-line); }
+.kc-daycol { position: relative; min-width: 0; height: calc(24 * var(--kc-hour)); border-right: 1px solid var(--kc-line); }
+.kk-calendar .kc-slot { display: block; width: 100%; height: var(--kc-hour); padding: 0; border: 0; border-bottom: 1px solid var(--kc-line); border-radius: 0; background: transparent; }
+.kk-calendar .kc-entry { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; min-width: 0; min-height: 0; text-align: left; color: var(--kc-text); background: color-mix(in srgb,var(--kind) 11%,var(--kc-panel)); border: 1px solid color-mix(in srgb,var(--kind) 35%,var(--kc-line)); border-left: 3px solid var(--kind); }
+.kc-entry-label { color: var(--kind); font-weight: 650; }
+
+/* 05 — Month and agenda */
+.kc-month { display: grid; }
+.kc-month > b { padding: 12px 5px; text-align: center; color: var(--kc-muted); font-size: 11px; font-weight: 600; border-bottom: 1px solid var(--kc-line); }
+.kc-month > section { display: flex; flex-direction: column; align-items: stretch; min-width: 0; border-bottom: 1px solid var(--kc-line); border-right: 1px solid var(--kc-line); }
+.kc-month > section.outside { background: color-mix(in srgb,var(--kc-muted) 5%,var(--kc-panel)); }
+.kc-month > section.outside .kc-date-button { color: var(--kc-muted); }
+.kk-calendar .kc-date-button { align-self: flex-start; padding: 4px 8px; min-height: 27px; background: transparent; border-color: transparent; }
+.kc-foot { display: flex; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--kc-line); color: var(--kc-muted); }
+.kc-foot > svg { flex-shrink: 0; }
+
+/* 06 — Schedule editor */
+.kc-dialog { border: 1px solid var(--kc-line); background: var(--kc-panel); color: var(--kc-text); box-shadow: 0 22px 80px #0005; overflow-y: auto; }
+.kc-dialog::backdrop { background: #080604a6; backdrop-filter: blur(4px); }
+.kc-dialog form, .kc-dialog label { display: flex; flex-direction: column; }
+.kc-dialog header, .kc-dialog footer { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.kc-dialog header small { color: var(--kc-accent-foreground); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.kc-dialog header > button { width: 34px; height: 34px; padding: 0; }
+.kc-dialog footer { justify-content: flex-end; }
+.kc-dialog footer .kc-danger { margin-right: auto; }
+.kc-dialog .kc-muted { color: var(--kc-muted); }
+.kc-dialog label { color: var(--kc-text); font-weight: 550; }
+.kc-dialog .kc-error { padding: 10px 12px; border: 1px solid; border-radius: 8px; font-size: 12px; }
+
+/* 07 — Original calendar refinements and responsive rules */
+/* ============================================================
+   WORKSPACE REFINEMENT
+
+   Retains the original two-column layout.
+============================================================ */
+
+.kc-workspace {
+  grid-template-columns:
+    238px
+    minmax(0, 1fr);
+
+  align-items: stretch;
+}
+
+.kc-side {
+  gap: 20px;
+
+  padding: 18px 15px;
+}
+
+.kc-main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   HEADER & PRIMARY ACTIONS
+============================================================ */
+
+.kc-header {
+  align-items: center;
+}
+
+.kc-header > div:first-child {
+  min-width: 0;
+}
+
+.kc-header p {
+  max-width: 480px;
+
+  line-height: 1.65;
+}
+
+.kc-actions {
+  gap: 8px;
+}
+
+.kk-calendar .kc-actions button {
+  min-height: 40px;
+
+  padding: 10px 14px;
+
+  white-space: nowrap;
+}
+
+.kk-calendar .kc-actions .kc-primary {
+  box-shadow:
+    0 3px 12px #ff60231a;
+}
+
+.kk-calendar .kc-actions .kc-primary:hover:not(:disabled) {
+  box-shadow:
+    0 4px 16px #ff60232e;
+}
+
+.kk-calendar .kc-actions button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+
+/* ============================================================
+   EVENT SELECTOR
+
+   Larger and easier to interact with.
+============================================================ */
+
+.kc-side > label {
+  font-size: 11px;
+
+  font-weight: 650;
+}
+
+.kk-calendar .kc-side select {
+  width: 100%;
+
+  min-height: 44px;
+
+  padding: 10px 12px;
+
+  border-radius: 9px;
+
+  font-weight: 550;
+
+  cursor: pointer;
+
+  transition:
+    border-color var(--kc-transition),
+    background var(--kc-transition);
+}
+
+.kk-calendar .kc-side select:hover {
+  border-color: #ff602350;
+}
+
+
+/* ============================================================
+   ACTIVE EVENT INFORMATION
+
+   Displays the selected event date and duration.
+============================================================ */
+
+.kc-event-context {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  margin-top: -10px;
+
+  min-width: 0;
+
+  border: 1px solid var(--kc-line);
+  border-radius: 9px;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-accent) 3%,
+      var(--kc-input)
+    );
+}
+
+.kc-event-context > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--kc-accent-foreground);
+}
+
+.kc-event-context > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.kc-event-context strong {
+  color: var(--kc-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.5;
+}
+
+.kc-event-context small {
+  color: var(--kc-muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   MINI CALENDAR
+============================================================ */
+
+.kc-mini {
+  min-width: 0;
+}
+
+.kc-mini-head {
+  margin-bottom: 12px;
+}
+
+.kc-mini-head h2 {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.kc-mini-grid {
+  gap: 3px;
+}
+
+.kk-calendar .kc-mini-grid button {
+  position: relative;
+
+  min-height: 27px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Activity indicators */
+
+.kk-calendar .kc-mini-grid button.has-activity {
+  font-weight: 700;
+}
+
+.kc-activity-dot {
+  position: absolute;
+
+  bottom: 3px;
+  left: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--kc-accent);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+
+/* Selected date */
+
+.kk-calendar
+.kc-mini-grid
+button[aria-pressed="true"] {
+  background: var(--kc-accent);
+
+  color: var(--kc-accent-text);
+
+  border-color: transparent;
+}
+
+.kk-calendar
+.kc-mini-grid
+button[aria-pressed="true"]
+.kc-activity-dot {
+  background: #190d08;
+}
+
+
+/* Preserve selected color on hover */
+
+.kk-calendar
+.kc-mini-grid
+button[aria-pressed="true"]:hover {
+  background: var(--kit-accent-hover, #ff824e);
+
+  color: var(--kc-accent-text);
+}
+
+
+/* Activity indicator explanation */
+
+.kc-mini-hint {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 10px;
+
+  color: var(--kc-muted);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.kc-mini-hint > i {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--kc-accent);
+}
+
+
+/* ============================================================
+   SCHEDULE SUMMARY
+============================================================ */
+
+.kc-summary {
+  gap: 9px;
+}
+
+.kc-summary > h2 {
+  margin-bottom: 2px;
+
+  color: var(--kc-text);
+
+  font-size: 13px;
+}
+
+.kc-summary-count {
+  padding: 15px 12px;
+
+  border-radius: 10px;
+}
+
+.kc-summary-count strong {
+  font-size: 28px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-summary-count span {
+  font-size: 11px;
+}
+
+
+/* Schedule information cards */
+
+.kk-calendar .kc-window {
+  grid-template-columns:
+    17px
+    minmax(0, 1fr)
+    14px;
+
+  align-items: start;
+
+  padding: 11px 9px;
+
+  gap: 8px;
+
+  min-height: 54px;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  transition:
+    background var(--kc-transition),
+    border-color var(--kc-transition);
+}
+
+.kk-calendar .kc-window:hover:not(:disabled) {
+  background: var(--kc-hover);
+
+  border-color: #ff602340;
+}
+
+.kc-window > svg {
+  margin-top: 2px;
+}
+
+.kc-window > svg:last-child {
+  width: 13px;
+
+  color: var(--kc-muted);
+
+  opacity: 0.7;
+}
+
+.kc-window:hover > svg:last-child {
+  color: var(--kc-accent-foreground);
+
+  opacity: 1;
+}
+
+.kc-window > span {
+  display: grid;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.kc-window strong {
+  font-size: 11px;
+  font-weight: 650;
+
+  line-height: 1.5;
+}
+
+.kc-window small {
+  display: block;
+
+  color: var(--kc-muted);
+
+  font-size: 10px;
+  line-height: 1.65;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   SCHEDULE LEGEND
+============================================================ */
+
+.kc-legend {
+  margin-top: auto;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--kc-line);
+}
+
+.kc-legend span {
+  font-size: 11px;
+}
+
+.kc-legend i {
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 8px;
+}
+
+
+/* ============================================================
+   CALENDAR TOOLBAR
+============================================================ */
+
+.kc-toolbar {
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  background: var(--kc-panel);
+}
+
+.kc-toolbar h2 {
+  min-width: 0;
+
+  color: var(--kc-text);
+
+  font-size: 15px;
+  font-weight: 650;
+
+  letter-spacing: -0.025em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-toolbar .kc-nav {
+  gap: 5px;
+}
+
+.kk-calendar .kc-toolbar button {
+  font-weight: 550;
+}
+
+.kk-calendar .kc-toolbar .kc-nav button {
+  min-height: 34px;
+}
+
+
+/* Go to event shortcut */
+
+.kk-calendar .kc-go-event {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 8px 10px;
+
+  border-color: #ff602330;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-accent) 6%,
+      var(--kc-panel)
+    );
+
+  white-space: nowrap;
+}
+
+.kk-calendar .kc-go-event svg {
+  width: 14px;
+  height: 14px;
+
+  color: var(--kc-accent-foreground);
+}
+
+.kk-calendar .kc-go-event:hover {
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-accent) 12%,
+      var(--kc-panel)
+    );
+}
+
+
+/* ============================================================
+   VIEW SWITCHER
+============================================================ */
+
+.kc-views {
+  flex-wrap: nowrap;
+
+  padding: 3px;
+
+  gap: 2px;
+
+  border: 1px solid var(--kc-line);
+}
+
+.kk-calendar .kc-views button {
+  min-height: 29px;
+
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.kk-calendar
+.kc-views
+button[aria-pressed="true"] {
+  color: var(--kc-text);
+
+  background: var(--kc-hover);
+
+  border-color: var(--kc-line);
+
+  font-weight: 650;
+}
+
+
+/* ============================================================
+   QUICK USAGE GUIDE
+============================================================ */
+
+.kc-calendar-guide {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px 18px;
+
+  padding: 10px 16px;
+
+  border-bottom: 1px solid var(--kc-line);
+
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-panel) 75%,
+      var(--kc-bg)
+    );
+
+  color: var(--kc-muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.kc-calendar-guide > span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.kc-calendar-guide svg {
+  flex-shrink: 0;
+
+  color: var(--kc-muted);
+}
+
+
+/* ============================================================
+   CALENDAR SCROLL AREA
+============================================================ */
+
+.kc-calendar-scroll {
+  position: relative;
+
+  min-height: 0;
+
+  max-height: 640px;
+
+  overflow: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #b07c574d
+    transparent;
+}
+
+.kc-calendar-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.kc-calendar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kc-calendar-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+
+  border-radius: 8px;
+
+  background: #b07c5755;
+  background-clip: padding-box;
+}
+
+.kc-calendar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b07c5788;
+  background-clip: padding-box;
+}
+
+
+/* ============================================================
+   CALENDAR GRID
+
+   Slightly wider time column for 12-hour formatting.
+   Retains the original 64px hourly grid.
+============================================================ */
+
+.kc-timegrid {
+  grid-template-columns:
+    68px
+    repeat(
+      var(--days),
+      minmax(112px, 1fr)
+    );
+
+  min-width:
+    calc(
+      68px + var(--days) * 112px
+    );
+}
+
+
+/* ============================================================
+   CALENDAR DAY HEADINGS
+============================================================ */
+
+.kc-dayhead {
+  min-height: 66px;
+
+  background: var(--kc-panel);
+}
+
+.kc-dayhead small {
+  font-size: 10px;
+
+  font-weight: 500;
+}
+
+.kk-calendar .kc-dayhead button {
+  width: 32px;
+
+  min-height: 32px;
+
+  border-radius: 7px;
+}
+
+.kk-calendar
+.kc-dayhead
+button.selected {
+  background: var(--kc-accent);
+
+  color: var(--kc-accent-text);
+
+  font-weight: 700;
+}
+
+.kk-calendar
+.kc-dayhead
+button.selected:hover {
+  background: var(--kit-accent-hover, #ff824e);
+}
+
+.kc-dayhead.is-today small {
+  color: var(--kc-accent-foreground);
+
+  font-weight: 650;
+}
+
+
+/* Keep time-zone and event labels visible */
+
+.kc-zone {
+  position: sticky;
+
+  left: 0;
+  top: 0;
+
+  z-index: 6;
+}
+
+.kc-all-label {
+  left: 0;
+
+  z-index: 5;
+}
+
+
+/* ============================================================
+   HOURLY TIME LABELS
+============================================================ */
+
+.kc-hours {
+  z-index: 3;
+}
+
+.kc-hours > div {
+  height: var(--kc-hour);
+
+  padding: 7px 5px 0;
+
+  color: var(--kc-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   AVAILABLE TIME SLOTS
+============================================================ */
+
+.kk-calendar .kc-slot {
+  position: relative;
+
+  min-height: 0;
+
+  transition:
+    background var(--kc-transition);
+}
+
+.kk-calendar
+.kc-slot:not(:disabled):hover {
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-accent) 8%,
+      transparent
+    );
+}
+
+
+/* Subtle add indicator when hovering an available slot */
+
+.kk-calendar
+.kc-slot:not(:disabled)::after {
+  content: "+";
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  color: var(--kc-accent-foreground);
+
+  font-size: 20px;
+  font-weight: 400;
+
+  opacity: 0;
+
+  transition:
+    opacity var(--kc-transition);
+
+  pointer-events: none;
+}
+
+.kk-calendar
+.kc-slot:not(:disabled):hover::after,
+.kk-calendar
+.kc-slot:not(:disabled):focus-visible::after {
+  opacity: 0.75;
+}
+
+
+/* Dates or hours outside the event */
+
+.kk-calendar .kc-slot:disabled {
+  opacity: 1;
+
+  cursor: not-allowed;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-muted) 4%,
+      transparent
+    );
+}
+
+.kk-calendar .kc-slot:disabled:hover {
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-muted) 4%,
+      transparent
+    );
+}
+
+.kk-calendar .kc-slot:focus-visible {
+  outline-offset: -3px;
+}
+
+
+/* ============================================================
+   DYNAMIC OVERLAPPING LANES
+
+   Overrides the original fixed 67% / 33% layout.
+
+   Non-overlapping sessions occupy the entire column.
+   Concurrent activities automatically share the space.
+============================================================ */
+
+.kc-position.kc-lane-position {
+  position: absolute;
+
+  left:
+    calc(
+      var(--lane-left, 0%) + 3px
+    );
+
+  right: auto;
+
+  width:
+    calc(
+      var(--lane-width, 100%) - 6px
+    );
+
+  min-width: 0;
+
+  padding: 1px 0;
+
+  z-index: 1;
+}
+
+.kc-position.kc-lane-position:focus-within {
+  z-index: 4;
+}
+
+.kc-position.kc-lane-position:hover {
+  z-index: 2;
+}
+
+.kc-lane-position .kc-entry {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   CALENDAR EVENT CARDS
+============================================================ */
+
+.kk-calendar .kc-entry {
+  gap: 3px;
+
+  padding: 6px;
+
+  border-radius: 6px;
+
+  transition:
+    background var(--kc-transition),
+    border-color var(--kc-transition);
+}
+
+.kk-calendar .kc-entry:hover:not(:disabled) {
+  border-color: var(--kind);
+
+  background:
+    color-mix(
+      in srgb,
+      var(--kind) 15%,
+      var(--kc-panel)
+    );
+}
+
+
+/* Category label */
+
+.kc-entry-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 4px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+
+/* Event or session title */
+
+.kc-entry strong {
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  line-height: 1.3;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+}
+
+
+/* Session time */
+
+.kc-entry small {
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  font-size: 10px;
+  line-height: 1.4;
+
+  color: var(--kc-muted);
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Speaker or facilitator */
+
+.kc-entry .kc-entry-speaker {
+  margin-top: 1px;
+
+  font-size: 10px;
+
+  color: var(--kc-muted);
+}
+
+
+/* Conflict indicator */
+
+.kk-calendar .kc-entry.has-conflict {
+  outline: 1px solid var(--kc-warning);
+
+  outline-offset: -1px;
+}
+
+.kk-calendar
+.kc-entry.has-conflict
+.kc-entry-label svg {
+  flex-shrink: 0;
+
+  width: 11px;
+  height: 11px;
+
+  color: var(--kc-warning);
+}
+
+
+/* ============================================================
+   MONTH VIEW
+============================================================ */
+
+.kc-month {
+  grid-template-columns:
+    repeat(7, minmax(100px, 1fr));
+
+  min-width: 0;
+
+  overflow-x: auto;
+}
+
+.kc-month > section {
+  min-height: 125px;
+
+  padding: 6px;
+
+  gap: 5px;
+}
+
+.kc-month > section.is-today {
+  background:
+    color-mix(
+      in srgb,
+      var(--kc-accent) 3%,
+      var(--kc-panel)
+    );
+}
+
+.kc-month
+> section.is-today
+.kc-date-button {
+  color: var(--kc-accent-foreground);
+
+  font-weight: 700;
+}
+
+.kc-month > section.is-selected-day {
+  box-shadow:
+    inset 0 0 0 1px #ff602355;
+}
+
+.kc-month .kc-entry {
+  min-height: 36px;
+
+  height: auto;
+}
+
+
+/* Additional activities shortcut */
+
+.kk-calendar .kc-more-events {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+
+  min-height: 25px;
+
+  padding: 4px 6px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: var(--kc-muted);
+
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.kk-calendar
+.kc-more-events:hover:not(:disabled) {
+  background: var(--kc-hover);
+
+  color: var(--kc-accent-foreground);
+}
+
+
+/* ============================================================
+   AGENDA VIEW
+
+   Group activities by date.
+============================================================ */
+
+.kc-agenda {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  padding: 20px;
+
+  min-height: 350px;
+}
+
+.kc-agenda-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.kc-agenda-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding: 6px 0 12px;
+
+  border-bottom: 1px solid var(--kc-line);
+}
+
+.kc-agenda-date strong {
+  font-size: 13px;
+  font-weight: 650;
+
+  color: var(--kc-text);
+}
+
+.kc-agenda-date small {
+  color: var(--kc-muted);
+
+  font-size: 11px;
+}
+
+.kc-agenda-row {
+  display: grid;
+
+  grid-template-columns:
+    85px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.kc-agenda-row > small {
+  color: var(--kc-muted);
+
+  font-size: 11px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.kk-calendar .kc-agenda-row .kc-entry {
+  height: auto;
+
+  min-height: 65px;
+
+  padding: 11px 13px;
+}
+
+.kc-agenda-row .kc-entry strong {
+  font-size: 12px;
+
+  white-space: normal;
+}
+
+.kc-agenda-row .kc-entry small {
+  font-size: 11px;
+
+  white-space: normal;
+}
+
+
+/* ============================================================
+   SCHEDULE CONFLICT WARNING
+============================================================ */
+
+.kc-warning {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding: 12px;
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--kc-warning) 25%,
+      transparent
+    );
+
+  border-radius: 9px;
+
+  background: var(--kc-warning-bg);
+}
+
+.kc-warning > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--kc-warning);
+}
+
+.kc-warning > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.kc-warning strong {
+  color: var(--kc-warning);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  line-height: 1.5;
+}
+
+.kc-warning p,
+.kc-warning small {
+  color: var(--kc-muted);
+
+  font-size: 11px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   STATUS NOTIFICATION
+============================================================ */
+
+.kc-status {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  min-height: 44px;
+
+  border: 1px solid var(--kc-line);
+  border-radius: 9px;
+
+  background: var(--kc-panel);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  animation:
+    kc-status-enter 200ms ease-out;
+}
+
+.kc-status > svg {
+  flex-shrink: 0;
+}
+
+.kc-status > span {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.kk-calendar .kc-status > button {
+  width: 26px;
+  min-height: 26px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--kc-muted);
+}
+
+.kc-status-success {
+  background: var(--kc-success-bg);
+
+  border-color:
+    color-mix(
+      in srgb,
+      var(--kc-success) 25%,
+      var(--kc-line)
+    );
+}
+
+.kc-status-success > svg {
+  color: var(--kc-success);
+}
+
+.kc-status-error {
+  background: var(--kc-danger-bg);
+
+  border-color:
+    color-mix(
+      in srgb,
+      var(--kc-danger) 30%,
+      var(--kc-line)
+    );
+}
+
+.kc-status-error > svg {
+  color: var(--kc-danger);
+}
+
+.kc-status-neutral > svg {
+  color: var(--kc-muted);
+}
+
+@keyframes kc-status-enter {
+  from {
+    opacity: 0;
+
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+
+/* ============================================================
+   CALENDAR FOOTER & SAVE INDICATOR
+============================================================ */
+
+.kc-foot {
+  min-height: 44px;
+
+  padding: 12px 16px;
+
+  gap: 7px;
+
+  background: var(--kc-panel);
+
+  font-size: 10px;
+}
+
+.kc-foot .kc-save-indicator {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-left: auto;
+
+  color: var(--kc-muted);
+
+  font-size: 10px;
+
+  white-space: nowrap;
+}
+
+.kc-save-indicator > svg {
+  flex-shrink: 0;
+
+  color: var(--kc-success);
+}
+
+.kc-save-indicator.is-dirty {
+  color: var(--kc-warning);
+}
+
+.kc-save-indicator > i {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--kc-warning);
+}
+
+
+/* ============================================================
+   SCHEDULE EDITOR DIALOG
+============================================================ */
+
+.kc-dialog {
+  width:
+    min(
+      500px,
+      calc(100% - 24px)
+    );
+
+  max-height:
+    calc(100dvh - 32px);
+
+  margin: auto;
+
+  padding: 24px;
+
+  border-radius: 15px;
+
+  scrollbar-width: thin;
+
+  overscroll-behavior: contain;
+}
+
+.kc-dialog form {
+  gap: 16px;
+}
+
+.kc-dialog header {
+  align-items: flex-start;
+}
+
+.kc-dialog header h2 {
+  font-size: 23px;
+
+  font-weight: 650;
+}
+
+.kc-dialog .kc-muted {
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.kc-dialog label {
+  font-size: 12px;
+
+  gap: 8px;
+}
+
+.kk-calendar .kc-dialog input {
+  min-height: 44px;
+
+  padding: 11px 12px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+}
+
+.kk-calendar .kc-dialog input:focus {
+  border-color: var(--kc-accent-foreground);
+}
+
+
+/* Editor duration information */
+
+.kc-editor-hint {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid var(--kc-line);
+  border-radius: 8px;
+
+  background: var(--kc-input);
+}
+
+.kc-editor-hint > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--kc-accent-foreground);
+}
+
+.kc-editor-hint > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.kc-editor-hint strong {
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.kc-editor-hint small {
+  color: var(--kc-muted);
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+
+/* Validation errors */
+
+.kc-dialog .kc-error {
+  color: var(--kc-danger);
+
+  border-color:
+    color-mix(
+      in srgb,
+      var(--kc-danger) 30%,
+      transparent
+    );
+
+  background: var(--kc-danger-bg);
+
+  line-height: 1.6;
+}
+
+
+/* Dialog footer */
+
+.kc-dialog footer {
+  gap: 8px;
+
+  margin-top: 3px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--kc-line);
+}
+
+.kk-calendar .kc-dialog footer button {
+  min-height: 38px;
+
+  padding: 9px 13px;
+
+  font-size: 12px;
+}
+
+.kk-calendar .kc-dialog .kc-danger {
+  color: var(--kc-danger);
+
+  border-color: transparent;
+
+  background: transparent;
+}
+
+.kk-calendar
+.kc-dialog
+.kc-danger:hover:not(:disabled) {
+  background: var(--kc-danger-bg);
+
+  border-color:
+    color-mix(
+      in srgb,
+      var(--kc-danger) 25%,
+      transparent
+    );
+}
+
+
+/* ============================================================
+   EMPTY & LOADING STATES
+============================================================ */
+
+.kk-calendar .kc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 340px;
+
+  padding: 35px 20px;
+
+  text-align: center;
+}
+
+.kc-empty > svg {
+  box-sizing: content-box;
+  padding: 15px;
+  color: var(--kc-accent-foreground);
+  background: color-mix(in srgb, var(--kc-accent) 10%, var(--kc-panel));
+  border: 1px solid color-mix(in srgb, var(--kc-accent) 20%, var(--kc-line));
+  border-radius: 18px;
+}
+.kc-empty > .kc-spinner { padding: 0; border: 0; background: transparent; }
+
+.kc-empty h2,
+.kc-empty strong {
+  font-size: 18px;
+
+  font-weight: 650;
+
+  letter-spacing: -0.025em;
+}
+
+.kc-empty p {
+  max-width: 340px;
+
+  color: var(--kc-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* Create event link */
+
+.kk-calendar a.kc-empty-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 40px;
+
+  padding: 10px 16px;
+
+  margin-top: 6px;
+
+  border-radius: 8px;
+
+  background: var(--kc-accent);
+
+  color: var(--kc-accent-text);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    background var(--kc-transition);
+}
+
+.kk-calendar .kc-empty-link:hover {
+  background: var(--kit-accent-hover, #ff824e);
+}
+
+.kk-calendar .kc-empty-link:focus-visible {
+  outline: 2px solid var(--kc-accent);
+
+  outline-offset: 3px;
+}
+
+
+/* ============================================================
+   LOADING ANIMATION
+============================================================ */
+
+.kc-spinner {
+  animation:
+    kc-spin 850ms linear infinite;
+}
+
+@keyframes kc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE — DESKTOP & LAPTOP
+
+   Uses container queries to adapt to the actual organizer
+   workspace width, including collapsed navigation.
+============================================================ */
+
+@container (max-width: 1050px) {
+
+  .kc-workspace {
+    grid-template-columns:
+      215px
+      minmax(0, 1fr);
+  }
+
+  .kc-side {
+    padding: 15px 12px;
+
+    gap: 18px;
+  }
+
+  .kc-toolbar {
+    gap: 10px;
+
+    padding: 12px;
+  }
+
+  .kc-toolbar h2 {
+    font-size: 14px;
+  }
+
+  .kc-calendar-guide {
+    padding: 9px 12px;
+  }
+
+}
+
+
+@container (max-width: 850px) {
+
+  .kc-workspace {
+    grid-template-columns:
+      195px
+      minmax(0, 1fr);
+  }
+
+  .kc-side {
+    gap: 16px;
+
+    padding: 14px 10px;
+  }
+
+  .kc-mini-grid {
+    gap: 1px;
+  }
+
+  .kk-calendar .kc-mini-grid button {
+    min-height: 24px;
+  }
+
+  .kc-toolbar h2 {
+    order: -1;
+
+    width: 100%;
+  }
+
+  .kc-summary-count {
+    padding: 12px 10px;
+  }
+
+  .kc-calendar-scroll {
+    max-height: 580px;
+  }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — TABLET
+============================================================ */
+
+@container (max-width: 650px) {
+
+  .kc-workspace {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .kc-side {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 16px;
+
+    padding: 14px;
+
+    border-right: 0;
+
+    border-bottom: 1px solid var(--kc-line);
+  }
+
+  .kc-side > label,
+  .kc-event-context,
+  .kc-side > .kc-warning,
+  .kc-legend {
+    grid-column: 1 / -1;
+  }
+
+  .kc-event-context {
+    margin-top: -5px;
+  }
+
+  .kc-legend {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px 14px;
+
+    padding-top: 12px;
+  }
+
+  .kc-toolbar {
+    padding: 12px;
+  }
+
+  .kc-toolbar h2 {
+    font-size: 15px;
+  }
+
+  .kc-calendar-scroll {
+    max-height: 540px;
+  }
+
+  .kc-calendar-guide {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 5px;
+  }
+
+  .kc-month {
+    grid-template-columns:
+      repeat(7, minmax(82px, 1fr));
+  }
+
+  .kc-month > section {
+    min-height: 105px;
+  }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+
+@container (max-width: 440px) {
+
+  .kc-header {
+    align-items: flex-start;
+
+    gap: 14px;
+  }
+
+  .kc-header h1 {
+    font-size: 30px;
+  }
+
+  .kc-header p {
+    font-size: 12px;
+  }
+
+  .kc-actions {
+    width: 100%;
+
+    gap: 6px;
+  }
+
+  .kk-calendar .kc-actions button {
+    flex: 1;
+
+    padding: 9px 10px;
+
+    font-size: 11px;
+  }
+
+  .kc-side {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+
+    padding: 16px;
+  }
+
+  .kc-mini {
+    width: 100%;
+
+    max-width: 300px;
+
+    margin: auto;
+  }
+
+  .kc-mini-grid {
+    gap: 4px;
+  }
+
+  .kk-calendar .kc-mini-grid button {
+    min-height: 32px;
+  }
+
+  .kc-toolbar {
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px 10px;
+  }
+
+  .kc-toolbar .kc-nav {
+    flex-wrap: nowrap;
+  }
+
+  .kc-views {
+    justify-content: space-between;
+
+    width: 100%;
+  }
+
+  .kk-calendar .kc-views button {
+    flex: 1;
+
+    min-height: 34px;
+  }
+
+  .kc-timegrid {
+    grid-template-columns:
+      60px
+      repeat(
+        var(--days),
+        minmax(108px, 1fr)
+      );
+
+    min-width:
+      calc(
+        60px + var(--days) * 108px
+      );
+  }
+
+  .kc-calendar-scroll {
+    max-height: 500px;
+  }
+
+  .kc-calendar-guide {
+    padding: 9px 11px;
+
+    font-size: 10px;
+  }
+
+  .kc-agenda {
+    padding: 14px 12px;
+  }
+
+  .kc-agenda-row {
+    grid-template-columns:
+      66px
+      minmax(0, 1fr);
+
+    gap: 8px;
+  }
+
+  .kc-agenda-row > small {
+    font-size: 10px;
+  }
+
+  .kc-foot {
+    padding: 10px 12px;
+
+    gap: 8px;
+  }
+
+  .kc-foot .kc-save-indicator {
+    margin-left: 0;
+  }
+
+  .kc-empty {
+    min-height: 300px;
+  }
+
+}
+
+
+/* Dialog responsiveness uses viewport width */
+
+@media (max-width: 480px) {
+
+  .kc-dialog {
+    padding: 20px 16px;
+
+    border-radius: 12px;
+  }
+
+  .kc-dialog header h2 {
+    font-size: 21px;
+  }
+
+  .kc-dialog footer {
+    gap: 6px;
+  }
+
+  .kk-calendar .kc-dialog footer button {
+    padding: 9px 10px;
+
+    font-size: 11px;
+  }
+
+}
+
+
+/* ============================================================
+   ACCESSIBILITY & REDUCED MOTION
+============================================================ */
+
+.kk-calendar
+:is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--kc-accent);
+
+  outline-offset: 2px;
+}
+
+.kk-calendar .kc-slot:focus-visible,
+.kk-calendar .kc-entry:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .kk-calendar *,
+  .kk-calendar *::before,
+  .kk-calendar *::after {
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+  }
+
+}
