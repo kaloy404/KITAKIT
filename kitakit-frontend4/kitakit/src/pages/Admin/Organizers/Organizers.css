@@ -1,0 +1,2117 @@
+/* Source: Components/OrganizerTable.css */
+/* ============================================================
+   KITAKIT — ORGANIZER ACCOUNT TABLE
+
+   Premium Enterprise Data Table
+   Porcelain & Copper / Obsidian & Copper
+============================================================ */
+
+
+/* ============================================================
+   01. TABLE DESIGN TOKENS
+============================================================ */
+
+.adm-accounts {
+  --table-surface:
+    var(--adm-card-bg, var(--kit-surface));
+
+  --table-border:
+    var(--adm-card-border, var(--kit-border));
+
+  --table-secondary:
+    var(
+      --adm-secondary-bg,
+      var(--kit-surface-secondary)
+    );
+
+  --table-divider:
+    var(
+      --adm-secondary-border,
+      var(--kit-border)
+    );
+
+  --table-text: var(--kit-text);
+  --table-muted: var(--kit-text-muted);
+  --table-hover: var(--kit-hover);
+
+  --table-accent: var(--kit-accent);
+  --table-accent-soft: var(--kit-accent-soft);
+  --table-accent-border: var(--kit-accent-border);
+  --table-accent-text: var(--kit-accent-foreground);
+
+  --table-success: #28764c;
+  --table-success-soft: #eaf4ee;
+  --table-success-border: #cde4d5;
+
+  --table-inactive: #746e66;
+  --table-inactive-soft: #f0eeeb;
+  --table-inactive-border: #e1ddd7;
+
+  --table-warning: #9a691d;
+  --table-warning-soft: #faf1df;
+
+  --table-danger: var(--kit-danger, #b83c35);
+  --table-danger-soft: var(--kit-danger-soft, #fff0ef);
+
+  --table-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ============================================================
+   02. DARK MODE TOKENS
+============================================================ */
+
+:is(
+  [data-organizer-theme="dark"],
+  [data-theme="dark"],
+  .dark,
+  .adm-dark,
+  .adm-theme-dark
+) .adm-accounts,
+
+.adm-layout:is(
+  [data-organizer-theme="dark"],
+  [data-theme="dark"],
+  .dark,
+  .adm-dark,
+  .adm-theme-dark
+) .adm-accounts {
+  --table-success: #91cbaa;
+  --table-success-soft: #25392d;
+  --table-success-border: #385340;
+
+  --table-inactive: #b4ada3;
+  --table-inactive-soft: #30312d;
+  --table-inactive-border: #44453f;
+
+  --table-warning: #dfba7a;
+  --table-warning-soft: #3a3021;
+}
+
+
+/* ============================================================
+   03. MAIN TABLE CONTAINER
+
+   Distinct surface without changing the
+   workspace background.
+============================================================ */
+
+.adm-panel.adm-accounts {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border: 1px solid var(--table-border);
+  border-radius: var(--adm-card-radius, 12px);
+
+  background: var(--table-surface);
+
+  box-shadow:
+    var(
+      --adm-card-shadow,
+      0 2px 8px rgb(0 0 0 / 5%)
+    );
+
+  color: var(--table-text);
+
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+
+/* ============================================================
+   04. TABLE HEADER
+============================================================ */
+
+.adm-accounts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-shrink: 0;
+
+  padding: 22px 24px 18px;
+}
+
+.adm-accounts-heading {
+  min-width: 0;
+}
+
+.adm-accounts-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.adm-accounts-title h2 {
+  margin: 0;
+
+  color: var(--table-text);
+
+  font-size: 18px;
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+
+.adm-accounts-heading p {
+  margin: 7px 0 0;
+
+  color: var(--table-muted);
+
+  font-size: 12px;
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   05. TOTAL ORGANIZER COUNT
+============================================================ */
+
+.adm-accounts-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 27px;
+  height: 24px;
+
+  padding: 0 8px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--table-accent-border);
+  border-radius: 6px;
+
+  background: var(--table-accent-soft);
+  color: var(--table-accent-text);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1;
+}
+
+
+/* ============================================================
+   06. HEADER ICON
+============================================================ */
+
+.adm-accounts-header-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  color: var(--table-muted);
+
+  user-select: none;
+}
+
+
+/* ============================================================
+   07. FILTER TOOLBAR
+============================================================ */
+
+.adm-accounts .adm-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  min-width: 0;
+
+  padding: 0 24px 20px;
+
+  margin: 0;
+}
+
+
+/* ============================================================
+   08. SEARCH FIELD
+============================================================ */
+
+.adm-accounts .adm-search {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  flex: 1 1 260px;
+
+  gap: 10px;
+
+  width: 100%;
+  max-width: 380px;
+  min-width: 0;
+
+  height: 42px;
+
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+
+  background: var(--table-secondary);
+  color: var(--table-muted);
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.adm-accounts .adm-search > svg {
+  flex-shrink: 0;
+
+  color: var(--table-muted);
+
+  transition: color 180ms ease;
+}
+
+.adm-accounts .adm-search:hover {
+  border-color: var(
+    --adm-card-border-strong,
+    var(--table-border)
+  );
+}
+
+.adm-accounts .adm-search:focus-within {
+  border-color: var(--table-accent);
+
+  background: var(--table-surface);
+
+  box-shadow:
+    0 0 0 3px var(--table-accent-soft);
+}
+
+.adm-accounts .adm-search:focus-within > svg {
+  color: var(--table-accent);
+}
+
+.adm-accounts .adm-search input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--table-text);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 450;
+
+  caret-color: var(--table-accent);
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.adm-accounts .adm-search input::placeholder {
+  color: var(--table-muted);
+
+  opacity: 0.9;
+}
+
+.adm-accounts
+.adm-search input::-webkit-search-cancel-button,
+.adm-accounts
+.adm-search input::-webkit-search-decoration,
+.adm-accounts
+.adm-search input::-webkit-search-results-button {
+  display: none;
+
+  -webkit-appearance: none;
+}
+
+
+/* ============================================================
+   09. CLEAR SEARCH BUTTON
+============================================================ */
+
+.adm-accounts .adm-search-clear {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--table-muted);
+
+  cursor: pointer;
+
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.adm-accounts .adm-search-clear:hover {
+  background: var(--table-hover);
+  color: var(--table-text);
+}
+
+
+/* ============================================================
+   10. FILTER GROUP
+============================================================ */
+
+.adm-filter-controls {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.adm-filter-select {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  flex: 0 1 auto;
+
+  min-width: 0;
+  height: 42px;
+
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+
+  background: var(--table-surface);
+  color: var(--table-muted);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.adm-filter-select:hover {
+  border-color: var(
+    --adm-card-border-strong,
+    var(--table-border)
+  );
+}
+
+.adm-filter-select:focus-within {
+  border-color: var(--table-accent);
+
+  box-shadow:
+    0 0 0 3px var(--table-accent-soft);
+}
+
+
+/* ============================================================
+   11. SELECT ICONS
+============================================================ */
+
+.adm-filter-select > svg:first-child {
+  position: absolute;
+
+  left: 11px;
+
+  color: var(--table-muted);
+
+  pointer-events: none;
+}
+
+.adm-select-chevron {
+  position: absolute;
+
+  right: 10px;
+
+  color: var(--table-muted);
+
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   12. SELECT CONTROL
+============================================================ */
+
+.adm-accounts .adm-filter-select select {
+  width: 100%;
+  min-width: 132px;
+  max-width: 190px;
+  height: 100%;
+
+  margin: 0;
+
+  padding: 0 32px 0 34px;
+
+  border: 0;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: transparent;
+  background-image: none;
+
+  color: var(--table-text);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 550;
+
+  text-overflow: ellipsis;
+
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.adm-filter-select select option {
+  background: var(--table-surface);
+  color: var(--table-text);
+}
+
+
+/* ============================================================
+   13. RESET FILTERS
+============================================================ */
+
+.adm-accounts .adm-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 6px;
+
+  min-height: 40px;
+
+  padding: 8px 10px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--table-muted);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 550;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.adm-accounts .adm-clear:hover {
+  background: var(--table-accent-soft);
+  color: var(--table-accent-text);
+}
+
+
+/* ============================================================
+   14. ACTIVE FILTER SUMMARY
+============================================================ */
+
+.adm-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  padding: 0 24px 14px;
+
+  color: var(--table-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  animation:
+    adm-table-summary-enter
+    200ms
+    var(--table-ease)
+    both;
+}
+
+.adm-filter-summary strong {
+  color: var(--table-text);
+
+  font-weight: 650;
+}
+
+.adm-filter-summary button {
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--table-accent-text);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 550;
+
+  cursor: pointer;
+}
+
+.adm-filter-summary button:hover {
+  text-decoration: underline;
+}
+
+@keyframes adm-table-summary-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ============================================================
+   15. TABLE SCROLL REGION
+============================================================ */
+
+.adm-accounts .adm-table-scroll {
+  position: relative;
+
+  flex: 1 1 auto;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  border-top: 1px solid var(--table-border);
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--table-border)
+    transparent;
+
+  overscroll-behavior-inline: contain;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.adm-table-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.adm-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.adm-table-scroll::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--table-border);
+}
+
+
+/* ============================================================
+   16. TABLE FOUNDATION
+============================================================ */
+
+.adm-accounts .adm-table {
+  width: 100%;
+  min-width: 750px;
+
+  margin: 0;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  table-layout: fixed;
+
+  background: var(--table-surface);
+
+  color: var(--table-text);
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+
+/* Column widths */
+
+.adm-col-organizer {
+  width: 34%;
+}
+
+.adm-col-country {
+  width: 19%;
+}
+
+.adm-col-status {
+  width: 17%;
+}
+
+.adm-col-joined {
+  width: 15%;
+}
+
+.adm-col-actions {
+  width: 15%;
+}
+
+
+/* ============================================================
+   17. TABLE HEADER
+============================================================ */
+
+.adm-accounts .adm-table thead {
+  background: var(--table-secondary);
+}
+
+.adm-accounts .adm-table thead th {
+  position: sticky;
+
+  top: 0;
+  z-index: 2;
+
+  height: 46px;
+
+  padding: 12px 16px;
+
+  box-sizing: border-box;
+
+  border-bottom: 1px solid var(--table-border);
+
+  background: var(--table-secondary);
+  color: var(--table-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+
+  text-align: left;
+  text-transform: none;
+
+  white-space: nowrap;
+
+  vertical-align: middle;
+}
+
+.adm-accounts .adm-table thead th:first-child {
+  padding-left: 24px;
+}
+
+.adm-accounts .adm-table thead th:last-child {
+  padding-right: 24px;
+}
+
+.adm-accounts .adm-table
+.adm-actions-heading {
+  text-align: right;
+}
+
+
+/* ============================================================
+   18. TABLE ROWS
+============================================================ */
+
+.adm-accounts .adm-table tbody tr {
+  background: var(--table-surface);
+
+  transition:
+    background-color 180ms ease;
+}
+
+.adm-accounts .adm-table tbody td {
+  height: 70px;
+
+  padding: 12px 16px;
+
+  box-sizing: border-box;
+
+  border-bottom: 1px solid var(--table-divider);
+
+  color: var(--table-text);
+
+  font-size: 12px;
+  font-weight: 450;
+
+  line-height: 1.5;
+
+  vertical-align: middle;
+}
+
+.adm-accounts .adm-table tbody td:first-child {
+  padding-left: 24px;
+}
+
+.adm-accounts .adm-table tbody td:last-child {
+  padding-right: 24px;
+}
+
+.adm-accounts .adm-table tbody
+tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* Refined row interaction */
+
+@media (hover: hover) {
+  .adm-accounts .adm-table tbody
+  .adm-organizer-row:hover {
+    background: var(--table-hover);
+  }
+}
+
+
+/* ============================================================
+   19. ORGANIZER IDENTITY
+============================================================ */
+
+.adm-accounts .adm-person {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.adm-accounts .adm-organizer-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  border: 1px solid var(--table-accent-border);
+  border-radius: 50%;
+
+  background: var(--table-accent-soft);
+  color: var(--table-accent-text);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.015em;
+
+  user-select: none;
+}
+
+
+/* ============================================================
+   20. ORGANIZER DETAILS
+============================================================ */
+
+.adm-person-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+
+  flex: 1;
+
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+.adm-accounts .adm-person-name {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--table-text);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+
+  text-align: left;
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.adm-accounts .adm-person-name:hover {
+  color: var(--table-accent-text);
+}
+
+.adm-person-email {
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--table-muted);
+
+  font-size: 11px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   21. COUNTRY CELL
+============================================================ */
+
+.adm-country-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.adm-country-cell > svg {
+  flex-shrink: 0;
+
+  color: var(--table-muted);
+
+  opacity: 0.75;
+}
+
+.adm-country-cell > span {
+  overflow: hidden;
+
+  color: var(--table-text);
+
+  font-size: 12px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   22. ACCOUNT STATUS
+
+   Compact status labels with accessible text.
+============================================================ */
+
+/* ============================================================
+   22. ACCOUNT STATUS
+
+   Minimal indicator — no background container.
+============================================================ */
+
+.adm-accounts .adm-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 8px;
+
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  color: var(--table-inactive);
+
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+
+  white-space: nowrap;
+
+  animation: none;
+  transition: color 180ms ease;
+}
+
+
+/* ============================================================
+   STATUS INDICATOR DOT
+============================================================ */
+
+.adm-accounts .adm-status-dot {
+  display: block;
+
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 7px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: currentColor;
+  box-shadow: none;
+
+  animation: none;
+}
+
+
+/* ============================================================
+   ACTIVE ACCOUNT
+============================================================ */
+
+.adm-accounts .adm-status.is-active {
+  border: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  color: var(--table-success);
+}
+
+
+/* ============================================================
+   DEACTIVATED ACCOUNT
+============================================================ */
+
+.adm-accounts .adm-status.is-inactive {
+  border: 0;
+
+  background: transparent;
+  box-shadow: none;
+
+  color: var(--table-inactive);
+}
+
+
+/* ============================================================
+   23. JOINED DATE
+============================================================ */
+
+.adm-joined-date {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  color: var(--table-muted);
+
+  white-space: nowrap;
+}
+
+.adm-joined-date > svg {
+  flex-shrink: 0;
+
+  opacity: 0.75;
+}
+
+.adm-joined-date > span {
+  font-size: 11px;
+  font-weight: 450;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   24. ROW ACTIONS
+
+   No permanent background containers.
+============================================================ */
+
+.adm-accounts .adm-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 4px;
+
+  min-width: 0;
+
+  white-space: nowrap;
+}
+
+.adm-accounts .adm-row-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 31px;
+
+  width: 31px;
+  height: 32px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--table-muted);
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.adm-accounts .adm-row-actions button > svg {
+  display: block;
+
+  flex-shrink: 0;
+
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   25. CONTEXTUAL ACTION COLORS
+============================================================ */
+
+/* View profile */
+
+.adm-accounts
+.adm-row-actions .adm-view-action:hover {
+  border-color: var(--table-accent-border);
+
+  background: var(--table-accent-soft);
+  color: var(--table-accent-text);
+}
+
+
+/* Deactivate account */
+
+.adm-accounts
+.adm-row-actions .adm-deactivate-action:hover {
+  background: var(--table-warning-soft);
+  color: var(--table-warning);
+}
+
+
+/* Reactivate account */
+
+.adm-accounts
+.adm-row-actions .adm-reactivate-action:hover {
+  border-color: var(--table-success-border);
+
+  background: var(--table-success-soft);
+  color: var(--table-success);
+}
+
+
+/* Delete account */
+
+.adm-accounts
+.adm-row-actions .adm-delete {
+  color: var(--table-muted);
+}
+
+.adm-accounts
+.adm-row-actions .adm-delete:hover {
+  background: var(--table-danger-soft);
+  color: var(--table-danger);
+}
+
+
+/* ============================================================
+   26. ACTION SEPARATOR
+============================================================ */
+
+.adm-row-action-divider {
+  display: block;
+
+  width: 1px;
+  height: 16px;
+
+  flex: 0 0 1px;
+
+  margin: 0 2px;
+
+  background: var(--table-divider);
+}
+
+
+/* ============================================================
+   27. EMPTY STATE
+============================================================ */
+
+.adm-accounts .adm-table
+.adm-empty-row > td {
+  height: auto;
+
+  padding: 0;
+}
+
+.adm-accounts .adm-empty {
+  position: sticky;
+
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 270px;
+
+  padding: 40px 24px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+}
+
+.adm-empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid var(--table-border);
+  border-radius: 14px;
+
+  background: var(--table-secondary);
+  color: var(--table-muted);
+}
+
+.adm-accounts .adm-empty h3 {
+  margin: 0;
+
+  color: var(--table-text);
+
+  font-size: 15px;
+  font-weight: 650;
+
+  letter-spacing: -0.025em;
+}
+
+.adm-accounts .adm-empty p {
+  max-width: 280px;
+
+  margin: 9px 0 0;
+
+  color: var(--table-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+.adm-accounts .adm-empty .adm-button {
+  margin-top: 18px;
+}
+
+
+/* ============================================================
+   28. TABLE FOOTER
+============================================================ */
+
+.adm-accounts .adm-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  flex-shrink: 0;
+
+  gap: 16px;
+
+  min-height: 64px;
+
+  padding: 14px 24px;
+
+  box-sizing: border-box;
+
+  border-top: 1px solid var(--table-border);
+
+  background: var(--table-surface);
+}
+
+
+/* ============================================================
+   29. RESULTS COUNTER
+============================================================ */
+
+.adm-table-results {
+  color: var(--table-muted);
+
+  font-size: 11px;
+  font-weight: 450;
+
+  line-height: 1.6;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-table-results strong {
+  color: var(--table-text);
+
+  font-weight: 650;
+}
+
+
+/* ============================================================
+   30. PAGINATION
+============================================================ */
+
+.adm-accounts .adm-pagination {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  flex-shrink: 0;
+}
+
+.adm-page-numbers {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.adm-accounts .adm-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 32px;
+  height: 32px;
+
+  padding: 0 7px;
+
+  box-sizing: border-box;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--table-muted);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 550;
+
+  font-variant-numeric: tabular-nums;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.adm-accounts .adm-pagination
+button:not(:disabled):hover {
+  background: var(--table-hover);
+  color: var(--table-text);
+}
+
+
+/* Previous and next buttons */
+
+.adm-accounts .adm-pagination
+.adm-page-arrow {
+  border-color: var(--table-border);
+}
+
+
+/* Current page */
+
+.adm-accounts .adm-pagination
+.adm-page-number.is-current {
+  border-color: var(--table-accent-border);
+
+  background: var(--table-accent-soft);
+  color: var(--table-accent-text);
+
+  font-weight: 700;
+}
+
+.adm-accounts .adm-pagination
+.adm-page-number.is-current:hover {
+  background: var(--table-accent-soft);
+  color: var(--table-accent-text);
+}
+
+
+/* Disabled page controls */
+
+.adm-accounts .adm-pagination button:disabled {
+  opacity: 0.35;
+
+  cursor: not-allowed;
+}
+
+
+/* Pagination ellipsis */
+
+.adm-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 22px;
+
+  color: var(--table-muted);
+
+  font-size: 11px;
+}
+
+.adm-mobile-page-count {
+  display: none;
+}
+
+
+/* ============================================================
+   31. KEYBOARD ACCESSIBILITY
+============================================================ */
+
+.adm-accounts button:focus-visible,
+.adm-accounts .adm-table-scroll:focus-visible {
+  outline: 2px solid var(--table-accent);
+  outline-offset: 2px;
+}
+
+.adm-accounts .adm-table-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+
+/* ============================================================
+   32. COMPACT DESKTOP
+============================================================ */
+
+@media (max-width: 1200px) {
+
+  .adm-accounts-header {
+    padding: 20px 20px 16px;
+  }
+
+  .adm-accounts .adm-filters {
+    padding: 0 20px 18px;
+  }
+
+  .adm-accounts .adm-search {
+    max-width: none;
+  }
+
+  .adm-accounts .adm-table thead th,
+  .adm-accounts .adm-table tbody td {
+    padding-inline: 12px;
+  }
+
+  .adm-accounts .adm-table
+  thead th:first-child,
+
+  .adm-accounts .adm-table
+  tbody td:first-child {
+    padding-left: 20px;
+  }
+
+  .adm-accounts .adm-table
+  thead th:last-child,
+
+  .adm-accounts .adm-table
+  tbody td:last-child {
+    padding-right: 20px;
+  }
+
+  .adm-accounts .adm-table-footer {
+    padding-inline: 20px;
+  }
+
+  .adm-filter-summary {
+    padding-inline: 20px;
+  }
+
+  .adm-col-organizer {
+    width: 31%;
+  }
+
+  .adm-col-country {
+    width: 18%;
+  }
+
+  .adm-col-status {
+    width: 17%;
+  }
+
+  .adm-col-joined {
+    width: 17%;
+  }
+
+  .adm-col-actions {
+    width: 17%;
+  }
+}
+
+
+/* ============================================================
+   33. TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+  .adm-accounts .adm-filters {
+    align-items: stretch;
+  }
+
+  .adm-accounts .adm-search {
+    flex-basis: 100%;
+
+    max-width: none;
+  }
+
+  .adm-filter-controls {
+    width: 100%;
+  }
+
+  .adm-filter-select {
+    flex: 1 1 140px;
+  }
+
+  .adm-accounts .adm-filter-select select {
+    max-width: none;
+  }
+
+  .adm-accounts .adm-table tbody td {
+    height: 66px;
+  }
+
+  .adm-accounts .adm-table-footer {
+    gap: 12px;
+  }
+
+  .adm-joined-date > svg {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   34. MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+  .adm-panel.adm-accounts {
+    border-radius: 10px;
+  }
+
+  .adm-accounts-header {
+    gap: 12px;
+
+    padding: 18px 16px 16px;
+  }
+
+  .adm-accounts-title {
+    gap: 8px;
+  }
+
+  .adm-accounts-title h2 {
+    font-size: 16px;
+  }
+
+  .adm-accounts-heading p {
+    font-size: 11px;
+  }
+
+  .adm-accounts-header-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .adm-accounts .adm-filters {
+    gap: 10px;
+
+    padding: 0 16px 16px;
+  }
+
+  .adm-accounts .adm-search {
+    height: 44px;
+  }
+
+  .adm-accounts .adm-search input {
+    font-size: 16px;
+  }
+
+  .adm-filter-controls {
+    gap: 8px;
+  }
+
+  .adm-filter-select {
+    height: 40px;
+
+    flex: 1 1 120px;
+  }
+
+  .adm-accounts .adm-filter-select select {
+    min-width: 0;
+
+    font-size: 16px;
+  }
+
+  .adm-accounts .adm-clear {
+    min-height: 36px;
+  }
+
+  .adm-filter-summary {
+    padding: 0 16px 12px;
+  }
+
+  .adm-accounts .adm-table {
+    min-width: 750px;
+  }
+
+  .adm-accounts .adm-table thead th,
+  .adm-accounts .adm-table tbody td {
+    padding-inline: 12px;
+  }
+
+  .adm-accounts .adm-table tbody td {
+    height: 64px;
+  }
+
+  .adm-accounts .adm-table
+  thead th:first-child,
+
+  .adm-accounts .adm-table
+  tbody td:first-child {
+    padding-left: 16px;
+  }
+
+  .adm-accounts .adm-table
+  thead th:last-child,
+
+  .adm-accounts .adm-table
+  tbody td:last-child {
+    padding-right: 16px;
+  }
+
+  .adm-accounts .adm-person {
+    gap: 9px;
+  }
+
+  .adm-accounts .adm-organizer-avatar {
+    width: 34px;
+    height: 34px;
+
+    flex-basis: 34px;
+  }
+
+  .adm-accounts .adm-table-footer {
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px 16px;
+  }
+
+  .adm-page-numbers {
+    display: none;
+  }
+
+  .adm-mobile-page-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+
+    color: var(--table-muted);
+
+    font-size: 11px;
+    font-weight: 550;
+
+    font-variant-numeric: tabular-nums;
+  }
+
+  .adm-accounts .adm-empty {
+    min-height: 220px;
+  }
+}
+
+
+/* ============================================================
+   35. SMALL MOBILE
+============================================================ */
+
+@media (max-width: 380px) {
+
+  .adm-accounts-header {
+    padding-inline: 12px;
+  }
+
+  .adm-accounts .adm-filters {
+    padding-inline: 12px;
+  }
+
+  .adm-accounts .adm-table-footer {
+    padding-inline: 12px;
+  }
+
+  .adm-table-results {
+    font-size: 10px;
+  }
+
+  .adm-filter-controls {
+    flex-wrap: wrap;
+  }
+
+  .adm-filter-select {
+    flex-basis: 100%;
+  }
+}
+
+
+/* ============================================================
+   36. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .adm-accounts,
+  .adm-accounts *,
+  .adm-accounts *::before,
+  .adm-accounts *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Source: Components/OrganizerDialog.css */
+/* OrganizerDialog */
+
+.adm-dialog {
+  width: min(450px, calc(100% - 32px));
+  max-height: 85dvh;
+
+  overflow-y: auto;
+  padding: 26px;
+
+  border: 1px solid var(--kit-border);
+  border-radius: 15px;
+
+  background: var(--kit-surface);
+  color: var(--kit-text);
+}
+
+.adm-dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.adm-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.adm-dialog-header .adm-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 14px;
+}
+
+.adm-dialog h2 {
+  margin-bottom: 8px;
+
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+
+.adm-dialog p {
+  color: var(--kit-text-secondary);
+
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.adm-dialog .adm-dialog-note {
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+.adm-profile-details {
+  margin: 22px 0;
+}
+
+.adm-profile-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid var(--kit-border);
+  font-size: 12px;
+}
+
+.adm-profile-details dt {
+  color: var(--kit-text-muted);
+}
+
+.adm-profile-details dd {
+  margin: 0;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.adm-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 24px;
+}
+
+/* Source: Organizers/Organizers.css */
+/* =========================================================
+   KITAKIT — ORGANIZERS WORKSPACE
+========================================================= */
+
+.adm-organizers-page {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 auto;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  gap: 20px;
+}
+
+
+/* Organizer accounts container */
+
+.adm-organizers-page > .adm-accounts {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 auto;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+
+/* Stationary header and pagination */
+
+.adm-organizers-page .adm-accounts-header,
+.adm-organizers-page .adm-table-footer {
+  flex-shrink: 0;
+}
+
+
+/* Scrollable table records */
+
+.adm-organizers-page .adm-table-scroll {
+  flex: 1 1 auto;
+
+  min-height: 0;
+  max-height: none;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .adm-organizers-page {
+    gap: 18px;
+  }
+}
+
+
+/* Mobile and short screens */
+
+@media (max-width: 600px), (max-height: 650px) {
+  .adm-organizers-page {
+    flex: 0 0 auto;
+    gap: 14px;
+  }
+
+  .adm-organizers-page > .adm-accounts {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .adm-organizers-page .adm-table-scroll {
+    flex: 0 0 auto;
+    max-height: none;
+    overflow-y: hidden;
+  }
+}
+/* Organizer CRM directory — scoped to this page; shared table/dialog styles above remain. */
+.adm-organizers-page.adm-crm {
+  --crm-card: #fff;
+  --crm-line: #d8d4ce;
+  --crm-text: #24211e;
+  --crm-muted: #6e655d;
+  --crm-accent: #a64d23;
+  --crm-hover: #eee9e3;
+  --crm-success: #28764c;
+  --crm-warning: #a64d23;
+  display: flex; flex-direction: column; gap: 14px; min-height: 0;
+  overflow: hidden; padding: 2px 4px 0 2px;
+  color: var(--crm-text); container-type: inline-size;
+  scrollbar-width: thin;
+}
+[data-organizer-theme="dark"] .adm-crm {
+  --crm-card: #222220; --crm-line: #45413b; --crm-text: #f5efe7;
+  --crm-muted: #b0a9a0; --crm-accent: #ffad66; --crm-hover: #302c27;
+  --crm-success: #a5d3ab; --crm-warning: #ffad66;
+}
+.adm-crm *, .adm-crm *::before, .adm-crm *::after { box-sizing: border-box; }
+.adm-crm button, .adm-crm input, .adm-crm select { font: inherit; }
+.adm-crm button { cursor: pointer; }
+.adm-crm button:disabled { cursor: not-allowed; opacity: .38; }
+.adm-crm :is(button,input,select):focus-visible { outline: 2px solid var(--crm-accent); outline-offset: 3px; }
+.adm-crm-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.adm-crm-metrics { display: flex; gap: 26px; flex-wrap: wrap; }
+.adm-crm-metric { display: flex; align-items: center; gap: 9px; }
+.adm-crm-metric strong { font-size: clamp(26px,3vw,38px); line-height: 1; font-weight: 550; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.adm-crm-metric > span { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--crm-muted); }
+.adm-crm-metric i { width: 7px; height: 7px; border-radius: 50%; background: var(--crm-muted); }
+.adm-crm-metric i.active { background: var(--crm-success); }
+.adm-crm-metric i.attention { background: var(--crm-warning); }
+.adm-crm-toolbar { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px; }
+.adm-crm-toolbar h1, .adm-crm-section h2 { display: inline-flex; align-items: center; gap: 9px; margin: 0; font-weight: 550; letter-spacing: -.035em; }
+.adm-crm-toolbar h1 { font-size: 20px; }
+.adm-crm-section h2 { font-size: 16px; border: 1px solid var(--crm-line); border-radius: 999px; padding: 7px 13px; width: fit-content; }
+.adm-crm-toolbar h1 span,.adm-crm-section h2 span { color: var(--crm-accent); font-variant-numeric: tabular-nums; }
+.adm-crm-filters,.adm-crm-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.adm-crm-filters :is(button,select) { min-height: 36px; border: 1px solid var(--crm-line); border-radius: 999px; background: transparent; color: var(--crm-text); padding: 7px 12px; font-size: 12px; }
+.adm-crm-filters select { background: var(--crm-card); max-width: 100%; }
+.adm-crm-filters button:hover { background: var(--crm-hover); }
+.adm-crm-tabs button[aria-pressed="true"] { color: var(--crm-card); background: var(--crm-text); border-color: var(--crm-text); }
+.adm-crm-section { display: flex; flex-direction: column; gap: 14px; }
+.adm-crm-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; align-items: stretch; }
+.adm-crm-card { position: relative; min-width: 0; display: flex; flex-direction: column; isolation: isolate; }
+.adm-crm-card-cap { position: relative; width: calc(100% - 54px); height: 58px; background: var(--crm-card); border-radius: 18px 18px 0 0; padding: 12px 15px 0; }
+.adm-crm-card-cap::after { content: ""; position: absolute; right: -16px; bottom: 0; width: 16px; height: 16px; background: radial-gradient(circle at 100% 0, transparent 15.5px,var(--crm-card) 16px); pointer-events: none; }
+.adm-crm-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--crm-hover); color: var(--crm-accent); border: 1px solid var(--crm-line); font-size: 12px; font-weight: 650; }
+.adm-crm-open { position: absolute; right: 0; top: 0; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--crm-line); border-radius: 50%; background: transparent; color: var(--crm-text); transition: background-color .18s,transform .18s,border-color .18s; }
+.adm-crm-open:hover { background: var(--crm-hover); border-color: var(--crm-accent); transform: translate(1px,-1px); }
+.adm-crm-card-body { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 6px 15px 13px; border-radius: 0 18px 18px 18px; background: var(--crm-card); }
+.adm-crm-name { padding: 0; border: 0; background: none; color: var(--crm-text); font-size: 17px !important; font-weight: 550 !important; text-align: left; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.adm-crm-name:hover { color: var(--crm-accent); }
+.adm-crm-org { margin: 4px 0 12px; color: var(--crm-muted); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.adm-crm-country { color: var(--crm-muted); font-size: 11px; margin-bottom: 12px; }
+.adm-crm-card-meta { display: grid; grid-template-columns: .65fr 1.35fr; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--crm-line); }
+.adm-crm-card-meta > div { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.adm-crm-card-meta small { font-size: 11px; color: var(--crm-muted); }
+.adm-crm-card-meta strong { font-size: 16px; font-weight: 550; }
+.adm-crm-complaint { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; border: 0; background: none; color: var(--crm-text); padding: 0; font-size: 13px !important; text-align: left; }
+.adm-crm-complaint.is-open { color: var(--crm-warning); }
+.adm-crm-complaint span { font-size: 11px; }
+.adm-crm-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 8px; }
+.adm-crm-status { display: inline-flex; align-items: center; gap: 6px; color: var(--crm-muted); font-size: 12px; }
+.adm-crm-status i { width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.adm-crm-status.is-active { color: var(--crm-success); }
+.adm-crm-status-action { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: transparent; color: var(--crm-muted); border: 1px solid var(--crm-line); }
+.adm-crm-status-action:hover { color: var(--crm-accent); border-color: var(--crm-accent); }
+.adm-crm-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--crm-muted); font-size: 12px; margin-top: auto; }
+.adm-crm-footer nav { display: flex; gap: 9px; align-items: center; }
+.adm-crm-footer button,.adm-crm-empty button { display: inline-grid; place-items: center; min-height: 34px; min-width: 34px; padding: 6px 10px; border: 1px solid var(--crm-line); border-radius: 999px; background: transparent; color: var(--crm-text); }
+.adm-crm-empty { display: grid; justify-items: center; gap: 10px; padding: 50px 12px; color: var(--crm-muted); }
+.adm-crm-empty h2,.adm-crm-empty p { margin: 0; }
+.adm-crm-empty h2 { font-size: 17px; color: var(--crm-text); }
+.adm-crm-history { margin: 16px 0; }
+.adm-crm-history h3 { font-size: 14px; margin: 0 0 8px; }
+.adm-crm-history > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--kit-border); font-size: 12px; }
+.adm-crm-history > div > span:first-child { display: flex; flex-direction: column; gap: 4px; }
+.adm-crm-history small { color: var(--kit-text-muted); }
+@container (max-width: 1050px) { .adm-crm-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@container (max-width: 770px) { .adm-crm-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@container (max-width: 490px) { .adm-crm-grid { grid-template-columns: minmax(0,1fr); } .adm-crm-metrics { gap: 15px; } }
+@media (prefers-reduced-motion: reduce) { .adm-crm * { transition: none !important; animation: none !important; } }
+
+/* Organizer directory: fixed controls, independently scrolling cards. */
+.adm-organizers-page.adm-crm {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+  gap: 14px;
+}
+.adm-crm-fixed {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 22px;
+}
+.adm-crm-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  gap: 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--crm-line) transparent;
+  padding: 3px 4px 14px 2px;
+}
+.adm-crm-scroll > .adm-crm-section,
+.adm-crm-scroll > .adm-crm-empty {
+  flex: 0 0 auto;
+}
+.adm-crm-footer {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--crm-line);
+}
+.adm-crm-scroll:focus-visible {
+  outline: 2px solid var(--crm-accent);
+  outline-offset: -2px;
+}
+/* Keep the controls stationary, including on compact viewports. */
+@media (max-width: 600px), (max-height: 650px) {
+  .adm-crm-fixed { gap: 14px; }
+}
+
+/* ORGANIZER HEADER — single search remains in the Admin topbar. */
+.adm-crm .adm-crm-search { display: none; }
+.adm-crm-heading {
+  margin: 0;
+  color: var(--crm-text);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.adm-crm-header { gap: 16px 24px; min-width: 0; }
+.adm-crm-filters { width: 100%; justify-content: flex-start; }
+.adm-crm-fixed-title { flex: 0 0 auto; margin: 0; }
+
+/* Scoped parent lock: only active when the CRM directory is mounted.
+   Overrides the legacy short-screen rule in AdminFoundation.css. */
+.adm-content:has(> .adm-page-transition > .adm-organizers-page.adm-crm) {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.adm-content:has(> .adm-page-transition > .adm-organizers-page.adm-crm) > .adm-page-transition {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.adm-organizers-page.adm-crm { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.adm-organizers-page.adm-crm > .adm-crm-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+@container (max-width: 490px) {
+  .adm-crm-header { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .adm-crm-metrics { width: 100%; justify-content: space-between; }
+  .adm-crm-heading { font-size: 24px; }
+}
+

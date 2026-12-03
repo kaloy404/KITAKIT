@@ -1,0 +1,2435 @@
+.org-create-event {
+  --ce-background: #f8f7f4;
+
+  --ce-surface: #ffffff;
+  --ce-secondary: #f3f0ec;
+  --ce-hover: #f6f3ef;
+
+  --ce-text: #25211d;
+  --ce-secondary-text: #625950;
+  --ce-muted: #756b61;
+
+  --ce-border: #e4dfd8;
+  --ce-border-strong: #cfc5ba;
+  --ce-divider: #e9e4de;
+
+  --ce-accent: #ea580c;
+  --ce-accent-hover: #c2410c;
+  --ce-accent-text: #b84212;
+  --ce-accent-soft: #fff0e5;
+  --ce-accent-border: #f1d0b9;
+
+  --ce-on-accent: #21140d;
+
+  --ce-input: #ffffff;
+
+  --ce-success: #15803d;
+  --ce-success-bg: #e8f5ec;
+
+  --ce-danger: #b91c1c;
+  --ce-danger-bg: #fceaea;
+
+  --ce-warning: #a16207;
+  --ce-warning-bg: #fff4df;
+
+  --ce-focus: rgba(234, 88, 12, 0.13);
+
+  --ce-shadow:
+    0 2px 4px rgba(33, 27, 20, 0.025),
+    0 6px 18px rgba(33, 27, 20, 0.035);
+
+  --ce-radius: 8px;
+
+  --ce-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ce-transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--ce-text);
+
+  font-family:
+    "Inter Variable",
+    "Inter",
+    sans-serif;
+
+  container-name: create-event;
+  container-type: inline-size;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+/* ==========================================================
+   02. DARK THEME
+========================================================== */
+
+:root[data-organizer-theme="dark"]
+.org-create-event {
+  --ce-background: #141210;
+
+  --ce-surface: #1c1916;
+  --ce-secondary: #24201c;
+  --ce-hover: #2a251f;
+
+  --ce-text: #f5f0e9;
+  --ce-secondary-text: #d0c5b9;
+  --ce-muted: #ad9f91;
+
+  --ce-border: #39332d;
+  --ce-border-strong: #55483d;
+  --ce-divider: #342e28;
+
+  --ce-accent: #ed671f;
+  --ce-accent-hover: #ff823e;
+  --ce-accent-text: #ffab75;
+  --ce-accent-soft: #38271c;
+  --ce-accent-border: #61412c;
+
+  --ce-on-accent: #21140d;
+
+  --ce-input: #201c18;
+
+  --ce-success: #4ade80;
+  --ce-success-bg: #1b3528;
+
+  --ce-danger: #f87171;
+  --ce-danger-bg: #3d2527;
+
+  --ce-warning: #fbbf24;
+  --ce-warning-bg: #392e1d;
+
+  --ce-focus: rgba(255, 133, 51, 0.14);
+
+  --ce-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==========================================================
+   03. BASE RESET
+========================================================== */
+
+.org-create-event *,
+.org-create-event *::before,
+.org-create-event *::after {
+  box-sizing: border-box;
+}
+
+.org-create-event
+:is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.org-create-event
+:is(button, input, textarea, select) {
+  font: inherit;
+}
+
+.org-create-event button {
+  cursor: pointer;
+}
+
+.org-create-event button:disabled {
+  cursor: not-allowed;
+}
+
+.org-create-event input[hidden] {
+  display: none;
+}
+
+.org-create-event button svg {
+  flex-shrink: 0;
+}
+
+.org-create-event
+:is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--ce-accent);
+  outline-offset: 3px;
+}
+
+.org-create-event .ce-step-fieldset {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+
+/* ==========================================================
+   04. BREADCRUMB
+========================================================== */
+
+.ce-breadcrumb {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  color: var(--ce-muted);
+
+  font-size: 12px;
+}
+
+.ce-breadcrumb button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+}
+
+.ce-breadcrumb > span:last-child {
+  color: var(--ce-text);
+  font-weight: 500;
+}
+
+
+/* ==========================================================
+   05. PAGE HEADER
+========================================================== */
+
+.ce-page-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid var(--ce-divider);
+}
+
+.org-create-event .ce-page-header h1 {
+  color: var(--ce-text);
+
+  font-size: clamp(26px, 2.7vw, 34px);
+
+  font-weight: 650;
+  letter-spacing: -0.05em;
+
+  line-height: 1.2;
+}
+
+.ce-page-header p {
+  margin-top: 7px;
+
+  color: var(--ce-muted);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   06. BUTTON SYSTEM
+========================================================== */
+
+.org-create-event
+:is(
+  .ce-primary-button,
+  .ce-secondary-button
+) {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding: 10px 15px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.4;
+  white-space: nowrap;
+
+  transition:
+    var(--ce-transition),
+    transform 180ms var(--ce-ease);
+}
+
+.ce-primary-button {
+  background: var(--ce-accent);
+
+  border: 1px solid transparent;
+
+  color: var(--ce-on-accent);
+}
+
+.ce-secondary-button {
+  background: var(--ce-surface);
+
+  border: 1px solid var(--ce-border);
+
+  color: var(--ce-secondary-text);
+}
+
+.ce-save-button {
+  flex-shrink: 0;
+}
+
+.ce-primary-button:disabled,
+.ce-secondary-button:disabled {
+  opacity: 0.55;
+}
+
+.ce-icon-button {
+  display: inline-grid;
+  place-items: center;
+
+  width: 31px;
+  height: 31px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 5px;
+
+  color: var(--ce-muted);
+
+  transition: var(--ce-transition);
+}
+
+.ce-text-button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 3px 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--ce-accent-text);
+
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.org-create-event .ce-danger {
+  color: var(--ce-danger);
+}
+
+.org-create-event .ce-success {
+  color: var(--ce-success);
+}
+
+.org-create-event .ce-warning {
+  color: var(--ce-warning);
+}
+
+
+/* ==========================================================
+   07. WORKSPACE GRID
+========================================================== */
+
+.ce-workspace {
+  display: grid;
+
+  grid-template-columns:
+    220px minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 36px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ==========================================================
+   08. STEP NAVIGATION
+========================================================== */
+
+.ce-sidebar {
+  align-self: stretch;
+
+  min-width: 0;
+
+  padding-right: 21px;
+
+  border-right: 1px solid var(--ce-divider);
+}
+
+.ce-step-navigation {
+  position: sticky;
+
+  top: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+.ce-sidebar-label {
+  color: var(--ce-muted);
+
+  font-size: 10px;
+
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.ce-step-navigation nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.ce-step {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 10px 8px;
+
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  text-align: left;
+
+  transition: var(--ce-transition);
+}
+
+.ce-step:disabled {
+  opacity: 0.55;
+}
+
+.ce-step.is-active {
+  background: var(--ce-accent-soft);
+
+  border-color: var(--ce-accent-border);
+
+  opacity: 1;
+}
+
+.ce-step-number {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 27px;
+  height: 27px;
+
+  border-radius: 5px;
+
+  background: var(--ce-secondary);
+
+  color: var(--ce-muted);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  transition: var(--ce-transition);
+}
+
+.ce-step.is-active .ce-step-number {
+  background: var(--ce-accent);
+
+  color: var(--ce-on-accent);
+}
+
+.ce-step.is-complete .ce-step-number {
+  background: var(--ce-success-bg);
+
+  color: var(--ce-success);
+}
+
+.ce-step-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.ce-step-text strong {
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+.ce-step.is-active .ce-step-text strong {
+  color: var(--ce-text);
+}
+
+.ce-step-text small {
+  color: var(--ce-muted);
+
+  font-size: 10px;
+
+  line-height: 1.45;
+}
+
+
+/* ==========================================================
+   09. STEP PROGRESS
+========================================================== */
+
+.ce-step-progress {
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+
+  padding-top: 18px;
+
+  border-top: 1px solid var(--ce-divider);
+}
+
+.ce-step-progress > div:first-child {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: var(--ce-muted);
+
+  font-size: 10px;
+}
+
+.ce-step-progress strong {
+  color: var(--ce-text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ce-progress-track {
+  height: 4px;
+
+  background: var(--ce-secondary);
+
+  border-radius: 4px;
+
+  overflow: hidden;
+}
+
+.ce-progress-track > div {
+  height: 100%;
+
+  background: var(--ce-accent);
+
+  border-radius: inherit;
+
+  transition: width 350ms var(--ce-ease);
+}
+
+.ce-sidebar-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  color: var(--ce-muted);
+}
+
+.ce-sidebar-note svg {
+  flex-shrink: 0;
+}
+
+.ce-sidebar-note p {
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+
+/* ==========================================================
+   10. MAIN FORM CONTENT
+========================================================== */
+
+.ce-content {
+  width: 100%;
+  min-width: 0;
+
+  max-width: 980px;
+
+  scroll-margin-top: 18px;
+
+  outline: none;
+}
+
+.ce-step-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 25px;
+
+  animation:
+    ceStepEnter 280ms var(--ce-ease);
+}
+
+@keyframes ceStepEnter {
+  from {
+    opacity: 0.7;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==========================================================
+   11. SECTION HEADINGS
+========================================================== */
+
+.org-create-event .ce-section-heading h2 {
+  color: var(--ce-text);
+
+  font-size: 21px;
+  font-weight: 650;
+
+  letter-spacing: -0.035em;
+
+  line-height: 1.4;
+}
+
+.ce-section-heading p {
+  max-width: 640px;
+
+  margin-top: 6px;
+
+  color: var(--ce-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ce-form-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+
+  min-width: 0;
+
+  padding-bottom: 25px;
+
+  border-bottom: 1px solid var(--ce-divider);
+}
+
+.ce-form-section:last-child {
+  padding-bottom: 0;
+
+  border-bottom: none;
+}
+
+.org-create-event .ce-subheading h3 {
+  color: var(--ce-text);
+
+  font-size: 14px;
+  font-weight: 650;
+
+  letter-spacing: -0.015em;
+}
+
+.ce-subheading p {
+  margin-top: 6px;
+
+  color: var(--ce-muted);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ce-section-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+}
+
+
+/* ==========================================================
+   12. FORM FIELDS
+========================================================== */
+
+.ce-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.ce-field-label {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.ce-field-label i {
+  color: var(--ce-danger);
+
+  font-style: normal;
+}
+
+.org-create-event .ce-field
+:is(
+  input:not([type="checkbox"]):not([type="range"]),
+  textarea,
+  select
+) {
+  width: 100%;
+  min-width: 0;
+
+  min-height: 43px;
+
+  padding: 11px 13px;
+
+  background: var(--ce-input);
+
+  color: var(--ce-text);
+
+  border: 1px solid var(--ce-border);
+
+  border-radius: 6px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  transition: var(--ce-transition);
+}
+
+.org-create-event .ce-field
+:is(input, textarea, select):focus {
+  outline: none;
+
+  border-color: var(--ce-accent);
+
+  box-shadow: 0 0 0 3px var(--ce-focus);
+}
+
+.org-create-event .ce-field
+:is(input, textarea)::placeholder {
+  color: var(--ce-muted);
+
+  opacity: 0.85;
+}
+
+.org-create-event .ce-field textarea {
+  min-height: 115px;
+
+  resize: vertical;
+}
+
+.org-create-event .ce-field select {
+  appearance: none;
+
+  padding-right: 34px;
+}
+
+.ce-select {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.ce-select > svg {
+  position: absolute;
+
+  right: 12px;
+
+  color: var(--ce-muted);
+
+  pointer-events: none;
+}
+
+.org-create-event select option {
+  background: var(--ce-surface);
+
+  color: var(--ce-text);
+}
+
+.ce-field-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* ==========================================================
+   13. VALIDATION
+========================================================== */
+
+.org-create-event .ce-field.has-error
+:is(input, textarea, select) {
+  border-color: var(--ce-danger);
+}
+
+.ce-field-hint {
+  color: var(--ce-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ce-field-error {
+  display: block;
+
+  color: var(--ce-danger);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ce-inline-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding: 12px 13px;
+
+  background: var(--ce-secondary);
+
+  border-radius: 6px;
+
+  color: var(--ce-muted);
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.ce-inline-note svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+
+/* ==========================================================
+   14. IMAGE UPLOAD
+========================================================== */
+
+.ce-upload-container {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.ce-upload-zone {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  min-height: 180px;
+
+  padding: 24px;
+
+  background: var(--ce-secondary);
+
+  border:
+    1px dashed var(--ce-border-strong);
+
+  border-radius: var(--ce-radius);
+
+  color: var(--ce-muted);
+
+  text-align: center;
+
+  transition: var(--ce-transition);
+}
+
+.ce-upload-zone strong {
+  color: var(--ce-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ce-upload-zone span {
+  font-size: 12px;
+}
+
+.ce-upload-zone small {
+  font-size: 10px;
+}
+
+.ce-upload-zone.is-dragging {
+  background: var(--ce-accent-soft);
+
+  border-color: var(--ce-accent);
+}
+
+.ce-upload-preview {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.ce-upload-preview img {
+  display: block;
+
+  width: 100%;
+
+  max-height: 280px;
+
+  object-fit: contain;
+
+  border: 1px solid var(--ce-border);
+  border-radius: var(--ce-radius);
+
+  background: var(--ce-secondary);
+}
+
+.ce-upload-preview.template img {
+  max-height: 190px;
+}
+
+.ce-upload-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 8px;
+}
+
+.ce-remove-image {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  background: var(--ce-danger-bg);
+
+  color: var(--ce-danger);
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+
+/* ==========================================================
+   15. REGISTRATION TYPE
+========================================================== */
+
+.ce-choice-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.ce-choice {
+  display: grid;
+
+  grid-template-columns:
+    22px minmax(0, 1fr) 16px;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 18px 15px;
+
+  background: var(--ce-surface);
+
+  border: 1px solid var(--ce-border);
+  border-radius: var(--ce-radius);
+
+  color: var(--ce-muted);
+
+  text-align: left;
+
+  transition: var(--ce-transition);
+}
+
+.ce-choice.is-selected {
+  border-color: var(--ce-accent);
+
+  background: var(--ce-accent-soft);
+
+  color: var(--ce-accent-text);
+}
+
+.ce-choice > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.ce-choice strong {
+  color: var(--ce-text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ce-choice small {
+  color: var(--ce-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ce-choice-radio {
+  display: grid;
+  place-items: center;
+
+  width: 16px;
+  height: 16px;
+
+  border: 1px solid var(--ce-border-strong);
+
+  border-radius: 50%;
+}
+
+.ce-choice.is-selected .ce-choice-radio {
+  border-color: var(--ce-accent);
+}
+
+.ce-choice.is-selected .ce-choice-radio::after {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  background: var(--ce-accent);
+
+  border-radius: 50%;
+}
+
+
+/* ==========================================================
+   16. PARTICIPANT REGISTRATION FIELDS
+========================================================== */
+
+.ce-registration-fields {
+  border: 1px solid var(--ce-border);
+
+  border-radius: var(--ce-radius);
+
+  overflow: hidden;
+}
+
+.ce-registration-heading,
+.ce-registration-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) 72px 72px 28px;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 15px;
+}
+
+.ce-registration-heading {
+  background: var(--ce-secondary);
+
+  color: var(--ce-muted);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ce-registration-heading span:not(:first-child) {
+  text-align: center;
+}
+
+.ce-registration-row {
+  min-height: 60px;
+
+  border-top: 1px solid var(--ce-divider);
+}
+
+.ce-registration-name {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.ce-registration-name strong {
+  color: var(--ce-text);
+
+  font-size: 12px;
+  font-weight: 550;
+
+  overflow-wrap: anywhere;
+}
+
+.ce-registration-name small {
+  color: var(--ce-muted);
+
+  font-size: 10px;
+}
+
+.org-create-event input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+
+  accent-color: var(--ce-accent);
+
+  cursor: pointer;
+}
+
+.ce-registration-row input[type="checkbox"] {
+  justify-self: center;
+}
+
+.org-create-event input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+.ce-custom-field {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(110px, 0.5fr) auto;
+
+  align-items: end;
+
+  gap: 10px;
+}
+
+.ce-custom-field > button {
+  min-height: 43px;
+}
+
+
+/* ==========================================================
+   17. PAYMENT
+========================================================== */
+
+.ce-notice {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 13px;
+
+  padding: 20px;
+
+  background: var(--ce-success-bg);
+
+  border-radius: var(--ce-radius);
+
+  color: var(--ce-success);
+}
+
+.ce-notice > svg {
+  flex-shrink: 0;
+}
+
+.ce-notice strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ce-notice p {
+  margin-top: 7px;
+
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ce-check-setting {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 16px;
+
+  border: 1px solid var(--ce-border);
+
+  border-radius: var(--ce-radius);
+}
+
+.ce-check-setting > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.ce-check-setting strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ce-check-setting small {
+  color: var(--ce-muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ce-check-setting input {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   18. PROGRAM SCHEDULE
+========================================================== */
+
+.ce-empty-sessions {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 170px;
+
+  padding: 25px;
+
+  border: 1px dashed var(--ce-border-strong);
+  border-radius: var(--ce-radius);
+
+  color: var(--ce-muted);
+
+  text-align: center;
+}
+
+.ce-empty-sessions strong {
+  color: var(--ce-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ce-empty-sessions p {
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.ce-session {
+  display: flex;
+  flex-direction: column;
+
+  gap: 17px;
+
+  padding: 17px;
+
+  background: var(--ce-surface);
+
+  border: 1px solid var(--ce-border);
+  border-radius: var(--ce-radius);
+}
+
+.ce-session-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid var(--ce-divider);
+}
+
+.ce-session-header > span {
+  color: var(--ce-text);
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* ==========================================================
+   19. DIGITAL PASS WORKSPACE
+========================================================== */
+
+.ce-pass-editor {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+  min-width: 0;
+
+  border: 1px solid var(--ce-border);
+
+  border-radius: var(--ce-radius);
+}
+
+.ce-pass-workspace {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 20px;
+
+  min-width: 0;
+
+  padding: 17px;
+
+  background: var(--ce-secondary);
+
+  border-radius:
+    var(--ce-radius) 0 0 var(--ce-radius);
+}
+
+.ce-pass-toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  color: var(--ce-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* ==========================================================
+   20. DIGITAL PASS CANVAS
+========================================================== */
+
+.ce-pass-canvas {
+  position: relative;
+
+  width: min(100%, 270px);
+
+  container-type: inline-size;
+
+  overflow: hidden;
+
+  background: #f4eee5;
+
+  border-radius: 5px;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ce-pass-canvas > img {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  pointer-events: none;
+}
+
+.ce-default-pass {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding-top: 9%;
+
+  background: #eee8df;
+
+  color: #3c2b20;
+}
+
+.ce-default-pass strong {
+  font-size: 18px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.06em;
+}
+
+.ce-default-pass span {
+  font-size: 11px;
+}
+
+
+/* DRAGGABLE ELEMENTS */
+
+.org-create-event .ce-pass-element {
+  position: absolute;
+
+  transform: translate(-50%, -50%);
+
+  padding: 5px;
+
+  border: 1px dashed transparent;
+
+  border-radius: 2px;
+
+  touch-action: none;
+
+  cursor: grab;
+
+  user-select: none;
+}
+
+.org-create-event .ce-pass-element:active {
+  cursor: grabbing;
+}
+
+.org-create-event .ce-pass-element.is-selected {
+  border-color: #ea580c;
+
+  outline: 1px solid rgba(234, 88, 12, 0.25);
+}
+
+.org-create-event .ce-pass-element:disabled {
+  cursor: default;
+}
+
+.ce-pass-name {
+  background: transparent;
+
+  color: #171717;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+.ce-pass-qr {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  aspect-ratio: 1;
+
+  background: #ffffff;
+
+  color: #171717;
+}
+
+.ce-pass-qr svg {
+  width: 84%;
+  height: 84%;
+}
+
+.ce-pass-qr small {
+  font-size: 7px;
+
+  white-space: nowrap;
+}
+
+.ce-pass-disclaimer {
+  color: var(--ce-muted);
+
+  text-align: center;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================
+   21. PASS EDITOR PROPERTIES
+========================================================== */
+
+.ce-pass-properties {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+
+  min-width: 0;
+
+  padding: 18px;
+
+  background: var(--ce-surface);
+
+  border-left: 1px solid var(--ce-border);
+
+  border-radius:
+    0 var(--ce-radius) var(--ce-radius) 0;
+}
+
+.org-create-event .ce-pass-properties h3 {
+  color: var(--ce-text);
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.ce-layer {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  width: 100%;
+
+  padding: 11px 10px;
+
+  background: transparent;
+
+  border: 1px solid var(--ce-border);
+  border-radius: 5px;
+
+  color: var(--ce-secondary-text);
+
+  text-align: left;
+
+  font-size: 11px;
+
+  transition: var(--ce-transition);
+}
+
+.ce-layer > span {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ce-layer.is-selected {
+  background: var(--ce-accent-soft);
+
+  border-color: var(--ce-accent-border);
+
+  color: var(--ce-accent-text);
+}
+
+.ce-property-divider {
+  height: 1px;
+
+  background: var(--ce-divider);
+}
+
+.ce-range {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.ce-range > span {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 6px;
+
+  color: var(--ce-muted);
+
+  font-size: 11px;
+}
+
+.ce-range strong {
+  color: var(--ce-text);
+
+  font-weight: 550;
+}
+
+.org-create-event input[type="range"] {
+  width: 100%;
+
+  accent-color: var(--ce-accent);
+
+  cursor: pointer;
+
+  margin: 0;
+}
+
+.ce-property-hint {
+  color: var(--ce-muted);
+
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+
+/* ==========================================================
+   22. REVIEW SUMMARY
+========================================================== */
+
+.ce-review-summary {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 16px;
+
+  background: var(--ce-surface);
+
+  border: 1px solid var(--ce-border);
+  border-radius: var(--ce-radius);
+}
+
+.ce-review-summary img,
+.ce-review-placeholder {
+  width: 145px;
+  height: 100px;
+
+  flex-shrink: 0;
+
+  border-radius: 5px;
+
+  object-fit: cover;
+}
+
+.ce-review-placeholder {
+  display: grid;
+  place-items: center;
+
+  background: var(--ce-secondary);
+
+  color: var(--ce-muted);
+}
+
+.ce-review-category {
+  color: var(--ce-accent-text);
+
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.org-create-event .ce-review-summary h2 {
+  margin: 7px 0;
+
+  color: var(--ce-text);
+
+  font-size: 19px;
+  font-weight: 650;
+
+  letter-spacing: -0.035em;
+
+  overflow-wrap: anywhere;
+}
+
+.ce-review-summary p,
+.ce-review-summary small {
+  color: var(--ce-muted);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   23. REVIEW SECTIONS
+========================================================== */
+
+.ce-review-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 17px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid var(--ce-divider);
+}
+
+.ce-review-section-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.org-create-event .ce-review-section-header h3 {
+  color: var(--ce-text);
+
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ce-review-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.ce-review-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.ce-review-item > span {
+  color: var(--ce-muted);
+
+  font-size: 11px;
+}
+
+.ce-review-item strong {
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+  font-weight: 550;
+
+  overflow-wrap: anywhere;
+}
+
+.ce-review-description {
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+.ce-review-sessions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+.ce-review-sessions > div {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px 20px;
+
+  padding: 9px 0;
+
+  border-bottom: 1px solid var(--ce-divider);
+}
+
+.ce-review-sessions span {
+  color: var(--ce-muted);
+
+  font-size: 11px;
+}
+
+.ce-review-sessions strong {
+  color: var(--ce-text);
+
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.ce-review-pass {
+  max-width: 350px;
+}
+
+.ce-review-pass .ce-pass-editor {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ce-review-pass .ce-pass-workspace {
+  border-radius: var(--ce-radius);
+}
+
+
+/* ==========================================================
+   24. PUBLISHING CHECKLIST
+========================================================== */
+
+.ce-publish-checklist {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 18px;
+
+  background: var(--ce-surface);
+
+  border: 1px solid var(--ce-border);
+
+  border-radius: var(--ce-radius);
+}
+
+.org-create-event .ce-publish-checklist h3 {
+  margin-bottom: 4px;
+
+  color: var(--ce-text);
+
+  font-size: 14px;
+
+  font-weight: 650;
+}
+
+.ce-publish-checklist > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.ce-publish-checklist svg {
+  flex-shrink: 0;
+}
+
+.ce-publish-checklist > div > span {
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+}
+
+.ce-publish-checklist small {
+  margin-left: auto;
+
+  color: var(--ce-muted);
+
+  font-size: 11px;
+}
+
+
+/* ==========================================================
+   25. FORM FEEDBACK
+========================================================== */
+
+.ce-message {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 24px;
+
+  padding: 13px 15px;
+
+  background: var(--ce-warning-bg);
+
+  color: var(--ce-warning);
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ce-message > svg {
+  flex-shrink: 0;
+}
+
+.ce-message > span {
+  flex: 1;
+}
+
+
+/* ==========================================================
+   26. FORM FOOTER
+========================================================== */
+
+.ce-form-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 30px;
+
+  padding-top: 21px;
+
+  border-top: 1px solid var(--ce-divider);
+}
+
+.ce-footer-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.ce-footer-information > span {
+  color: var(--ce-secondary-text);
+
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.ce-footer-information small {
+  color: var(--ce-muted);
+
+  font-size: 10px;
+}
+
+.ce-footer-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.ce-footer-actions .ce-primary-button {
+  min-width: 115px;
+}
+
+
+/* ==========================================================
+   27. PAGE FOOTER
+========================================================== */
+
+.ce-page-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 10px;
+
+  padding: 16px 0;
+
+  border-top: 1px solid var(--ce-divider);
+
+  color: var(--ce-muted);
+
+  font-size: 10px;
+}
+
+
+/* ==========================================================
+   28. LOADING ANIMATION
+========================================================== */
+
+.ce-spinner {
+  animation: ceSpin 850ms linear infinite;
+}
+
+@keyframes ceSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================================================
+   29. HOVER INTERACTIONS
+========================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .ce-primary-button:hover:not(:disabled) {
+    background: var(--ce-accent-hover);
+  }
+
+  .ce-secondary-button:hover:not(:disabled) {
+    background: var(--ce-hover);
+
+    border-color: var(--ce-border-strong);
+
+    color: var(--ce-text);
+  }
+
+  .ce-step:hover:not(:disabled):not(.is-active) {
+    background: var(--ce-hover);
+  }
+
+  .ce-choice:hover {
+    border-color: var(--ce-accent-border);
+  }
+
+  .ce-upload-zone:hover {
+    background: var(--ce-accent-soft);
+
+    border-color: var(--ce-accent);
+  }
+
+  .ce-icon-button:hover {
+    background: var(--ce-secondary);
+
+    color: var(--ce-text);
+  }
+
+  .ce-icon-button.ce-danger:hover {
+    background: var(--ce-danger-bg);
+
+    color: var(--ce-danger);
+  }
+
+  .ce-text-button:hover,
+  .ce-breadcrumb button:hover {
+    color: var(--ce-accent-text);
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+  }
+
+  .ce-layer:hover {
+    border-color: var(--ce-border-strong);
+  }
+
+}
+
+
+/* ==========================================================
+   30. SMALL LAPTOP
+========================================================== */
+
+@container create-event (max-width: 1050px) {
+
+  .ce-workspace {
+    grid-template-columns:
+      190px minmax(0, 1fr);
+
+    gap: 24px;
+  }
+
+  .ce-sidebar {
+    padding-right: 15px;
+  }
+
+  .ce-step-text small {
+    font-size: 10px;
+  }
+
+}
+
+
+/* ==========================================================
+   31. TABLET
+========================================================== */
+
+@container create-event (max-width: 850px) {
+
+  .ce-workspace {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 24px;
+  }
+
+  .ce-sidebar {
+    padding-right: 0;
+    padding-bottom: 17px;
+
+    border-right: none;
+
+    border-bottom: 1px solid var(--ce-divider);
+  }
+
+  .ce-step-navigation {
+    position: static;
+
+    gap: 15px;
+  }
+
+  .ce-step-navigation nav {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 6px;
+  }
+
+  .ce-step-text small,
+  .ce-sidebar-note,
+  .ce-sidebar-label {
+    display: none;
+  }
+
+  .ce-step {
+    align-items: center;
+  }
+
+  .ce-step-progress {
+    border-top: none;
+
+    padding-top: 5px;
+  }
+
+}
+
+
+/* ==========================================================
+   32. SMALL TABLET
+========================================================== */
+
+@container create-event (max-width: 620px) {
+
+  .ce-choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ce-pass-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ce-pass-workspace {
+    border-radius:
+      var(--ce-radius) var(--ce-radius) 0 0;
+  }
+
+  .ce-pass-properties {
+    border-left: none;
+
+    border-top: 1px solid var(--ce-border);
+
+    border-radius:
+      0 0 var(--ce-radius) var(--ce-radius);
+  }
+
+  .ce-custom-field {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ce-custom-field > button {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* ==========================================================
+   33. MOBILE
+========================================================== */
+
+@container create-event (max-width: 480px) {
+
+  .ce-page-header {
+    flex-wrap: wrap;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding-bottom: 17px;
+  }
+
+  .org-create-event .ce-page-header h1 {
+    font-size: 27px;
+  }
+
+  .ce-page-header p {
+    font-size: 12px;
+  }
+
+  .ce-step-navigation nav {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ce-step {
+    gap: 8px;
+
+    padding: 8px;
+  }
+
+  .ce-step-number {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ce-step-text strong {
+    font-size: 11px;
+  }
+
+  .org-create-event .ce-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .ce-field-grid,
+  .ce-review-grid,
+  .ce-custom-field {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 15px;
+  }
+
+  .ce-section-row {
+    flex-wrap: wrap;
+
+    align-items: flex-start;
+  }
+
+  .ce-registration-heading,
+  .ce-registration-row {
+    grid-template-columns:
+      minmax(0, 1fr) 48px 48px 24px;
+
+    gap: 5px;
+
+    padding: 11px 9px;
+  }
+
+  .ce-registration-heading {
+    font-size: 9px;
+  }
+
+  .ce-registration-name strong {
+    font-size: 11px;
+  }
+
+  .ce-registration-name small {
+    font-size: 9px;
+  }
+
+  .ce-session {
+    padding: 13px;
+  }
+
+  .ce-review-summary {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .ce-review-summary img,
+  .ce-review-placeholder {
+    width: 100%;
+    height: 145px;
+  }
+
+  .ce-form-footer {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 14px;
+  }
+
+  .ce-footer-information {
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ce-footer-actions > button {
+    flex: 1;
+
+    min-height: 44px;
+  }
+
+  .ce-page-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+}
+
+
+/* ==========================================================
+   34. MOBILE SPACING
+========================================================== */
+
+@media (max-width: 640px) {
+
+  .org-create-event {
+    gap: 20px;
+  }
+
+  .ce-step-content {
+    gap: 22px;
+  }
+
+  .ce-form-section {
+    gap: 17px;
+  }
+
+}
+
+
+/* ==========================================================
+   35. RESPONSIVE FALLBACK
+========================================================== */
+
+@supports not (container-type: inline-size) {
+
+  @media (max-width: 1050px) {
+    .ce-workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ce-sidebar {
+      border-right: none;
+    }
+
+    .ce-step-navigation {
+      position: static;
+    }
+
+    .ce-step-navigation nav {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ce-field-grid,
+    .ce-choice-grid,
+    .ce-pass-editor,
+    .ce-review-grid,
+    .ce-custom-field {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ce-pass-properties {
+      border-left: none;
+    }
+  }
+
+}
+
+
+/* ==========================================================
+   36. REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .org-create-event,
+  .org-create-event *,
+  .org-create-event *::before,
+  .org-create-event *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+}

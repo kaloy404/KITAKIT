@@ -1,0 +1,1032 @@
+.ka {
+  --ka-bg: #141210;
+  --ka-panel: #211c17;
+  --ka-input: #181512;
+  --ka-border: #3b3026;
+  --ka-text: #f8efe3;
+  --ka-muted: #bcad9e;
+  --ka-orange: #ff6826;
+
+  color: var(--ka-text);
+  font-family: "Inter Variable", Inter, sans-serif;
+  min-width: 0;
+}
+
+.ka *,
+.ka *::before,
+.ka *::after {
+  box-sizing: border-box;
+}
+
+.ka h1,
+.ka h2,
+.ka p {
+  margin: 0;
+}
+
+.ka h1 {
+  margin: 10px 0;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.ka h2 {
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.ka button,
+.ka input,
+.ka select {
+  font: inherit;
+}
+
+.ka button,
+.ka a,
+.ka input,
+.ka select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ka button {
+  cursor: pointer;
+}
+
+.ka button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ka a {
+  text-decoration: none;
+}
+
+.ka :is(button, a, input, select, summary):focus-visible,
+.ka-table-scroll:focus-visible {
+  outline: 2px solid var(--ka-orange);
+  outline-offset: 4px;
+}
+
+.ka-muted {
+  color: var(--ka-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ka-small {
+  font-size: 12px;
+}
+
+.ka-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.ka-section-label,
+.ka-inline,
+.ka-actions,
+.ka-text-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ka-section-label {
+  color: #ffac7a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ka-actions {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.ka-card {
+  background: var(--ka-panel);
+  border: 1px solid var(--ka-border);
+  border-radius: 18px;
+}
+
+.ka-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 17px;
+  border: 1px solid var(--ka-border);
+  border-radius: 10px;
+  background: #292119;
+  color: var(--ka-text);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.ka-button:hover:not(:disabled) {
+  border-color: #926142;
+  background: #34271d;
+}
+
+.ka-button--primary {
+  background: var(--ka-orange);
+  border-color: var(--ka-orange);
+  color: #1c1008;
+}
+
+.ka-button--primary:hover:not(:disabled) {
+  background: #ff884f;
+  border-color: #ff884f;
+}
+
+.ka-text-link {
+  display: inline-flex;
+  min-height: 44px;
+  color: #ffab7b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ka-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ka-stat {
+  padding: 22px;
+  background: linear-gradient(135deg, #30251b, #211c17);
+}
+
+.ka-stat-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ka-muted);
+  font-size: 13px;
+}
+
+.ka-stat-label svg {
+  flex-shrink: 0;
+  color: #ffab7b;
+}
+
+.ka-stat > strong {
+  display: block;
+  margin-top: 20px;
+  font-size: 36px;
+  letter-spacing: -0.05em;
+}
+
+.ka-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: var(--ka-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ka-field input,
+.ka-field select,
+.ka-demo-code input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  color: var(--ka-text);
+  background: var(--ka-input);
+  border: 1px solid var(--ka-border);
+  border-radius: 10px;
+}
+
+.ka-heading select {
+  width: min(280px, 100%);
+}
+
+.ka input::placeholder {
+  color: #998a7d;
+}
+
+.ka-share {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.ka-share-content > .ka-muted {
+  margin: 10px 0 16px;
+}
+
+.ka-share-content .ka-actions {
+  margin-top: 14px;
+}
+
+.ka-qr {
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 12px;
+  background: white;
+  line-height: 0;
+}
+
+.ka-qr svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ka-feedback {
+  min-height: 20px;
+  margin-top: 8px !important;
+  color: #b7e8c7;
+  font-size: 12px;
+}
+
+.ka-roster {
+  overflow: hidden;
+}
+
+.ka-roster-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px 24px 18px;
+}
+
+.ka-roster-heading .ka-muted {
+  margin-top: 6px;
+}
+
+.ka-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  width: min(320px, 100%);
+  min-height: 44px;
+  color: var(--ka-muted);
+  background: var(--ka-input);
+  border: 1px solid var(--ka-border);
+  border-radius: 10px;
+}
+
+.ka-search input {
+  width: 100%;
+  min-width: 0;
+  padding-block: 12px;
+  border: 0;
+  color: var(--ka-text);
+  background: transparent;
+}
+
+.ka-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 24px 20px;
+}
+
+.ka-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--ka-muted);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.ka-filters button span {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.ka-filters button.is-active {
+  border-color: #71442c;
+  background: #422a1c;
+  color: #ffb98f;
+}
+
+.ka-table-scroll {
+  overflow-x: auto;
+}
+
+.ka-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.ka-table th {
+  padding: 15px 24px;
+  background: #191612;
+  color: var(--ka-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ka-table td {
+  padding: 20px 24px;
+  border-top: 1px solid var(--ka-border);
+  vertical-align: middle;
+}
+
+.ka-table td:nth-last-child(-n + 2) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ka-muted);
+}
+
+.ka-table tbody tr:hover {
+  background: rgb(255 255 255 / 2%);
+}
+
+.ka-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.ka-person strong,
+.ka-person small {
+  display: block;
+}
+
+.ka-person small {
+  margin-top: 5px;
+  color: var(--ka-muted);
+}
+
+.ka-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #65402b;
+  border-radius: 50%;
+  background: #42291b;
+  color: #ffb185;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ka-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 7px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ka-status > span {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.ka-status--pending {
+  color: #d2c3b2;
+  border-color: #514436;
+  background: #30271f;
+}
+
+.ka-status--in {
+  color: #9de0b9;
+  border-color: #365644;
+  background: #1d3226;
+}
+
+.ka-status--out {
+  color: #b0caff;
+  border-color: #3c4e6a;
+  background: #202b3d;
+}
+
+.ka-table-footer {
+  padding: 17px 24px;
+  border-top: 1px solid var(--ka-border);
+  color: var(--ka-muted);
+  font-size: 12px;
+}
+
+.ka-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 50px 24px;
+  text-align: center;
+}
+
+.ka-empty p {
+  max-width: 430px;
+  color: var(--ka-muted);
+  line-height: 1.6;
+}
+
+.ka-alert {
+  margin-block: 16px !important;
+  padding: 14px 16px;
+  border: 1px solid #784633;
+  border-radius: 10px;
+  background: #3b241b;
+  color: #ffd0b7;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Public registration */
+.ka-public {
+  min-height: 100dvh;
+  padding: 30px max(24px, calc((100vw - 1180px) / 2));
+  background:
+    radial-gradient(ellipse at 12% 25%, #3b211530, transparent 60%),
+    var(--ka-bg);
+}
+
+.ka-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ka-text);
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.ka-brand svg {
+  color: var(--ka-orange);
+}
+
+.ka-registration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 80px);
+  margin-block: 65px 40px;
+}
+
+.ka-event-info h1 {
+  margin-block: 18px 24px;
+  font-size: clamp(34px, 4.2vw, 54px);
+  overflow-wrap: anywhere;
+}
+
+.ka-event-description {
+  margin-bottom: 30px !important;
+  color: var(--ka-muted);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.ka-event-detail {
+  display: flex;
+  gap: 15px;
+  padding-block: 22px;
+  border-top: 1px solid var(--ka-border);
+}
+
+.ka-event-detail > svg {
+  color: #ffac7a;
+  flex-shrink: 0;
+}
+
+.ka-event-detail strong {
+  font-size: 14px;
+}
+
+.ka-event-detail p,
+.ka-event-detail small {
+  display: block;
+  margin-top: 7px;
+  color: var(--ka-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ka-form-card {
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.ka-form-card > .ka-muted {
+  margin-top: 10px;
+}
+
+.ka-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.ka-pass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.ka-success-icon {
+  color: #9de0b9;
+}
+
+.ka-pass-name {
+  display: grid;
+  gap: 7px;
+}
+
+.ka-pass-name span {
+  color: var(--ka-muted);
+  font-size: 13px;
+}
+
+.ka-demo-code {
+  width: 100%;
+  color: var(--ka-muted);
+  font-size: 12px;
+  text-align: left;
+}
+
+.ka-demo-code summary {
+  cursor: pointer;
+}
+
+.ka-demo-code input {
+  margin-top: 12px;
+}
+
+/* Kiosk */
+.ka-kiosk {
+  width: min(100%, 680px);
+  margin: 24px auto;
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.ka-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ka-mode button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border: 1px solid var(--ka-border);
+  border-radius: 10px;
+  background: var(--ka-input);
+  color: var(--ka-muted);
+}
+
+.ka-mode button.is-active {
+  background: #482b1c;
+  border-color: var(--ka-orange);
+  color: #ffba91;
+}
+
+.ka-scan-illustration {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 32px 0 8px;
+  text-align: center;
+}
+
+.ka-scan-illustration > svg {
+  color: var(--ka-orange);
+}
+
+.ka-scan-result {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.ka-scan-result--success {
+  color: #c2efd3;
+  border: 1px solid #365644;
+  background: #1d3226;
+}
+
+@media (max-width: 1000px) {
+  .ka-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ka-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ka-share,
+  .ka-registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ka-share {
+    padding: 20px;
+  }
+
+  .ka-registration-grid {
+    margin-top: 36px;
+    gap: 24px;
+  }
+
+  .ka-stat {
+    padding: 16px;
+  }
+
+  .ka-stat > strong {
+    font-size: 30px;
+  }
+
+  .ka-stat-label {
+    align-items: flex-start;
+    font-size: 12px;
+  }
+
+  .ka-roster-heading,
+  .ka-filters {
+    padding-inline: 16px;
+  }
+
+  .ka-search {
+    width: 100%;
+  }
+
+  .ka-heading > .ka-actions {
+    width: 100%;
+  }
+
+  .ka-heading .ka-field {
+    flex: 1;
+  }
+}
+/* ==========================================================
+   KITAKIT ATTENDANCE — PORCELAIN & COPPER LIGHT MODE
+   Shared Organizer Design System
+========================================================== */
+
+:root[data-organizer-theme="light"] .ka.ka-attendance {
+  --ka-bg: var(--kit-background);
+  --ka-panel: var(--kit-surface);
+  --ka-input: var(--kit-input-background);
+  --ka-border: var(--kit-border);
+  --ka-text: var(--kit-text);
+  --ka-muted: var(--kit-text-muted);
+  --ka-orange: var(--kit-accent);
+
+  color: var(--ka-text);
+}
+
+
+/* ==========================================================
+   PAGE HEADING
+========================================================== */
+
+:root[data-organizer-theme="light"] .ka-attendance h1,
+:root[data-organizer-theme="light"] .ka-attendance h2 {
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-section-label {
+  color: var(--kit-accent-foreground);
+}
+
+
+/* ==========================================================
+   METRIC CARDS
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-stat {
+  background: linear-gradient(
+    135deg,
+    var(--kit-elevated-start),
+    var(--kit-elevated-end)
+  );
+
+  border-color: var(--kit-elevated-border);
+  box-shadow: var(--kit-card-shadow);
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-stat-label {
+  color: var(--kit-text-secondary);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-stat-label svg {
+  color: var(--kit-icon-color);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-stat > strong {
+  color: var(--kit-text);
+}
+
+
+/* ==========================================================
+   PARTICIPANT DIRECTORY
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-card:not(.ka-stat) {
+  background: var(--kit-surface);
+  border-color: var(--kit-border);
+  box-shadow: var(--kit-card-shadow);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-roster-heading h2 {
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-muted {
+  color: var(--kit-text-muted);
+}
+
+
+/* ==========================================================
+   SEARCH AND EVENT SELECTOR
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-search,
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-field select,
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-field input {
+  background: var(--kit-input-background);
+  border-color: var(--kit-input-border);
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-search input {
+  background: transparent;
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance input::placeholder {
+  color: var(--kit-text-muted);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-search:focus-within {
+  border-color: var(--kit-accent);
+  box-shadow: 0 0 0 3px var(--kit-focus);
+}
+
+
+/* ==========================================================
+   ATTENDANCE FILTERS
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-filters button {
+  color: var(--kit-text-secondary);
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-filters button:hover {
+  background: var(--kit-hover);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-filters button.is-active {
+  background: var(--kit-accent-soft);
+  border-color: var(--kit-accent-border);
+  color: var(--kit-accent-foreground);
+}
+
+
+/* ==========================================================
+   PARTICIPANT TABLE
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-table th {
+  background: var(--kit-table-header);
+  color: var(--kit-text-secondary);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-table td {
+  color: var(--kit-text);
+  border-color: var(--kit-table-border);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-table td:nth-last-child(-n + 2) {
+  color: var(--kit-text-muted);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-table tbody tr:hover {
+  background: var(--kit-table-hover);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-table-footer {
+  background: var(--kit-surface);
+  border-color: var(--kit-divider);
+  color: var(--kit-text-muted);
+}
+
+
+/* ==========================================================
+   PARTICIPANT AVATAR
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-avatar {
+  background: var(--kit-accent-soft);
+  border-color: var(--kit-accent-border);
+  color: var(--kit-accent-foreground);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-person strong {
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-person small {
+  color: var(--kit-text-muted);
+}
+
+
+/* ==========================================================
+   ATTENDANCE STATUS
+========================================================== */
+
+/* NOT CHECKED IN */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-status--pending {
+  color: var(--kit-warning);
+  background: var(--kit-warning-soft);
+  border-color: var(--kit-warning-border);
+}
+
+/* CHECKED IN */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-status--in {
+  color: var(--kit-success);
+  background: var(--kit-success-soft);
+  border-color: var(--kit-success-border);
+}
+
+/* CHECKED OUT */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-status--out {
+  color: var(--kit-info);
+  background: var(--kit-info-soft);
+  border-color: var(--kit-info-border);
+}
+
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-button:not(.ka-button--primary) {
+  color: var(--kit-text);
+  background: var(--kit-surface);
+  border-color: var(--kit-border);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-button:not(.ka-button--primary):hover {
+  background: var(--kit-hover);
+  border-color: var(--kit-border-strong);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-button--primary {
+  color: var(--kit-accent-text);
+  background: var(--kit-accent);
+  border-color: var(--kit-accent);
+  box-shadow: var(--kit-accent-shadow);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-button--primary:hover {
+  background: var(--kit-accent-hover);
+  border-color: var(--kit-accent-hover);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-text-link {
+  color: var(--kit-accent-foreground);
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-empty {
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-empty svg {
+  color: var(--kit-copper-deep);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-empty strong {
+  color: var(--kit-text);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-empty p {
+  color: var(--kit-text-muted);
+}
+
+
+/* ==========================================================
+   ALERTS AND FEEDBACK
+========================================================== */
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-alert {
+  background: var(--kit-danger-soft);
+  color: var(--kit-danger);
+  border-color: var(--kit-danger-border);
+}
+
+:root[data-organizer-theme="light"]
+.ka-attendance .ka-feedback {
+  color: var(--kit-success);
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ka-attendance *,
+  .ka-attendance *::before,
+  .ka-attendance *::after {
+    transition: none !important;
+  }
+}

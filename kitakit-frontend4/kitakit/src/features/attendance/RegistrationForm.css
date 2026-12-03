@@ -1,0 +1,33 @@
+/* Scoped to public registration; the organizer and kiosk styles remain unchanged. */
+.ka-public .ka-dynamic-registration { align-items: start; }
+.ka-public .ka-dynamic-registration .ka-event-info,
+.ka-public .ka-dynamic-registration .ka-form-card { min-width: 0; }
+.ka-public .ka-public-event-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ka-public .ka-public-event-tags span { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--ka-border); background: var(--ka-panel); color: var(--ka-muted); font-size: 12px; }
+.ka-public .ka-public-poster { width: 100%; max-height: 300px; object-fit: contain; display: block; border: 1px solid var(--ka-border); border-radius: 16px; background: var(--ka-panel); margin-bottom: 24px; }
+.ka-public .ka-public-poster[hidden] { display: none; }
+.ka-public .ka-public-agenda { padding: 24px 0; border-top: 1px solid var(--ka-border); }
+.ka-public .ka-agenda-heading { display: grid; gap: 8px; }
+.ka-public .ka-agenda-heading p { font-size: 13px; line-height: 1.6; }
+.ka-public .ka-agenda-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+.ka-public .ka-agenda-item { display: flex; gap: 13px; align-items: flex-start; padding: 15px; border: 1px solid var(--ka-border); background: var(--ka-panel); border-radius: 12px; }
+.ka-public .ka-agenda-item > div { min-width: 0; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.ka-public .ka-agenda-number { flex: 0 0 32px; display: grid; place-items: center; height: 32px; border-radius: 9px; color: #ffad80; background: rgba(255,104,38,.11); font-size: 12px; font-weight: 650; }
+.ka-public .ka-agenda-item small { color: #ffad80; font-size: 11px; line-height: 1.5; }
+.ka-public .ka-agenda-item strong { font-size: 14px; }
+.ka-public .ka-agenda-item p { color: var(--ka-muted); font-size: 12px; }
+.ka-public .ka-dynamic-registration .ka-form-card { border-radius: 20px; }
+.ka-public .ka-dynamic-registration .ka-form-card > .ka-section-label { margin-bottom: 10px; }
+.ka-public .ka-dynamic-registration .ka-form-card > h2 { font-size: clamp(21px, 2.5vw, 28px); }
+.ka-public .ka-field-caption { display: flex; align-items: baseline; gap: 4px; color: var(--ka-text); overflow-wrap: anywhere; }
+.ka-public .ka-field-caption small { margin-left: auto; color: var(--ka-muted); font-size: 11px; font-weight: 400; }
+.ka-public .ka-required { color: #ffad80; }
+.ka-public .ka-registration-field input { min-width: 0; transition: border-color .18s ease, box-shadow .18s ease; }
+.ka-public .ka-registration-field input:focus-visible { outline: none; border-color: var(--ka-orange); box-shadow: 0 0 0 3px rgba(255,104,38,.17); }
+.ka-public .ka-registration-field input[aria-invalid="true"] { border-color: #f28a83; }
+.ka-public .ka-field-error { color: #ffaaa3; font-size: 12px; }
+.ka-public .ka-dynamic-registration .ka-form .ka-button { width: 100%; justify-content: center; }
+.ka-public .ka-dynamic-registration .ka-form .ka-small { line-height: 1.6; }
+.ka-public .ka-dynamic-registration .ka-form .ka-alert { overflow-wrap: anywhere; }
+@media (max-width: 800px) { .ka-public .ka-dynamic-registration { grid-template-columns: minmax(0,1fr); margin-block: 32px; gap: 24px; } }
+@media (prefers-reduced-motion: reduce) { .ka-public .ka-registration-field input { transition: none; } }

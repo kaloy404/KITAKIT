@@ -1,0 +1,3928 @@
+
+.org-command-dashboard {
+
+  /* LAYOUT */
+
+  --dashboard-gap: 18px;
+  --dashboard-radius: 14px;
+  --dashboard-padding: 20px;
+
+  /* GENERAL COLORS */
+
+  --dashboard-surface: var(--kit-surface);
+  --dashboard-secondary: var(--kit-surface-secondary);
+  --dashboard-hover: var(--kit-hover);
+
+  --dashboard-text: var(--kit-text);
+  --dashboard-text-secondary: var(--kit-text-secondary);
+  --dashboard-muted: var(--kit-text-muted);
+
+  --dashboard-border: var(--kit-border);
+  --dashboard-divider: var(--kit-divider);
+
+  --dashboard-accent: #ff6023;
+  --dashboard-accent-hover: #ea580c;
+  --dashboard-accent-text: #b84212;
+
+  --dashboard-shadow: var(--kit-card-shadow);
+
+  --dashboard-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --dashboard-transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+
+
+  /* ========================================================
+     EVENT STATUS COLORS
+
+     Draft       — Neutral
+     Upcoming    — Orange
+     Ongoing     — Blue
+     Completed   — Green
+     Cancelled   — Red
+  ======================================================== */
+
+  --operation-neutral: #78716c;
+  --operation-neutral-bg: #efebe6;
+  --operation-neutral-start: #57534e;
+  --operation-neutral-end: #a8a29e;
+
+  --operation-orange: #c2410c;
+  --operation-orange-bg: #fff0e5;
+  --operation-orange-start: #c2410c;
+  --operation-orange-end: #f97316;
+
+  --operation-blue: #1d4ed8;
+  --operation-blue-bg: #eaf1ff;
+  --operation-blue-start: #1e40af;
+  --operation-blue-end: #3b82f6;
+
+  --operation-green: #15803d;
+  --operation-green-bg: #e7f5ec;
+  --operation-green-start: #047857;
+  --operation-green-end: #22c55e;
+
+  --operation-red: #b91c1c;
+  --operation-red-bg: #fce8e8;
+  --operation-red-start: #b91c1c;
+  --operation-red-end: #ef4444;
+
+  --operation-divider: var(--dashboard-divider);
+
+  --status-track: #e7ded5;
+
+
+  /* ========================================================
+     METRIC CARD COLORS
+  ======================================================== */
+
+  --metric-surface-start: #ffffff;
+  --metric-surface-end: #fbf7f2;
+
+  --metric-border: #ded4c9;
+  --metric-border-hover: #c9a68d;
+
+  --metric-text: #211c17;
+  --metric-label: #625950;
+  --metric-muted: #736b62;
+
+  --metric-icon-background: #fff0e5;
+  --metric-icon-border: #f5d4bf;
+  --metric-icon-color: #bb4d1d;
+
+  --metric-divider: #e9dfd4;
+
+  --metric-highlight: rgba(255, 255, 255, 0.95);
+  --metric-glow: rgba(255, 96, 35, 0.045);
+
+  --metric-shadow:
+    0 2px 5px rgba(35, 27, 18, 0.035),
+    0 8px 22px rgba(35, 27, 18, 0.045);
+
+  --metric-shadow-hover:
+    0 5px 12px rgba(35, 27, 18, 0.065),
+    0 14px 30px rgba(35, 27, 18, 0.085);
+
+
+  /* ========================================================
+     REPORTS & ANALYTICS
+  ======================================================== */
+
+  /* Registered — Royal Blue */
+
+  --analytics-registration-start: #3b82f6;
+  --analytics-registration-end: #1e40af;
+
+  /* Confirmed — Burnt Orange */
+
+  --analytics-confirmed-start: #fb923c;
+  --analytics-confirmed-end: #c2410c;
+
+  /* Attended — Emerald Green */
+
+  --analytics-attended-start: #22c55e;
+  --analytics-attended-end: #15803d;
+
+  /* No recorded attendance — Crimson Red */
+
+  --analytics-not-attended: #dc2626;
+
+  /* Attendance icon */
+
+  --analytics-attendance-icon: #15803d;
+  --analytics-attendance-icon-bg: #e7f5ec;
+  --analytics-attendance-icon-border: #c5dfd0;
+
+  /* Registration period indicator */
+
+  --analytics-period-text: #1e40af;
+  --analytics-period-bg: #edf2f8;
+  --analytics-period-border: #d4dfec;
+
+  /* Chart grid */
+
+  --analytics-grid: #e7ded5;
+  --analytics-empty-track: var(--kit-chart-track);
+
+  --analytics-chart-height: 170px;
+
+
+  /* ========================================================
+     YOUR EVENTS — TABLE COLORS
+  ======================================================== */
+
+  --events-surface-start: #fffcf8;
+  --events-surface-end: #f8f2eb;
+
+  --events-border: #ded0c2;
+
+  --events-table-header: #f0e8df;
+  --events-table-hover: #f5ede4;
+  --events-table-divider: #e8ddd2;
+
+  --events-text: #35261c;
+  --events-secondary: #625950;
+  --events-muted: #806e60;
+
+  --events-icon: #805334;
+  --events-icon-bg: #f0e3d6;
+  --events-icon-border: #e1cbb6;
+
+  /* Registration capacity bar */
+
+  --events-progress-start: #c2410c;
+  --events-progress-end: #f97316;
+  --events-progress-track: #e7dbcf;
+
+  --events-highlight: rgba(255, 255, 255, 0.95);
+
+
+  /* ========================================================
+     LIVE ATTENDANCE
+  ======================================================== */
+
+  --live-success: #15803d;
+  --live-success-bg: #e7f5ec;
+
+  --live-offline: #78716c;
+  --live-offline-bg: #efebe6;
+
+  --live-avatar-bg: #f0e3d6;
+  --live-avatar-text: #805334;
+
+
+  /* ========================================================
+     DASHBOARD FOUNDATION
+  ======================================================== */
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--dashboard-gap);
+
+  color: var(--dashboard-text);
+
+  font-family: "Inter Variable", "Inter", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  container-name: dashboard;
+  container-type: inline-size;
+
+  box-sizing: border-box;
+
+  transition: var(--dashboard-transition);
+}
+
+
+/* ==========================================================
+   02. DARK MODE — COLOR CONFIGURATION
+========================================================== */
+
+:root[data-organizer-theme="dark"]
+.org-command-dashboard {
+
+  /* GENERAL COLORS */
+
+  --dashboard-accent: #ff7938;
+  --dashboard-accent-hover: #ff9257;
+  --dashboard-accent-text: #ffad7e;
+
+
+  /* ========================================================
+     EVENT STATUS COLORS
+  ======================================================== */
+
+  --operation-neutral: #c0b7ad;
+  --operation-neutral-bg: #39312a;
+  --operation-neutral-start: #78716c;
+  --operation-neutral-end: #a8a29e;
+
+  --operation-orange: #fb923c;
+  --operation-orange-bg: #40291b;
+  --operation-orange-start: #c2410c;
+  --operation-orange-end: #f97316;
+
+  --operation-blue: #60a5fa;
+  --operation-blue-bg: #202d44;
+  --operation-blue-start: #1d4ed8;
+  --operation-blue-end: #3b82f6;
+
+  --operation-green: #4ade80;
+  --operation-green-bg: #1b3528;
+  --operation-green-start: #15803d;
+  --operation-green-end: #22c55e;
+
+  --operation-red: #f87171;
+  --operation-red-bg: #3d2527;
+  --operation-red-start: #b91c1c;
+  --operation-red-end: #ef4444;
+
+  --status-track: #41362d;
+
+
+  /* ========================================================
+     METRIC CARDS
+  ======================================================== */
+
+  --metric-surface-start: #34291f;
+  --metric-surface-end: #261f19;
+
+  --metric-border: #514033;
+  --metric-border-hover: #996b49;
+
+  --metric-text: #fff3e5;
+  --metric-label: #d6c8bb;
+  --metric-muted: #c2b0a1;
+
+  --metric-icon-background: #472d20;
+  --metric-icon-border: #72503a;
+  --metric-icon-color: #ffb286;
+
+  --metric-divider: #514033;
+
+  --metric-highlight: rgba(255, 224, 193, 0.08);
+  --metric-glow: rgba(255, 120, 60, 0.065);
+
+  --metric-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.15),
+    0 10px 24px rgba(0, 0, 0, 0.17);
+
+  --metric-shadow-hover:
+    0 5px 12px rgba(0, 0, 0, 0.20),
+    0 16px 32px rgba(0, 0, 0, 0.24);
+
+
+  /* ========================================================
+     REPORTS & ANALYTICS
+  ======================================================== */
+
+  /* Registered — Royal Blue */
+
+  --analytics-registration-start: #3b82f6;
+  --analytics-registration-end: #1d4ed8;
+
+  /* Confirmed — Burnt Orange */
+
+  --analytics-confirmed-start: #ff8533;
+  --analytics-confirmed-end: #ea580c;
+
+  /* Attended — Emerald Green */
+
+  --analytics-attended-start: #22c55e;
+  --analytics-attended-end: #16a34a;
+
+  /* No recorded attendance — Crimson Red */
+
+  --analytics-not-attended: #ef4444;
+
+  --analytics-attendance-icon: #4ade80;
+  --analytics-attendance-icon-bg: #20372c;
+  --analytics-attendance-icon-border: #345440;
+
+  --analytics-period-text: #93c5fd;
+  --analytics-period-bg: #243448;
+  --analytics-period-border: #354d69;
+
+  --analytics-grid: #40362e;
+
+
+  /* ========================================================
+     YOUR EVENTS — TABLE
+  ======================================================== */
+
+  --events-surface-start: #30251e;
+  --events-surface-end: #211b17;
+
+  --events-border: #514033;
+
+  --events-table-header: #392d24;
+  --events-table-hover: #362a21;
+  --events-table-divider: #493a2f;
+
+  --events-text: #f5eadf;
+  --events-secondary: #d6c8bb;
+  --events-muted: #bba99a;
+
+  --events-icon: #d4a47d;
+  --events-icon-bg: #493225;
+  --events-icon-border: #6c4d37;
+
+  --events-progress-start: #ea580c;
+  --events-progress-end: #ff8533;
+  --events-progress-track: #49382c;
+
+  --events-highlight: rgba(255, 224, 193, 0.08);
+
+
+  /* ========================================================
+     LIVE ATTENDANCE
+  ======================================================== */
+
+  --live-success: #4ade80;
+  --live-success-bg: #1b3528;
+
+  --live-offline: #bba99a;
+  --live-offline-bg: #39312a;
+
+  --live-avatar-bg: #493225;
+  --live-avatar-text: #d4a47d;
+}
+
+
+/* ==========================================================
+   03. BASE RESET & SHARED ACCESSIBILITY
+========================================================== */
+
+.org-command-dashboard *,
+.org-command-dashboard *::before,
+.org-command-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.org-command-dashboard > * {
+  min-width: 0;
+}
+
+.org-command-dashboard :is(button, select, input) {
+  font-family: inherit;
+}
+
+.org-command-dashboard button {
+  cursor: pointer;
+}
+
+.org-command-dashboard button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.org-command-dashboard button svg {
+  flex-shrink: 0;
+}
+
+.org-command-dashboard
+:is(button, select, a):focus-visible {
+  outline: 2px solid var(--dashboard-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   04. WELCOME BANNER
+========================================================== */
+
+.org-command-dashboard .org-command-banner {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 0.6fr);
+
+  align-items: center;
+
+  min-height: 215px;
+
+  padding: 28px 32px;
+
+  overflow: hidden;
+
+  border: 1px solid #513322;
+  border-radius: 17px;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 110%,
+      rgba(255, 96, 35, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      110deg,
+      #201710 0%,
+      #302016 55%,
+      #49281a 100%
+    );
+
+  color: #f8efe3;
+}
+
+.org-command-dashboard .org-command-decoration {
+  position: absolute;
+
+  width: 560px;
+  height: 560px;
+
+  top: -175px;
+  right: -110px;
+
+  border-radius: 50%;
+
+  border: 55px solid rgba(255, 145, 65, 0.025);
+
+  box-shadow:
+    0 0 0 55px rgba(255, 145, 65, 0.018),
+    0 0 0 110px rgba(255, 145, 65, 0.012);
+
+  z-index: -1;
+
+  pointer-events: none;
+}
+
+.org-command-dashboard .org-command-content {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-command-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: #ffad7e;
+
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+}
+
+.org-command-dashboard .org-command-content h1 {
+  margin: 0;
+
+  color: #f8efe3;
+
+  font-size: clamp(25px, 2.6vw, 40px);
+
+  font-weight: 750;
+
+  letter-spacing: -0.055em;
+
+  line-height: 1.12;
+}
+
+.org-command-dashboard .org-command-content h1 span {
+  color: #ff7938;
+
+  font-family: "Playfair Display", Georgia, serif;
+
+  font-weight: 700;
+  font-style: italic;
+}
+
+.org-command-dashboard .org-command-content p {
+  max-width: 460px;
+
+  margin: 10px 0 0;
+
+  color: #d4c0b0;
+
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+
+/* WELCOME ACTION BUTTONS */
+
+.org-command-dashboard .org-command-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.org-command-dashboard
+:is(
+  .org-command-primary,
+  .org-command-secondary
+) {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 39px;
+
+  padding: 9px 15px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  transition:
+    var(--dashboard-transition),
+    transform 220ms var(--dashboard-ease);
+}
+
+.org-command-dashboard .org-command-primary {
+  background: #f8efe3;
+
+  color: #211710;
+
+  border: 1px solid transparent;
+}
+
+.org-command-dashboard .org-command-secondary {
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #f8efe3;
+
+  border: 1px solid rgba(255, 190, 140, 0.22);
+}
+
+
+/* WELCOME DATE */
+
+.org-command-dashboard .org-command-date {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 15px;
+
+  color: #c7b0a0;
+
+  font-size: 11px;
+}
+
+
+/* HERO ARTWORK */
+
+.org-command-dashboard .org-command-visual {
+  position: relative;
+
+  align-self: stretch;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  pointer-events: none;
+}
+
+.org-command-dashboard .org-command-artwork {
+  position: absolute;
+
+  width: clamp(230px, 24vw, 340px);
+  max-width: none;
+
+  height: auto;
+
+  right: 0;
+
+  z-index: 2;
+
+  object-fit: contain;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.org-command-dashboard .org-command-glow {
+  position: absolute;
+
+  width: 95%;
+  height: 20%;
+
+  bottom: -5%;
+  right: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 124, 38, 0.26),
+      transparent 70%
+    );
+
+  filter: blur(20px);
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   05. PERFORMANCE TOOLBAR
+========================================================== */
+
+.org-command-dashboard .org-overview-toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.org-command-dashboard .org-toolbar-heading {
+  min-width: 0;
+}
+
+.org-command-dashboard .org-toolbar-heading h2 {
+  margin: 0;
+
+  color: var(--dashboard-text);
+
+  font-size: 18px;
+  font-weight: 700;
+
+  letter-spacing: -0.04em;
+}
+
+.org-command-dashboard .org-toolbar-heading p {
+  margin: 5px 0 0;
+
+  color: var(--dashboard-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.org-command-dashboard .org-toolbar-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+
+/* SELECT INPUT */
+
+.org-command-dashboard .org-select {
+  max-width: 200px;
+  min-width: 0;
+  min-height: 38px;
+
+  padding: 8px 30px 8px 12px;
+
+  background: var(--kit-input-background);
+
+  color: var(--dashboard-text);
+
+  border: 1px solid var(--kit-input-border);
+  border-radius: 8px;
+
+  font-size: 12px;
+
+  transition: var(--dashboard-transition);
+}
+
+.org-command-dashboard .org-select option {
+  background: var(--kit-input-background);
+
+  color: var(--dashboard-text);
+}
+
+
+/* SHARED ACTION BUTTONS */
+
+.org-command-dashboard
+:is(
+  .org-primary-button,
+  .org-secondary-button
+) {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 38px;
+
+  padding: 8px 13px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition:
+    var(--dashboard-transition),
+    transform 200ms ease;
+}
+
+.org-command-dashboard .org-primary-button {
+  background: var(--dashboard-accent);
+
+  color: #211710;
+
+  border: 1px solid transparent;
+}
+
+.org-command-dashboard .org-secondary-button {
+  background: var(--dashboard-surface);
+
+  color: var(--dashboard-text);
+
+  border: 1px solid var(--dashboard-border);
+}
+
+.org-command-dashboard .org-primary-button svg {
+  color: inherit;
+}
+
+.org-command-dashboard .org-secondary-button svg {
+  color: var(--dashboard-text-secondary);
+}
+
+
+/* ==========================================================
+   06. METRIC CARDS
+========================================================== */
+
+.org-command-dashboard .org-metrics-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.org-command-dashboard .org-metrics-grid > * {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 150px;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--metric-border);
+  border-radius: var(--dashboard-radius);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      var(--metric-glow),
+      transparent 64%
+    ),
+    linear-gradient(
+      145deg,
+      var(--metric-surface-start),
+      var(--metric-surface-end)
+    );
+
+  color: var(--metric-text);
+
+  box-shadow:
+    inset 0 1px 0 var(--metric-highlight),
+    var(--metric-shadow);
+
+  transition:
+    var(--dashboard-transition),
+    transform 240ms var(--dashboard-ease);
+}
+
+.org-command-dashboard .org-metrics-grid > *::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 145, 92, 0.35),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+
+/* METRIC HEADING */
+
+.org-command-dashboard .org-metric-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard
+:is(
+  .org-metric-top,
+  .org-metric-label,
+  .org-metric-top > span:not(.org-metric-icon)
+) {
+  color: var(--metric-label);
+
+  font-size: 12px;
+  font-weight: 550;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* METRIC ICON */
+
+.org-command-dashboard .org-metric-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--metric-icon-border);
+  border-radius: 10px;
+
+  background: var(--metric-icon-background);
+
+  color: var(--metric-icon-color);
+
+  box-shadow:
+    inset 0 1px 0 var(--metric-highlight);
+
+  transition:
+    transform 240ms var(--dashboard-ease),
+    var(--dashboard-transition);
+}
+
+.org-command-dashboard .org-metric-icon svg {
+  width: 18px;
+  height: 18px;
+
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+
+/* METRIC VALUE */
+
+.org-command-dashboard .org-metric-value,
+.org-command-dashboard .org-metrics-grid > * > strong {
+  display: block;
+
+  min-width: 0;
+
+  margin: 0;
+
+  color: var(--metric-text);
+
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 750;
+
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+
+  font-variant-numeric: tabular-nums lining-nums;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* METRIC CAPTION */
+
+.org-command-dashboard .org-metric-caption {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  margin-top: auto;
+
+  padding-top: 10px;
+
+  border-top: 1px solid var(--metric-divider);
+
+  color: var(--metric-muted);
+
+  font-size: 11px;
+
+  line-height: 1.55;
+
+  overflow-wrap: anywhere;
+}
+
+.org-command-dashboard
+.org-metric-caption :is(span, small) {
+  color: inherit;
+
+  font-size: inherit;
+
+  overflow-wrap: anywhere;
+}
+
+.org-command-dashboard .org-metric-dot {
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--dashboard-accent);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 96, 35, 0.075);
+}
+
+
+/* ==========================================================
+   07. SHARED PANEL DESIGN
+========================================================== */
+
+.org-command-dashboard .org-panel {
+  position: relative;
+
+  min-width: 0;
+
+  padding: var(--dashboard-padding);
+
+  border-radius: var(--dashboard-radius);
+
+  background: var(--dashboard-surface);
+
+  color: var(--dashboard-text);
+
+  border: 1px solid var(--dashboard-border);
+
+  box-shadow: var(--dashboard-shadow);
+
+  transition: var(--dashboard-transition);
+}
+
+
+/* SECTION HEADING */
+
+.org-command-dashboard .org-section-heading {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.org-command-dashboard .org-section-heading > div {
+  min-width: 0;
+}
+
+.org-command-dashboard .org-section-heading h2 {
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  letter-spacing: -0.035em;
+
+  line-height: 1.4;
+
+  color: var(--dashboard-text);
+}
+
+.org-command-dashboard .org-section-heading p {
+  margin: 4px 0 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--dashboard-muted);
+}
+
+
+/* PANEL ICON */
+
+.org-command-dashboard .org-panel-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: var(--kit-icon-background);
+
+  border: 1px solid var(--kit-icon-border);
+
+  color: var(--kit-icon-color);
+}
+
+.org-command-dashboard .org-panel-icon svg {
+  stroke: currentColor;
+}
+
+
+/* TEXT ACTION */
+
+.org-command-dashboard .org-text-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  background: transparent;
+
+  border: none;
+
+  padding: 5px 0;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  color: var(--dashboard-accent-text);
+
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.org-command-dashboard .org-text-button svg {
+  transition:
+    transform 200ms var(--dashboard-ease);
+}
+
+
+/* ==========================================================
+   08. SHARED EVENT STATUS SYSTEM
+
+   One palette controls both:
+   - Event status distribution
+   - Event status badges
+========================================================== */
+
+
+/* DRAFT */
+
+.org-command-dashboard
+:is(.tone-neutral, .org-status-draft) {
+  --tone: var(--operation-neutral);
+  --tone-bg: var(--operation-neutral-bg);
+
+  --tone-start: var(--operation-neutral-start);
+  --tone-end: var(--operation-neutral-end);
+}
+
+
+/* UPCOMING */
+
+.org-command-dashboard
+:is(.tone-orange, .org-status-upcoming) {
+  --tone: var(--operation-orange);
+  --tone-bg: var(--operation-orange-bg);
+
+  --tone-start: var(--operation-orange-start);
+  --tone-end: var(--operation-orange-end);
+}
+
+
+/* ONGOING */
+
+.org-command-dashboard
+:is(.tone-blue, .org-status-ongoing) {
+  --tone: var(--operation-blue);
+  --tone-bg: var(--operation-blue-bg);
+
+  --tone-start: var(--operation-blue-start);
+  --tone-end: var(--operation-blue-end);
+}
+
+
+/* COMPLETED */
+
+.org-command-dashboard
+:is(.tone-green, .org-status-completed) {
+  --tone: var(--operation-green);
+  --tone-bg: var(--operation-green-bg);
+
+  --tone-start: var(--operation-green-start);
+  --tone-end: var(--operation-green-end);
+}
+
+
+/* CANCELLED */
+
+.org-command-dashboard
+:is(
+  .tone-red,
+  .org-status-cancelled,
+  .org-status-canceled
+) {
+  --tone: var(--operation-red);
+  --tone-bg: var(--operation-red-bg);
+
+  --tone-start: var(--operation-red-start);
+  --tone-end: var(--operation-red-end);
+}
+
+
+/* ==========================================================
+   09. EVENT STATUS OVERVIEW
+========================================================== */
+
+.org-command-dashboard .org-compact-event-status {
+  padding: 18px 22px;
+}
+
+.org-command-dashboard
+.org-compact-event-status
+.org-section-heading {
+  margin-bottom: 20px;
+}
+
+.org-command-dashboard .org-status-content {
+  display: grid;
+
+  grid-template-columns:
+    110px
+    1px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 22px;
+
+  min-width: 0;
+}
+
+
+/* TOTAL EVENTS */
+
+.org-command-dashboard .org-status-total {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-status-total-label {
+  color: var(--dashboard-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-status-total-value {
+  color: var(--dashboard-text);
+
+  font-size: 38px;
+  font-weight: 750;
+
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-command-dashboard .org-status-divider {
+  width: 1px;
+
+  align-self: stretch;
+
+  min-height: 58px;
+
+  background: var(--dashboard-border);
+}
+
+
+/* STATUS DISTRIBUTION BAR */
+
+.org-command-dashboard .org-status-distribution {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-status-distribution-track {
+  display: flex;
+
+  width: 100%;
+  height: 9px;
+
+  min-height: 9px;
+
+  background: var(--status-track);
+
+  border-radius: 999px;
+
+  overflow: hidden;
+
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.org-command-dashboard .org-status-distribution-segment {
+  position: relative;
+
+  height: 100%;
+
+  flex-shrink: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--tone-start, #78716c),
+      var(--tone-end, #a8a29e)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transition:
+    filter 200ms ease;
+}
+
+
+/* SEGMENT SEPARATION */
+
+.org-command-dashboard
+.org-status-distribution-segment:not(:last-child) {
+  box-shadow:
+    inset -2px 0 0 var(--dashboard-surface),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+
+/* STATUS LEGEND */
+
+.org-command-dashboard .org-status-distribution-legend {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(115px, 1fr));
+
+  align-items: center;
+
+  gap: 12px 18px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-status-legend-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-status-legend-dot {
+  display: block;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--tone-end, #a8a29e);
+
+  transition:
+    background-color 250ms ease;
+}
+
+.org-command-dashboard .org-status-legend-label {
+  color: var(--dashboard-text-secondary);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.org-command-dashboard .org-status-legend-count {
+  margin-left: auto;
+
+  padding-left: 4px;
+
+  color: var(--dashboard-text);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-command-dashboard .org-status-empty-note {
+  margin: 0;
+
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================
+   10. DASHBOARD GRID SYSTEM
+========================================================== */
+
+.org-command-dashboard
+:is(
+  .org-operations-grid,
+  .org-monitoring-grid,
+  .org-analytics-grid
+) {
+  display: grid;
+
+  align-items: stretch;
+
+  gap: var(--dashboard-gap);
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-operations-grid,
+.org-command-dashboard .org-monitoring-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+.org-command-dashboard .org-analytics-grid {
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+}
+
+
+/* ==========================================================
+   11. UPCOMING EVENTS
+========================================================== */
+
+.org-command-dashboard
+:is(
+  .org-upcoming-list,
+  .org-action-list,
+  .org-schedule-list,
+  .org-live-attendance-list
+) {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-upcoming-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-width: 0;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--operation-divider);
+}
+
+.org-command-dashboard .org-upcoming-item:last-child {
+  border-bottom: none;
+
+  padding-bottom: 0;
+}
+
+
+/* EVENT DATE */
+
+.org-command-dashboard .org-event-date-tile {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 2px;
+
+  width: 49px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: var(--kit-icon-background);
+
+  border: 1px solid var(--kit-icon-border);
+
+  color: var(--dashboard-accent-text);
+}
+
+.org-command-dashboard .org-event-date-tile strong {
+  color: inherit;
+
+  font-size: 23px;
+  font-weight: 750;
+
+  line-height: 1;
+}
+
+.org-command-dashboard .org-event-date-tile small {
+  color: inherit;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  letter-spacing: 0.06em;
+}
+
+
+/* UPCOMING EVENT INFORMATION */
+
+.org-command-dashboard .org-upcoming-details {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.org-command-dashboard .org-upcoming-details strong {
+  color: var(--dashboard-text);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-upcoming-details span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* OPEN EVENT BUTTON */
+
+.org-command-dashboard .org-operation-link {
+  display: grid;
+
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: var(--dashboard-muted);
+
+  transition: var(--dashboard-transition);
+}
+
+
+/* ==========================================================
+   12. REQUIRED ACTIONS
+========================================================== */
+
+.org-command-dashboard .org-action-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px 0;
+
+  background: transparent;
+
+  border: none;
+
+  border-bottom: 1px solid var(--operation-divider);
+
+  text-align: left;
+}
+
+.org-command-dashboard .org-action-item:last-child {
+  border-bottom: none;
+}
+
+.org-command-dashboard .org-operation-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: var(--kit-icon-background);
+
+  color: var(--kit-icon-color);
+
+  border: 1px solid var(--kit-icon-border);
+}
+
+.org-command-dashboard .org-operation-text {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-operation-text strong {
+  color: var(--dashboard-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  transition: color 200ms ease;
+}
+
+.org-command-dashboard .org-operation-text small {
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.org-command-dashboard .org-action-count {
+  color: var(--dashboard-accent-text);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-command-dashboard .org-operation-arrow {
+  color: var(--dashboard-muted);
+
+  flex-shrink: 0;
+
+  transition:
+    color 200ms ease,
+    transform 200ms var(--dashboard-ease);
+}
+
+
+/* DATA AVAILABILITY NOTE */
+
+.org-command-dashboard .org-data-note {
+  margin: 14px 0 0;
+
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+
+/* ==========================================================
+   13. REPORTS & ANALYTICS — SHARED LEGENDS
+========================================================== */
+
+.org-command-dashboard
+.org-chart-legend > span,
+
+.org-command-dashboard
+.org-donut-legend > div > span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--dashboard-text-secondary);
+
+  font-size: 11px;
+}
+
+.org-command-dashboard .org-legend-dot {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 3px;
+}
+
+
+/* ==========================================================
+   14. REGISTRATION ACTIVITY
+========================================================== */
+
+.org-command-dashboard .org-registration-panel,
+.org-command-dashboard .org-attendance-panel {
+  min-height: 310px;
+}
+
+.org-command-dashboard .org-chart-legend {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 17px;
+
+  margin: 20px 0 18px;
+}
+
+.org-command-dashboard
+.org-registration-panel
+.org-legend-dot.orange {
+  background: var(--analytics-registration-start);
+}
+
+.org-command-dashboard
+.org-registration-panel
+.org-legend-dot.brown {
+  background: var(--analytics-confirmed-start);
+}
+
+
+/* PERIOD LABEL */
+
+.org-command-dashboard .org-period-label {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 9px;
+
+  background: var(--analytics-period-bg);
+
+  color: var(--analytics-period-text);
+
+  border: 1px solid var(--analytics-period-border);
+  border-radius: 7px;
+
+  font-size: 10px;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   REGISTRATION CHART LAYOUT
+========================================================== */
+
+.org-command-dashboard .org-chart-layout {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-chart-main {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-chart-bars {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  grid-template-rows: minmax(0, 1fr);
+
+  align-items: end;
+
+  gap: 6px;
+
+  height: var(--analytics-chart-height);
+}
+
+
+/* CHART GRID LINES */
+
+.org-command-dashboard .org-chart-gridlines {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  pointer-events: none;
+}
+
+.org-command-dashboard .org-chart-gridlines > span {
+  border-top: 1px dashed var(--analytics-grid);
+}
+
+
+/* CHART AXIS */
+
+.org-command-dashboard .org-chart-axis {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  width: 29px;
+  height: var(--analytics-chart-height);
+
+  flex-shrink: 0;
+
+  color: var(--dashboard-muted);
+
+  font-size: 10px;
+
+  text-align: right;
+}
+
+
+/* BAR GROUP */
+
+.org-command-dashboard .org-bar-group {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  gap: 4px;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+}
+
+
+/* SHARED BAR STYLE */
+
+.org-command-dashboard .org-bar {
+  width: min(18px, 35%);
+
+  flex-shrink: 0;
+
+  min-height: 0;
+
+  border-radius: 5px 5px 1px 1px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transition:
+    filter 220ms var(--dashboard-ease),
+    box-shadow 220ms var(--dashboard-ease);
+}
+
+
+/* REGISTERED PARTICIPANTS — BLUE */
+
+.org-command-dashboard .org-bar-primary {
+  background:
+    linear-gradient(
+      180deg,
+      var(--analytics-registration-start),
+      var(--analytics-registration-end)
+    );
+}
+
+
+/* CONFIRMED PARTICIPANTS — ORANGE */
+
+.org-command-dashboard .org-bar-secondary {
+  background:
+    linear-gradient(
+      180deg,
+      var(--analytics-confirmed-start),
+      var(--analytics-confirmed-end)
+    );
+}
+
+
+/* DAY LABELS */
+
+.org-command-dashboard .org-chart-days {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 6px;
+
+  margin-top: 10px;
+
+  color: var(--dashboard-muted);
+}
+
+.org-command-dashboard .org-chart-days span {
+  font-size: 10px;
+
+  text-align: center;
+}
+
+
+/* ==========================================================
+   REGISTRATION CHART TOOLTIP
+========================================================== */
+
+.org-command-dashboard .org-chart-tooltip {
+  position: absolute;
+
+  left: 50%;
+  top: 12px;
+
+  transform:
+    translateX(-50%) translateY(5px);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 120px;
+
+  padding: 9px 11px;
+
+  border: 1px solid var(--dashboard-border);
+  border-radius: 9px;
+
+  background: var(--kit-tooltip-background);
+
+  color: var(--dashboard-text);
+
+  font-size: 10px;
+
+  box-shadow: var(--kit-dropdown-shadow);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  z-index: 5;
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms ease;
+}
+
+.org-command-dashboard .org-chart-tooltip strong {
+  color: var(--dashboard-text);
+
+  font-weight: 650;
+}
+
+.org-command-dashboard .org-chart-tooltip span {
+  color: var(--dashboard-text-secondary);
+}
+
+.org-command-dashboard
+.org-bar-group:is(:hover, :focus-visible) {
+  z-index: 6;
+}
+
+.org-command-dashboard
+.org-bar-group:is(:hover, :focus-visible)
+.org-bar {
+  filter: brightness(1.1);
+}
+
+.org-command-dashboard .org-bar-group:focus-visible {
+  outline: 2px solid var(--analytics-registration-start);
+
+  outline-offset: 3px;
+
+  border-radius: 5px;
+}
+
+.org-command-dashboard
+.org-bar-group:is(:hover, :focus-visible)
+.org-chart-tooltip {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* PREVENT TOOLTIP OVERFLOW */
+
+.org-command-dashboard
+.org-chart-gridlines
++ .org-bar-group
+.org-chart-tooltip {
+  left: 0;
+
+  transform: translateY(5px);
+}
+
+.org-command-dashboard
+.org-bar-group:last-child
+.org-chart-tooltip {
+  left: auto;
+  right: 0;
+
+  transform: translateY(5px);
+}
+
+.org-command-dashboard
+.org-chart-gridlines
++ .org-bar-group:is(:hover, :focus-visible)
+.org-chart-tooltip,
+
+.org-command-dashboard
+.org-bar-group:last-child:is(:hover, :focus-visible)
+.org-chart-tooltip {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================
+   15. PARTICIPANT ATTENDANCE
+========================================================== */
+
+.org-command-dashboard
+.org-attendance-panel
+.org-panel-icon {
+  background: var(--analytics-attendance-icon-bg);
+
+  color: var(--analytics-attendance-icon);
+
+  border-color: var(--analytics-attendance-icon-border);
+}
+
+
+/* DONUT CONTAINER */
+
+.org-command-dashboard .org-donut-container {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 168px;
+  height: 168px;
+
+  margin: 12px auto 16px;
+}
+
+.org-command-dashboard .org-donut {
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+
+/* ATTENDED — EMERALD GREEN */
+
+.org-command-dashboard
+.org-attendance-panel
+.org-donut linearGradient stop:first-child {
+  stop-color: var(--analytics-attended-start);
+}
+
+.org-command-dashboard
+.org-attendance-panel
+.org-donut linearGradient stop:last-child {
+  stop-color: var(--analytics-attended-end);
+}
+
+
+/* NO RECORDED ATTENDANCE — RED */
+
+.org-command-dashboard
+.org-attendance-panel
+.org-donut-track {
+  stroke: var(--analytics-not-attended);
+
+  transition: stroke 250ms ease;
+}
+
+
+/* EMPTY OR INVALID ATTENDANCE */
+
+.org-command-dashboard
+.org-attendance-panel
+.org-donut[aria-label="No valid attendance rate available"]
+.org-donut-track {
+  stroke: var(--analytics-empty-track);
+}
+
+
+/* DONUT CENTER */
+
+.org-command-dashboard .org-donut-center {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  pointer-events: none;
+}
+
+.org-command-dashboard .org-donut-center strong {
+  color: var(--dashboard-text);
+
+  font-size: 34px;
+  font-weight: 750;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.06em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-command-dashboard .org-donut-center span {
+  color: var(--dashboard-muted);
+
+  font-size: 10px;
+}
+
+.org-command-dashboard
+.org-donut[aria-label="No valid attendance rate available"]
++ .org-donut-center strong {
+  color: var(--dashboard-muted);
+}
+
+
+/* DONUT LEGEND */
+
+.org-command-dashboard .org-donut-legend {
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+.org-command-dashboard .org-donut-legend > div {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.org-command-dashboard .org-donut-legend span {
+  color: var(--dashboard-text-secondary);
+
+  font-size: 11px;
+}
+
+.org-command-dashboard .org-donut-legend strong {
+  color: var(--dashboard-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-command-dashboard
+.org-attendance-panel
+.org-legend-dot.orange {
+  background: var(--analytics-attended-start);
+}
+
+.org-command-dashboard
+.org-attendance-panel
+.org-legend-dot.brown {
+  background: var(--analytics-not-attended);
+}
+
+
+/* CONFIRMED TOTAL */
+
+.org-command-dashboard .org-attendance-total {
+  margin-top: 5px;
+
+  padding-top: 13px;
+
+  border-top: 1px solid var(--dashboard-border);
+}
+
+
+/* ==========================================================
+   16. SHARED EMPTY STATE
+========================================================== */
+
+.org-command-dashboard .org-empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+
+  gap: 10px;
+
+  padding: 22px 16px;
+
+  text-align: center;
+}
+
+.org-command-dashboard .org-empty-compact {
+  min-height: 165px;
+}
+
+.org-command-dashboard .org-empty-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+
+  background: var(--kit-icon-background);
+
+  color: var(--kit-icon-color);
+
+  border: 1px solid var(--kit-icon-border);
+}
+
+.org-command-dashboard .org-empty h3 {
+  margin: 0;
+
+  color: var(--dashboard-text);
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.org-command-dashboard .org-empty p {
+  max-width: 270px;
+
+  margin: 0;
+
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   17. TODAY'S SCHEDULE
+========================================================== */
+
+.org-command-dashboard .org-schedule-panel {
+  min-height: 235px;
+}
+
+.org-command-dashboard .org-schedule-item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    13px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: start;
+
+  gap: 12px;
+
+  padding: 13px 0;
+}
+
+
+/* SCHEDULE TIMELINE */
+
+.org-command-dashboard .org-schedule-timeline {
+  position: relative;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-self: stretch;
+
+  min-height: 100%;
+}
+
+.org-command-dashboard .org-schedule-timeline::before {
+  content: "";
+
+  position: absolute;
+
+  top: 9px;
+  bottom: -22px;
+
+  left: 50%;
+
+  width: 1px;
+
+  background: var(--dashboard-divider);
+
+  transform: translateX(-50%);
+}
+
+.org-command-dashboard
+.org-schedule-item:last-of-type
+.org-schedule-timeline::before {
+  bottom: 0;
+}
+
+.org-command-dashboard .org-schedule-timeline > i {
+  position: relative;
+
+  display: block;
+
+  width: 9px;
+  height: 9px;
+
+  margin-top: 5px;
+
+  border-radius: 50%;
+
+  background: var(--dashboard-accent);
+
+  box-shadow:
+    0 0 0 4px var(--kit-accent-soft);
+
+  z-index: 1;
+}
+
+
+/* SESSION INFORMATION */
+
+.org-command-dashboard .org-schedule-details {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.org-command-dashboard .org-schedule-time {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--dashboard-accent-text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.org-command-dashboard .org-schedule-details strong {
+  color: var(--dashboard-text);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+.org-command-dashboard .org-schedule-details small {
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   18. LIVE ATTENDANCE ACTIVITY
+========================================================== */
+
+.org-command-dashboard .org-live-attendance-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 235px;
+}
+
+
+/* CONNECTION STATUS */
+
+.org-command-dashboard .org-live-indicator {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-live-indicator.is-live {
+  background: var(--live-success-bg);
+
+  color: var(--live-success);
+}
+
+.org-command-dashboard .org-live-indicator.is-offline {
+  background: var(--live-offline-bg);
+
+  color: var(--live-offline);
+}
+
+.org-command-dashboard .org-live-indicator-dot {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.org-command-dashboard
+.org-live-indicator.is-live
+.org-live-indicator-dot {
+  animation: kitakitLivePulse 2s ease-in-out infinite;
+}
+
+@keyframes kitakitLivePulse {
+  0%, 100% {
+    opacity: 1;
+
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.25);
+  }
+
+  50% {
+    opacity: 0.75;
+
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.08);
+  }
+}
+
+
+/* LIST HEADER */
+
+.org-command-dashboard .org-live-list-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 9px 0;
+
+  border-bottom: 1px solid var(--dashboard-divider);
+
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+  font-weight: 550;
+}
+
+
+/* PARTICIPANT ROW */
+
+.org-command-dashboard .org-live-attendance-item {
+  display: grid;
+
+  grid-template-columns:
+    36px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 0;
+
+  min-width: 0;
+
+  border-bottom: 1px solid var(--dashboard-divider);
+}
+
+.org-command-dashboard .org-live-attendance-item:last-child {
+  border-bottom: none;
+}
+
+
+/* PARTICIPANT AVATAR */
+
+.org-command-dashboard .org-live-avatar {
+  display: grid;
+
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+
+  background: var(--live-avatar-bg);
+
+  color: var(--live-avatar-text);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: -0.02em;
+}
+
+
+/* PARTICIPANT INFORMATION */
+
+.org-command-dashboard .org-live-participant {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-live-participant strong {
+  color: var(--dashboard-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-live-participant span {
+  color: var(--dashboard-text-secondary);
+
+  font-size: 11px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-live-participant small {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--dashboard-muted);
+
+  font-size: 10px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* CHECK-IN INFORMATION */
+
+.org-command-dashboard .org-live-record-status {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-live-record-status strong {
+  color: var(--dashboard-text);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-command-dashboard .org-live-record-status span {
+  color: var(--dashboard-muted);
+
+  font-size: 10px;
+}
+
+.org-command-dashboard .org-live-record-status small {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  color: var(--live-success);
+
+  font-size: 10px;
+  font-weight: 550;
+
+  white-space: nowrap;
+}
+
+
+/* ATTENDANCE FOOTER */
+
+.org-command-dashboard .org-live-footer {
+  margin-top: auto;
+
+  padding-top: 13px;
+}
+
+.org-command-dashboard .org-live-view-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+  min-height: 36px;
+
+  padding: 8px 12px;
+
+  border: 1px solid var(--dashboard-border);
+  border-radius: 8px;
+
+  background: var(--dashboard-secondary);
+
+  color: var(--dashboard-text-secondary);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: var(--dashboard-transition);
+}
+
+
+/* ==========================================================
+   19. YOUR EVENTS — MAIN PANEL
+========================================================== */
+
+.org-command-dashboard .org-events-panel {
+  background:
+    linear-gradient(
+      145deg,
+      var(--events-surface-start),
+      var(--events-surface-end)
+    );
+
+  color: var(--events-text);
+
+  border-color: var(--events-border);
+
+  box-shadow:
+    inset 0 1px 0 var(--events-highlight),
+    var(--dashboard-shadow);
+}
+
+.org-command-dashboard
+.org-events-panel
+.org-section-heading h2 {
+  color: var(--events-text);
+}
+
+.org-command-dashboard
+.org-events-panel
+.org-section-heading p {
+  color: var(--events-muted);
+}
+
+.org-command-dashboard
+.org-events-panel
+.org-text-button {
+  color: var(--dashboard-accent-text);
+}
+
+
+/* ==========================================================
+   20. EVENTS TABLE CONTAINER
+========================================================== */
+
+.org-command-dashboard .org-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+
+  overflow-x: auto;
+
+  overscroll-behavior-x: contain;
+
+  border: 1px solid var(--events-border);
+  border-radius: 10px;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--events-icon-border)
+    transparent;
+}
+
+
+/* SUBTLE KEYBOARD FOCUS */
+
+.org-command-dashboard .org-table-wrapper:focus-visible {
+  outline: 2px solid var(--events-icon);
+
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   21. EVENTS TABLE
+========================================================== */
+
+.org-command-dashboard .org-table {
+  width: 100%;
+
+  min-width: 760px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: transparent;
+
+  color: var(--events-text);
+
+  text-align: left;
+}
+
+
+/* TABLE HEADER */
+
+.org-command-dashboard .org-table thead {
+  background: var(--events-table-header);
+}
+
+.org-command-dashboard .org-table th {
+  padding: 13px 15px;
+
+  border-bottom: 1px solid var(--events-border);
+
+  color: var(--events-secondary);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-table th:first-child {
+  min-width: 230px;
+}
+
+.org-command-dashboard .org-table th:nth-child(3) {
+  min-width: 150px;
+}
+
+
+/* TABLE BODY */
+
+.org-command-dashboard .org-table td {
+  padding: 15px;
+
+  border-bottom: 1px solid var(--events-table-divider);
+
+  color: var(--events-secondary);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  vertical-align: middle;
+
+  transition: var(--dashboard-transition);
+}
+
+.org-command-dashboard .org-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.org-command-dashboard
+.org-table td:is(:nth-child(2), :nth-child(4)) {
+  white-space: nowrap;
+}
+
+.org-command-dashboard
+.org-table :is(th, td):last-child {
+  text-align: center;
+}
+
+
+/* ==========================================================
+   22. EVENT INFORMATION
+========================================================== */
+
+.org-command-dashboard .org-event-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+
+/* SHARED TABLE ICONS */
+
+.org-command-dashboard
+:is(
+  .org-event-thumbnail,
+  .org-table-action
+) {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  background: var(--events-icon-bg);
+
+  color: var(--events-icon);
+
+  border: 1px solid var(--events-icon-border);
+
+  box-shadow:
+    inset 0 1px 0 var(--events-highlight);
+
+  transition:
+    var(--dashboard-transition),
+    transform 200ms var(--dashboard-ease);
+}
+
+
+/* EVENT THUMBNAIL */
+
+.org-command-dashboard .org-event-thumbnail {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 10px;
+}
+
+.org-command-dashboard .org-event-thumbnail svg {
+  width: 19px;
+  height: 19px;
+
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+
+/* EVENT NAME */
+
+.org-command-dashboard .org-event-name {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.org-command-dashboard .org-event-name strong {
+  color: var(--events-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.org-command-dashboard .org-event-name small {
+  color: var(--events-muted);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+
+/* ==========================================================
+   23. REGISTRATION CAPACITY PROGRESS
+
+   Vibrant burnt-orange gradient.
+========================================================== */
+
+.org-command-dashboard .org-registration-count {
+  margin-bottom: 7px;
+
+  color: var(--events-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+.org-command-dashboard .org-registration-count span {
+  color: var(--events-muted);
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+
+/* BACKGROUND TRACK */
+
+.org-command-dashboard .org-progress-track {
+  width: 100%;
+
+  min-width: 85px;
+
+  height: 6px;
+
+  background: var(--events-progress-track);
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+
+/* REGISTRATION PROGRESS FILL */
+
+.org-command-dashboard .org-progress-track > div {
+  height: 100%;
+
+  max-width: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--events-progress-start),
+      var(--events-progress-end)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+
+/* ==========================================================
+   24. EVENT STATUS BADGES
+
+   Uses the shared event status colors.
+========================================================== */
+
+.org-command-dashboard .org-status {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  width: fit-content;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  background:
+    var(--tone-bg, var(--operation-neutral-bg));
+
+  color:
+    var(--tone, var(--operation-neutral));
+
+  font-size: 10px;
+  font-weight: 650;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+
+  transition:
+    color 250ms ease,
+    background-color 250ms ease;
+}
+
+.org-command-dashboard .org-status > i {
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+
+/* ==========================================================
+   25. TABLE ACTION BUTTON
+========================================================== */
+
+.org-command-dashboard .org-table-action {
+  display: inline-grid;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border-radius: 8px;
+}
+
+.org-command-dashboard .org-table-action svg {
+  width: 16px;
+  height: 16px;
+
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.org-command-dashboard .org-table-action:active {
+  transform: scale(0.96);
+}
+
+
+/* ==========================================================
+   26. WORKSPACE FOOTER
+========================================================== */
+
+.org-command-dashboard .org-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding: 14px 2px 8px;
+
+  border-top: 1px solid var(--dashboard-border);
+
+  color: var(--dashboard-muted);
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+.org-command-dashboard .org-footer > span:last-child {
+  color: var(--dashboard-text-secondary);
+}
+
+
+/* ==========================================================
+   27. PREMIUM HOVER INTERACTIONS
+
+   Hover effects only apply to devices with
+   a mouse or similar pointing device.
+========================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Welcome banner */
+
+  .org-command-dashboard
+  .org-command-primary:hover {
+    background: #ffffff;
+
+    transform: translateY(-2px);
+  }
+
+  .org-command-dashboard
+  .org-command-secondary:hover {
+    background: rgba(255, 145, 65, 0.10);
+
+    border-color: rgba(255, 190, 140, 0.40);
+  }
+
+
+  /* Toolbar */
+
+  .org-command-dashboard
+  .org-primary-button:hover:not(:disabled) {
+    background: var(--dashboard-accent-hover);
+  }
+
+  .org-command-dashboard
+  .org-secondary-button:hover:not(:disabled) {
+    background: var(--dashboard-hover);
+
+    color: var(--dashboard-accent-text);
+
+    border-color: var(--kit-border-strong);
+  }
+
+
+  /* Metrics */
+
+  .org-command-dashboard .org-metrics-grid > *:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--metric-border-hover);
+
+    box-shadow:
+      inset 0 1px 0 var(--metric-highlight),
+      var(--metric-shadow-hover);
+  }
+
+  .org-command-dashboard
+  .org-metrics-grid > *:hover
+  .org-metric-icon {
+    transform: scale(1.06);
+  }
+
+
+  /* Text actions */
+
+  .org-command-dashboard .org-text-button:hover {
+    color: var(--dashboard-accent);
+  }
+
+  .org-command-dashboard .org-text-button:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+
+  /* Event distribution */
+
+  .org-command-dashboard
+  .org-status-distribution-segment:hover {
+    filter: brightness(1.15);
+  }
+
+
+  /* Upcoming events */
+
+  .org-command-dashboard .org-operation-link:hover {
+    background: var(--dashboard-secondary);
+
+    color: var(--dashboard-accent-text);
+  }
+
+
+  /* Required actions */
+
+  .org-command-dashboard
+  .org-action-item:hover
+  .org-operation-text strong {
+    color: var(--dashboard-accent-text);
+  }
+
+  .org-command-dashboard
+  .org-action-item:hover
+  .org-operation-arrow {
+    color: var(--dashboard-accent-text);
+
+    transform: translateX(3px);
+  }
+
+
+  /* Live attendance */
+
+  .org-command-dashboard .org-live-view-button:hover {
+    background: var(--dashboard-hover);
+
+    color: var(--dashboard-accent-text);
+  }
+
+
+  /* Event table */
+
+  .org-command-dashboard .org-table tbody tr:hover td {
+    background: var(--events-table-hover);
+  }
+
+  .org-command-dashboard .org-table-action:hover {
+    background: var(--events-icon);
+
+    color: var(--events-surface-start);
+
+    border-color: var(--events-icon);
+
+    transform: translateY(-2px);
+  }
+}
+
+
+/* ==========================================================
+   28. SHARED KEYBOARD INTERACTION
+========================================================== */
+
+.org-command-dashboard
+.org-action-item:focus-visible
+.org-operation-text strong {
+  color: var(--dashboard-accent-text);
+}
+
+.org-command-dashboard
+.org-table-action:focus-visible {
+  outline: 2px solid var(--dashboard-accent);
+
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   29. DASHBOARD SCROLLBAR
+========================================================== */
+
+.org-command-dashboard .org-table-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.org-command-dashboard
+.org-table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.org-command-dashboard
+.org-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--events-icon-border);
+
+  border-radius: 999px;
+}
+
+.org-command-dashboard
+.org-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--events-icon);
+}
+
+
+/* ==========================================================
+   30. LARGE DESKTOP
+========================================================== */
+
+@container dashboard (min-width: 1350px) {
+
+  .org-command-dashboard .org-command-banner {
+    min-height: 230px;
+
+    padding: 32px 36px;
+  }
+
+  .org-command-dashboard .org-metrics-grid > * {
+    min-height: 160px;
+  }
+
+  .org-command-dashboard
+  :is(.org-registration-panel, .org-attendance-panel) {
+    min-height: 330px;
+  }
+
+  .org-command-dashboard .org-chart-bars,
+  .org-command-dashboard .org-chart-axis {
+    height: 185px;
+  }
+}
+
+
+/* ==========================================================
+   31. SMALL LAPTOP
+========================================================== */
+
+@container dashboard (max-width: 1100px) {
+
+  .org-command-dashboard .org-command-banner {
+    padding: 24px 28px;
+  }
+
+  .org-command-dashboard .org-metrics-grid {
+    gap: 12px;
+  }
+
+  .org-command-dashboard .org-metrics-grid > * {
+    min-height: 145px;
+
+    padding: 14px;
+  }
+
+  .org-command-dashboard .org-metric-value {
+    font-size: 28px;
+  }
+
+  .org-command-dashboard .org-status-content {
+    grid-template-columns:
+      90px
+      1px
+      minmax(0, 1fr);
+
+    gap: 17px;
+  }
+
+  .org-command-dashboard .org-status-distribution-legend {
+    gap: 10px 14px;
+  }
+
+  .org-command-dashboard .org-panel {
+    padding: 18px;
+  }
+}
+
+
+/* ==========================================================
+   32. TABLET — MEDIUM WORKSPACE
+========================================================== */
+
+@container dashboard (max-width: 950px) {
+
+  .org-command-dashboard .org-metrics-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .org-command-dashboard .org-analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .org-command-dashboard .org-registration-panel {
+    min-height: 300px;
+  }
+
+  .org-command-dashboard .org-bar {
+    width: min(23px, 35%);
+  }
+
+  .org-command-dashboard .org-command-artwork {
+    width: 240px;
+  }
+
+  .org-command-dashboard .org-status-total-value {
+    font-size: 34px;
+  }
+
+  .org-command-dashboard .org-status-distribution-legend {
+    grid-template-columns:
+      repeat(auto-fit, minmax(105px, 1fr));
+  }
+
+  .org-command-dashboard .org-table {
+    min-width: 720px;
+  }
+}
+
+
+/* ==========================================================
+   33. NARROW TABLET WORKSPACE
+========================================================== */
+
+@container dashboard (max-width: 740px) {
+
+  .org-command-dashboard .org-operations-grid,
+  .org-command-dashboard .org-monitoring-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .org-command-dashboard .org-command-banner {
+    grid-template-columns: minmax(0, 1fr);
+
+    min-height: 210px;
+
+    padding: 24px;
+  }
+
+  .org-command-dashboard .org-command-visual {
+    display: none;
+  }
+
+  .org-command-dashboard .org-command-content h1 {
+    font-size: clamp(25px, 5vw, 34px);
+  }
+
+  .org-command-dashboard .org-command-decoration {
+    opacity: 0.6;
+  }
+
+  .org-command-dashboard .org-status-content {
+    grid-template-columns:
+      80px
+      1px
+      minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .org-command-dashboard .org-section-heading {
+    margin-bottom: 16px;
+  }
+
+  .org-command-dashboard .org-table th,
+  .org-command-dashboard .org-table td {
+    padding: 12px;
+  }
+
+  .org-command-dashboard .org-event-thumbnail {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+
+/* ==========================================================
+   34. MOBILE WORKSPACE
+========================================================== */
+
+@container dashboard (max-width: 520px) {
+
+  .org-command-dashboard .org-command-banner {
+    min-height: 200px;
+
+    padding: 20px;
+
+    border-radius: 13px;
+  }
+
+  .org-command-dashboard .org-command-content h1 {
+    font-size: 27px;
+  }
+
+  .org-command-dashboard .org-command-content p {
+    font-size: 12px;
+  }
+
+  .org-command-dashboard .org-command-actions {
+    width: 100%;
+
+    gap: 8px;
+  }
+
+  .org-command-dashboard
+  :is(
+    .org-command-primary,
+    .org-command-secondary
+  ) {
+    min-height: 42px;
+
+    padding: 9px 12px;
+  }
+
+  .org-command-dashboard .org-command-date {
+    font-size: 10px;
+  }
+
+
+  /* Toolbar */
+
+  .org-command-dashboard .org-overview-toolbar {
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .org-command-dashboard .org-toolbar-actions {
+    flex-wrap: wrap;
+
+    width: 100%;
+  }
+
+  .org-command-dashboard .org-toolbar-actions .org-select {
+    flex: 1;
+
+    min-width: 0;
+    max-width: none;
+
+    min-height: 42px;
+  }
+
+  .org-command-dashboard
+  .org-toolbar-actions
+  .org-secondary-button {
+    min-height: 42px;
+  }
+
+
+  /* Metric cards */
+
+  .org-command-dashboard .org-metrics-grid {
+    gap: 10px;
+  }
+
+  .org-command-dashboard .org-metrics-grid > * {
+    min-height: 135px;
+
+    padding: 12px;
+
+    gap: 10px;
+  }
+
+  .org-command-dashboard .org-metric-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+  }
+
+  .org-command-dashboard .org-metric-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .org-command-dashboard .org-metric-value {
+    font-size: 25px;
+  }
+
+  .org-command-dashboard .org-metric-caption {
+    font-size: 10px;
+  }
+
+
+  /* Panels */
+
+  .org-command-dashboard .org-panel {
+    padding: 14px;
+
+    border-radius: 12px;
+  }
+
+  .org-command-dashboard .org-section-heading {
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+  .org-command-dashboard .org-section-heading h2 {
+    font-size: 15px;
+  }
+
+  .org-command-dashboard .org-section-heading p {
+    font-size: 11px;
+  }
+
+
+  /* Status overview */
+
+  .org-command-dashboard .org-status-content {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 14px;
+  }
+
+  .org-command-dashboard .org-status-total {
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .org-command-dashboard .org-status-total-value {
+    font-size: 32px;
+  }
+
+  .org-command-dashboard .org-status-divider {
+    width: 100%;
+    height: 1px;
+
+    min-height: 1px;
+  }
+
+  .org-command-dashboard .org-status-distribution-legend {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+
+  /* Analytics */
+
+  .org-command-dashboard .org-chart-bars,
+  .org-command-dashboard .org-chart-axis {
+    height: 150px;
+  }
+
+  .org-command-dashboard .org-chart-axis {
+    width: 23px;
+
+    font-size: 9px;
+  }
+
+  .org-command-dashboard .org-chart-bars {
+    gap: 4px;
+  }
+
+  .org-command-dashboard .org-bar-group {
+    gap: 3px;
+  }
+
+  .org-command-dashboard .org-bar {
+    width: min(13px, 35%);
+  }
+
+  .org-command-dashboard .org-chart-days span {
+    font-size: 9px;
+  }
+
+  .org-command-dashboard .org-donut-container {
+    width: 155px;
+    height: 155px;
+  }
+
+  .org-command-dashboard .org-donut-center strong {
+    font-size: 30px;
+  }
+
+
+  /* Event table */
+
+  .org-command-dashboard .org-table {
+    min-width: 700px;
+  }
+
+  .org-command-dashboard .org-table-wrapper {
+    border-radius: 8px;
+  }
+
+  .org-command-dashboard .org-table th,
+  .org-command-dashboard .org-table td {
+    padding: 11px;
+  }
+
+  .org-command-dashboard .org-table-action {
+    width: 44px;
+    height: 44px;
+  }
+
+
+  /* Footer */
+
+  .org-command-dashboard .org-footer {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 5px;
+  }
+}
+
+
+/* ==========================================================
+   35. SMALL MOBILE DEVICES
+========================================================== */
+
+@container dashboard (max-width: 350px) {
+
+  .org-command-dashboard .org-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .org-command-dashboard .org-command-content h1 {
+    font-size: 24px;
+  }
+
+  .org-command-dashboard .org-command-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .org-command-dashboard .org-toolbar-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .org-command-dashboard .org-toolbar-actions .org-select {
+    width: 100%;
+  }
+
+  .org-command-dashboard .org-status-distribution-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .org-command-dashboard .org-live-attendance-item {
+    grid-template-columns:
+      32px
+      minmax(0, 1fr);
+  }
+
+  .org-command-dashboard .org-live-record-status {
+    grid-column: 2;
+
+    align-items: flex-start;
+  }
+
+  .org-command-dashboard .org-live-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .org-command-dashboard .org-schedule-item {
+    grid-template-columns:
+      12px
+      minmax(0, 1fr);
+  }
+
+  .org-command-dashboard .org-schedule-item > .org-status {
+    grid-column: 2;
+  }
+}
+
+
+/* ==========================================================
+   36. MOBILE SCREEN SPACING
+========================================================== */
+
+@media (max-width: 640px) {
+
+  .org-command-dashboard {
+    --dashboard-gap: 12px;
+    --dashboard-padding: 14px;
+  }
+}
+
+
+/* ==========================================================
+   37. OLDER BROWSER RESPONSIVE FALLBACK
+========================================================== */
+
+@supports not (container-type: inline-size) {
+
+  @media (max-width: 1100px) {
+
+    .org-command-dashboard .org-metrics-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+
+    .org-command-dashboard .org-analytics-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 850px) {
+
+    .org-command-dashboard .org-operations-grid,
+    .org-command-dashboard .org-monitoring-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .org-command-dashboard .org-command-banner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .org-command-dashboard .org-command-visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+
+    .org-command-dashboard .org-panel {
+      padding: 14px;
+    }
+
+    .org-command-dashboard .org-status-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .org-command-dashboard .org-status-divider {
+      width: 100%;
+      height: 1px;
+
+      min-height: 1px;
+    }
+
+    .org-command-dashboard .org-status-distribution-legend {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 380px) {
+
+    .org-command-dashboard .org-metrics-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+
+/* ==========================================================
+   38. REDUCED MOTION ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .org-command-dashboard,
+  .org-command-dashboard *,
+  .org-command-dashboard *::before,
+  .org-command-dashboard *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .org-command-dashboard .org-metrics-grid > *:hover,
+  .org-command-dashboard .org-table-action:hover,
+  .org-command-dashboard .org-command-primary:hover,
+  .org-command-dashboard .org-text-button:hover svg,
+  .org-command-dashboard .org-operation-arrow {
+    transform: none;
+  }
+
+  .org-command-dashboard
+  .org-live-indicator.is-live
+  .org-live-indicator-dot {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================
+   END OF KITAKIT ORGANIZER DASHBOARD
+========================================================== */

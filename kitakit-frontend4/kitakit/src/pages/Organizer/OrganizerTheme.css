@@ -1,0 +1,1483 @@
+/* ==========================================================
+   KITAKIT — UNIFIED ORGANIZER DESIGN SYSTEM
+
+   Light: Porcelain & Copper
+   Dark: Obsidian & Copper
+
+   Premium fintech-inspired appearance
+   Consistent semantic colors
+   Permanent dark sidebar
+   Adaptive component surfaces
+========================================================== */
+
+
+/* ==========================================================
+   01. LIGHT THEME — PORCELAIN
+========================================================== */
+
+:root,
+:root[data-organizer-theme="light"] {
+  color-scheme: light;
+
+  /* BACKGROUND & SURFACES */
+
+  --kit-background: #f5f4f1;
+
+  --kit-surface: #ffffff;
+  --kit-surface-secondary: #f0eeea;
+  --kit-surface-elevated: #ffffff;
+  --kit-surface-tertiary: #e8e4de;
+  --kit-surface-inverse: #171513;
+
+  /* TYPOGRAPHY */
+
+  --kit-text: #201d1a;
+  --kit-text-secondary: #59534d;
+  --kit-text-muted: #746d65;
+  --kit-text-disabled: #98918a;
+  --kit-text-inverse: #f7f2ea;
+
+  /* BORDERS & DIVIDERS */
+
+  --kit-border: #e2ded7;
+  --kit-border-strong: #cbc3b9;
+  --kit-divider: #e8e4de;
+
+  /* INTERACTIVE STATES */
+
+  --kit-hover: #f8f6f2;
+  --kit-active: #ede8e1;
+
+  --kit-focus: rgba(255, 96, 35, 0.18);
+
+  /* KITAKIT BRAND IDENTITY */
+
+  --kit-accent: #ff6023;
+  --kit-accent-hover: #ee521b;
+  --kit-accent-active: #d94a15;
+
+  --kit-accent-text: #241107;
+  --kit-accent-foreground: #b94315;
+
+  --kit-accent-soft: #fff0e7;
+  --kit-accent-border: #f9d5c3;
+
+  /* PREMIUM METALLIC ACCENTS */
+
+  --kit-copper-light: #ffb68d;
+  --kit-copper: #df7845;
+  --kit-copper-deep: #a64b25;
+
+  --kit-gold: #ad8251;
+  --kit-gold-soft: #f6efe4;
+
+  --kit-metallic-gradient:
+    linear-gradient(
+      135deg,
+      #ffbd98 0%,
+      #ff783d 42%,
+      #df501d 100%
+    );
+
+  /* SUCCESS STATUS */
+
+  --kit-success: #19734c;
+  --kit-success-soft: #e8f4ed;
+  --kit-success-border: #cbe5d6;
+
+  /* WARNING STATUS */
+
+  --kit-warning: #93600e;
+  --kit-warning-soft: #fcf1dc;
+  --kit-warning-border: #eddbb6;
+
+  /* DANGER STATUS */
+
+  --kit-danger: #b93832;
+  --kit-danger-soft: #fcebea;
+  --kit-danger-border: #f0cfcc;
+
+  /* INFORMATION STATUS */
+
+  --kit-info: #315e9b;
+  --kit-info-soft: #eaf1fb;
+  --kit-info-border: #d2e0f3;
+
+  /* ICON SURFACES */
+
+  --kit-icon-background: #fff0e7;
+  --kit-icon-border: #f9d5c3;
+  --kit-icon-color: #bd4d1d;
+
+  /* INPUT SURFACES */
+
+  --kit-input-background: #fcfbf9;
+  --kit-input-border: #ded9d1;
+
+  /* DATA VISUALIZATION */
+
+  --kit-chart-primary: #ff6023;
+  --kit-chart-secondary: #a58a73;
+  --kit-chart-tertiary: #92928a;
+  --kit-chart-success: #45956e;
+  --kit-chart-info: #6489bd;
+
+  --kit-chart-grid: #e9e5df;
+  --kit-chart-track: #e5e1da;
+
+  /* TABLES */
+
+  --kit-table-header: #f4f2ee;
+  --kit-table-hover: #f9f7f3;
+  --kit-table-border: #e8e4de;
+
+  /* TOOLTIPS */
+
+  --kit-tooltip-background: #ffffff;
+  --kit-tooltip-border: #e0dbd3;
+
+  /* ELEVATED CARD SURFACES */
+
+  --kit-elevated-start: #ffffff;
+  --kit-elevated-end: #faf7f2;
+
+  --kit-elevated-border: #ddd5ca;
+
+  --kit-highlight:
+    rgba(255, 255, 255, 0.95);
+
+  --kit-ambient:
+    rgba(255, 96, 35, 0.035);
+
+  /* SHADOW SYSTEM */
+
+  --kit-shadow:
+    0 2px 6px rgba(36, 27, 18, 0.035),
+    0 12px 32px rgba(36, 27, 18, 0.065);
+
+  --kit-card-shadow:
+    0 1px 3px rgba(36, 27, 18, 0.035),
+    0 5px 16px rgba(36, 27, 18, 0.035);
+
+  --kit-dropdown-shadow:
+    0 4px 12px rgba(36, 27, 18, 0.06),
+    0 18px 45px rgba(36, 27, 18, 0.12);
+
+  --kit-accent-shadow:
+    0 4px 15px rgba(255, 96, 35, 0.16);
+
+  /* GLASS SURFACES */
+
+  --kit-glass:
+    rgba(255, 255, 255, 0.88);
+
+  /* SCROLLBAR */
+
+  --kit-scrollbar: #cbc3b9;
+  --kit-scrollbar-hover: #a79b8e;
+}
+
+
+/* ==========================================================
+   02. DARK THEME — OBSIDIAN & COPPER
+
+   More neutral black and charcoal surfaces.
+   Copper is reserved for brand and interaction.
+========================================================== */
+
+:root[data-organizer-theme="dark"] {
+  color-scheme: dark;
+
+  /* BACKGROUND & SURFACES */
+
+  --kit-background: #121110;
+
+  --kit-surface: #1c1a18;
+  --kit-surface-secondary: #24211e;
+  --kit-surface-elevated: #2c2824;
+  --kit-surface-tertiary: #35302b;
+  --kit-surface-inverse: #f7f2ea;
+
+  /* TYPOGRAPHY */
+
+  --kit-text: #f7f2ea;
+  --kit-text-secondary: #d0c6ba;
+  --kit-text-muted: #aa9f93;
+  --kit-text-disabled: #80766d;
+  --kit-text-inverse: #201d1a;
+
+  /* BORDERS & DIVIDERS */
+
+  --kit-border: #39332d;
+  --kit-border-strong: #54483e;
+  --kit-divider: #302b26;
+
+  /* INTERACTIVE STATES */
+
+  --kit-hover: #2a2622;
+  --kit-active: #35302b;
+
+  --kit-focus:
+    rgba(255, 148, 92, 0.22);
+
+  /* KITAKIT BRAND IDENTITY */
+
+  --kit-accent: #ff6023;
+  --kit-accent-hover: #ff8046;
+  --kit-accent-active: #ec531e;
+
+  --kit-accent-text: #241107;
+  --kit-accent-foreground: #ffa475;
+
+  --kit-accent-soft: #35251d;
+  --kit-accent-border: #57382a;
+
+  /* PREMIUM METALLIC ACCENTS */
+
+  --kit-copper-light: #ffc09c;
+  --kit-copper: #ed905e;
+  --kit-copper-deep: #bd6137;
+
+  --kit-gold: #d0ad79;
+  --kit-gold-soft: #332c22;
+
+  --kit-metallic-gradient:
+    linear-gradient(
+      135deg,
+      #ffcaab 0%,
+      #ff8c56 40%,
+      #e85c28 100%
+    );
+
+  /* SUCCESS STATUS */
+
+  --kit-success: #86d1a7;
+  --kit-success-soft: #203329;
+  --kit-success-border: #34513f;
+
+  /* WARNING STATUS */
+
+  --kit-warning: #edc582;
+  --kit-warning-soft: #342c20;
+  --kit-warning-border: #59472f;
+
+  /* DANGER STATUS */
+
+  --kit-danger: #f2948d;
+  --kit-danger-soft: #372424;
+  --kit-danger-border: #593636;
+
+  /* INFORMATION STATUS */
+
+  --kit-info: #9abcf0;
+  --kit-info-soft: #222c3a;
+  --kit-info-border: #384a62;
+
+  /* ICON SURFACES */
+
+  --kit-icon-background: #35251d;
+  --kit-icon-border: #57382a;
+  --kit-icon-color: #ffa475;
+
+  /* INPUT SURFACES */
+
+  --kit-input-background: #191715;
+  --kit-input-border: #39332d;
+
+  /* DATA VISUALIZATION */
+
+  --kit-chart-primary: #ff8248;
+  --kit-chart-secondary: #ba9c83;
+  --kit-chart-tertiary: #92968a;
+  --kit-chart-success: #82c79f;
+  --kit-chart-info: #8dafe1;
+
+  --kit-chart-grid: #302b26;
+  --kit-chart-track: #37302a;
+
+  /* TABLES */
+
+  --kit-table-header: #24211e;
+  --kit-table-hover: #2a2622;
+  --kit-table-border: #35302a;
+
+  /* TOOLTIPS */
+
+  --kit-tooltip-background: #2c2824;
+  --kit-tooltip-border: #494038;
+
+  /* ELEVATED CARD SURFACES */
+
+  --kit-elevated-start: #2c2722;
+  --kit-elevated-end: #1f1c19;
+
+  --kit-elevated-border: #453b32;
+
+  --kit-highlight:
+    rgba(255, 230, 207, 0.065);
+
+  --kit-ambient:
+    rgba(255, 96, 35, 0.055);
+
+  /* SHADOW SYSTEM */
+
+  --kit-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.15),
+    0 14px 36px rgba(0, 0, 0, 0.23);
+
+  --kit-card-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.10),
+    0 6px 18px rgba(0, 0, 0, 0.08);
+
+  --kit-dropdown-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.22),
+    0 20px 48px rgba(0, 0, 0, 0.35);
+
+  --kit-accent-shadow:
+    0 4px 18px rgba(255, 96, 35, 0.15);
+
+  /* GLASS SURFACES */
+
+  --kit-glass:
+    rgba(28, 26, 24, 0.90);
+
+  /* SCROLLBAR */
+
+  --kit-scrollbar: #54483e;
+  --kit-scrollbar-hover: #786454;
+}
+
+
+/* ==========================================================
+   03. PERMANENT SIDEBAR COLOR PALETTE
+
+   The sidebar retains its dark identity in both themes.
+========================================================== */
+
+:root {
+  --kit-sidebar-background: #141210;
+  --kit-sidebar-surface: #1c1916;
+  --kit-sidebar-hover: #24201c;
+  --kit-sidebar-active: #36251c;
+
+  --kit-sidebar-text: #f7f2ea;
+  --kit-sidebar-secondary: #c1b5a8;
+  --kit-sidebar-muted: #95887b;
+
+  --kit-sidebar-border: #302821;
+
+  --kit-sidebar-accent: #ff8248;
+  --kit-sidebar-accent-border: #57392a;
+}
+
+
+/* ==========================================================
+   04. SHARED ANIMATION SYSTEM
+========================================================== */
+
+:root {
+  --kit-ease:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --kit-transition:
+    background-color 280ms var(--kit-ease),
+    color 280ms var(--kit-ease),
+    border-color 280ms var(--kit-ease),
+    box-shadow 280ms var(--kit-ease);
+
+  --kit-transition-fast:
+    180ms var(--kit-ease);
+
+  --kit-transition-normal:
+    280ms var(--kit-ease);
+
+  --kit-transition-slow:
+    420ms var(--kit-ease);
+}
+
+
+/* ==========================================================
+   05. ORGANIZER COMPATIBILITY TOKENS
+
+   Existing dashboard components remain compatible with
+   their original --org-* variables.
+========================================================== */
+
+:root,
+.org-main,
+.org-content {
+  /* BACKGROUNDS */
+
+  --org-page-background:
+    var(--kit-background);
+
+  --org-card-background:
+    var(--kit-surface);
+
+  --org-card-secondary:
+    var(--kit-surface-secondary);
+
+  --org-card-hover:
+    var(--kit-hover);
+
+  --org-card-border:
+    var(--kit-border);
+
+  /* TYPOGRAPHY */
+
+  --org-text-primary:
+    var(--kit-text);
+
+  --org-text-secondary:
+    var(--kit-text-secondary);
+
+  --org-text-muted:
+    var(--kit-text-muted);
+
+  --org-text-disabled:
+    var(--kit-text-disabled);
+
+  --org-text-accent:
+    var(--kit-accent-foreground);
+
+  --org-text-on-accent:
+    var(--kit-accent-text);
+
+  /* ICON COLORS */
+
+  --org-icon-background:
+    var(--kit-icon-background);
+
+  --org-icon-border:
+    var(--kit-icon-border);
+
+  --org-icon-color:
+    var(--kit-icon-color);
+
+  /* DATA VISUALIZATION */
+
+  --org-chart-track:
+    var(--kit-chart-track);
+
+  --org-chart-grid:
+    var(--kit-chart-grid);
+
+  --org-chart-primary:
+    var(--kit-chart-primary);
+
+  --org-chart-secondary:
+    var(--kit-chart-secondary);
+
+  /* INPUTS */
+
+  --org-input-background:
+    var(--kit-input-background);
+
+  --org-input-border:
+    var(--kit-input-border);
+
+  --org-select-background:
+    var(--kit-input-background);
+
+  /* TOOLTIPS */
+
+  --org-tooltip-background:
+    var(--kit-tooltip-background);
+
+  --org-tooltip-border:
+    var(--kit-tooltip-border);
+
+  /* SHADOW */
+
+  --org-card-shadow:
+    var(--kit-card-shadow);
+}
+
+
+/* ==========================================================
+   06. ORGANIZER WORKSPACE
+========================================================== */
+
+.org-layout {
+  min-height: 100dvh;
+
+  background: var(--kit-background);
+  color: var(--kit-text);
+
+  transition: var(--kit-transition);
+}
+
+.org-dashboard,
+.org-main,
+.org-content {
+  min-width: 0;
+
+  background: var(--kit-background);
+  color: var(--kit-text);
+}
+
+/* Preserve the expandable sidebar animation. */
+
+.org-dashboard {
+  transition:
+    grid-template-columns 420ms var(--kit-ease),
+    var(--kit-transition);
+}
+
+.org-main,
+.org-content {
+  transition: var(--kit-transition);
+}
+
+
+/* ==========================================================
+   07. ADAPTIVE TYPOGRAPHY
+
+   Low-specificity selectors allow individual modules
+   to retain their intentional heading colors.
+========================================================== */
+
+.org-main :where(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6
+) {
+  color: var(--kit-text);
+
+  transition:
+    color 280ms var(--kit-ease);
+}
+
+.org-main :where(
+  .org-description,
+  .org-subtitle
+) {
+  color: var(--kit-text-secondary);
+}
+
+.org-main .org-muted {
+  color: var(--kit-text-muted);
+}
+
+
+/* ==========================================================
+   08. REUSABLE ADAPTIVE SURFACES
+========================================================== */
+
+.org-main :where(
+  .org-card,
+  .org-panel,
+  .org-stat-card,
+  .org-chart-card,
+  .org-table-card
+) {
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+
+  border:
+    1px solid var(--kit-border);
+
+  box-shadow: var(--kit-card-shadow);
+
+  transition: var(--kit-transition);
+}
+
+
+/* ==========================================================
+   09. PREMIUM ELEVATED SURFACES
+========================================================== */
+
+.org-elevated {
+  background:
+    linear-gradient(
+      145deg,
+      var(--kit-elevated-start),
+      var(--kit-elevated-end)
+    );
+
+  color: var(--kit-text);
+
+  border-color: var(--kit-elevated-border);
+
+  box-shadow:
+    inset 0 1px 0 var(--kit-highlight),
+    var(--kit-card-shadow);
+
+  transition: var(--kit-transition);
+}
+
+
+/* Secondary surfaces */
+
+.org-surface-secondary {
+  background: var(--kit-surface-secondary);
+
+  color: var(--kit-text);
+
+  border-color: var(--kit-border);
+
+  transition: var(--kit-transition);
+}
+
+
+/* ==========================================================
+   10. ADAPTIVE TOPBAR
+========================================================== */
+
+.org-dashboard .org-topbar {
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+
+  border-bottom-color: var(--kit-border);
+
+  transition: var(--kit-transition);
+}
+
+.org-topbar .org-dropdown {
+  background: var(--kit-surface-elevated);
+
+  color: var(--kit-text);
+
+  border:
+    1px solid var(--kit-border);
+
+  box-shadow: var(--kit-dropdown-shadow);
+}
+
+
+/* ==========================================================
+   11. PERMANENT DARK SIDEBAR
+
+   Does not change existing sidebar dimensions,
+   navigation behavior, or collapse animation.
+========================================================== */
+
+.org-dashboard .org-sidebar {
+  color-scheme: dark;
+
+  background: var(--kit-sidebar-background);
+
+  color: var(--kit-sidebar-text);
+
+  border-color: var(--kit-sidebar-border);
+}
+
+
+/* ==========================================================
+   12. STANDARD FORM INPUTS
+========================================================== */
+
+.org-main :where(
+  input,
+  select,
+  textarea
+) {
+  font-family: inherit;
+}
+
+.org-main :where(
+  input:not([type="checkbox"])
+       :not([type="radio"])
+       :not([type="range"])
+       :not([type="color"])
+       :not([type="file"])
+       :not([type="hidden"]),
+  select,
+  textarea
+) {
+  background: var(--kit-input-background);
+
+  color: var(--kit-text);
+
+  border-color: var(--kit-input-border);
+
+  transition: var(--kit-transition);
+}
+
+
+/* Correctly target standard input elements */
+
+.org-main :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"])
+) {
+  background: var(--kit-input-background);
+
+  color: var(--kit-text);
+
+  border-color: var(--kit-input-border);
+}
+
+
+/* Placeholder */
+
+.org-main :where(
+  input,
+  textarea
+)::placeholder {
+  color: var(--kit-text-muted);
+
+  opacity: 1;
+}
+
+
+/* Focus state */
+
+.org-main :where(
+  input,
+  select,
+  textarea
+):focus {
+  outline: none;
+
+  border-color: var(--kit-accent);
+
+  box-shadow:
+    0 0 0 3px var(--kit-focus);
+}
+
+
+/* Disabled state */
+
+.org-main :where(
+  input,
+  select,
+  textarea
+):disabled {
+  background: var(--kit-surface-secondary);
+
+  color: var(--kit-text-disabled);
+
+  cursor: not-allowed;
+}
+
+
+/* Native select options */
+
+.org-main select option {
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+}
+
+
+/* Browser controls */
+
+.org-main :is(
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"]
+) {
+  accent-color: var(--kit-accent);
+}
+
+
+/* ==========================================================
+   13. PRIMARY BUTTON
+
+   Copper accent with dark foreground for readability.
+========================================================== */
+
+.org-button-primary {
+  background: var(--kit-accent);
+
+  color: var(--kit-accent-text);
+
+  border: 1px solid transparent;
+
+  font-weight: 650;
+
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms var(--kit-ease);
+}
+
+.org-button-primary:hover:not(:disabled) {
+  background: var(--kit-accent-hover);
+
+  box-shadow: var(--kit-accent-shadow);
+}
+
+.org-button-primary:active:not(:disabled) {
+  background: var(--kit-accent-active);
+
+  transform: scale(0.98);
+}
+
+
+/* ==========================================================
+   14. OPTIONAL PREMIUM METALLIC BUTTON
+
+   Apply this class only to important primary actions.
+
+   className="org-button-primary org-button-metallic"
+========================================================== */
+
+.org-button-metallic {
+  background: var(--kit-metallic-gradient);
+
+  color: var(--kit-accent-text);
+
+  border-color:
+    rgba(255, 165, 110, 0.30);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    var(--kit-accent-shadow);
+}
+
+.org-button-metallic:hover:not(:disabled) {
+  background: var(--kit-metallic-gradient);
+
+  filter: brightness(1.06);
+
+  transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   15. SECONDARY BUTTON
+========================================================== */
+
+.org-button-secondary {
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+
+  border:
+    1px solid var(--kit-border);
+
+  transition:
+    var(--kit-transition),
+    transform 200ms var(--kit-ease);
+}
+
+.org-button-secondary:hover:not(:disabled) {
+  background: var(--kit-hover);
+
+  border-color: var(--kit-border-strong);
+}
+
+.org-button-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.org-button-primary:disabled,
+.org-button-secondary:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* ==========================================================
+   16. STATUS INDICATORS
+========================================================== */
+
+.org-status-success {
+  background: var(--kit-success-soft);
+
+  color: var(--kit-success);
+
+  border:
+    1px solid var(--kit-success-border);
+}
+
+.org-status-warning {
+  background: var(--kit-warning-soft);
+
+  color: var(--kit-warning);
+
+  border:
+    1px solid var(--kit-warning-border);
+}
+
+.org-status-danger {
+  background: var(--kit-danger-soft);
+
+  color: var(--kit-danger);
+
+  border:
+    1px solid var(--kit-danger-border);
+}
+
+.org-status-info {
+  background: var(--kit-info-soft);
+
+  color: var(--kit-info);
+
+  border:
+    1px solid var(--kit-info-border);
+}
+
+.org-status-neutral {
+  background: var(--kit-surface-secondary);
+
+  color: var(--kit-text-secondary);
+
+  border:
+    1px solid var(--kit-border);
+}
+
+
+/* ==========================================================
+   17. DATA TABLES
+========================================================== */
+
+.org-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+}
+
+.org-table thead {
+  background: var(--kit-table-header);
+
+  color: var(--kit-text-secondary);
+}
+
+.org-table th,
+.org-table td {
+  border-bottom:
+    1px solid var(--kit-table-border);
+
+  transition: var(--kit-transition);
+}
+
+.org-table tbody tr:hover {
+  background: var(--kit-table-hover);
+}
+
+
+/* ==========================================================
+   18. GLASS SURFACES
+
+   Used selectively instead of applying glassmorphism
+   to every card.
+========================================================== */
+
+.org-glass {
+  background: var(--kit-surface-elevated);
+
+  border:
+    1px solid var(--kit-border);
+
+  box-shadow: var(--kit-card-shadow);
+}
+
+@supports (
+  (backdrop-filter: blur(16px)) or
+  (-webkit-backdrop-filter: blur(16px))
+) {
+  .org-glass {
+    background: var(--kit-glass);
+
+    backdrop-filter:
+      blur(16px) saturate(120%);
+
+    -webkit-backdrop-filter:
+      blur(16px) saturate(120%);
+  }
+}
+
+
+/* ==========================================================
+   19. DIVIDERS
+========================================================== */
+
+.org-main :where(
+  hr,
+  .org-divider
+) {
+  height: 1px;
+
+  border: 0;
+
+  background: var(--kit-divider);
+}
+
+
+/* ==========================================================
+   20. TEXT SELECTION
+========================================================== */
+
+.org-main ::selection,
+.org-topbar ::selection {
+  background: var(--kit-accent-soft);
+
+  color: var(--kit-accent-foreground);
+}
+
+
+/* ==========================================================
+   21. KEYBOARD ACCESSIBILITY
+========================================================== */
+
+.org-main :is(
+  button,
+  a
+):focus-visible,
+.org-topbar :is(
+  button,
+  a
+):focus-visible {
+  outline:
+    2px solid var(--kit-accent);
+
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   22. PREMIUM ADAPTIVE SCROLLBAR
+========================================================== */
+
+.org-main,
+.org-main *,
+.org-content {
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--kit-scrollbar)
+    transparent;
+}
+
+.org-main::-webkit-scrollbar,
+.org-main *::-webkit-scrollbar,
+.org-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.org-main::-webkit-scrollbar-track,
+.org-main *::-webkit-scrollbar-track,
+.org-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.org-main::-webkit-scrollbar-thumb,
+.org-main *::-webkit-scrollbar-thumb,
+.org-content::-webkit-scrollbar-thumb {
+  background: var(--kit-scrollbar);
+
+  border-radius: 12px;
+}
+
+.org-main::-webkit-scrollbar-thumb:hover,
+.org-main *::-webkit-scrollbar-thumb:hover,
+.org-content::-webkit-scrollbar-thumb:hover {
+  background: var(--kit-scrollbar-hover);
+}
+
+
+/* ==========================================================
+   23. THEME-AWARE NATIVE CONTROLS
+========================================================== */
+
+.org-main,
+.org-topbar {
+  color-scheme: light;
+}
+
+:root[data-organizer-theme="light"]
+:is(
+  .org-main,
+  .org-topbar
+) {
+  color-scheme: light;
+}
+
+:root[data-organizer-theme="dark"]
+:is(
+  .org-main,
+  .org-topbar
+) {
+  color-scheme: dark;
+}
+
+.org-sidebar {
+  color-scheme: dark;
+}
+
+
+/* ==========================================================
+   24. AI STUDIO THEME INTEGRATION
+
+   Color adjustments only.
+
+   Does not modify the existing AI Studio dimensions,
+   caption scrolling, responsive behavior, or neural
+   orb animations.
+========================================================== */
+
+.org-main .org-ai-studio {
+  --ais-elevated-start:
+    var(--kit-elevated-start);
+
+  --ais-elevated-end:
+    var(--kit-elevated-end);
+
+  --ais-elevated-border:
+    var(--kit-elevated-border);
+
+  --ais-highlight:
+    var(--kit-highlight);
+
+  --ais-ambient:
+    var(--kit-ambient);
+
+  --ais-card-shadow:
+    var(--kit-card-shadow);
+
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+
+  border-color: var(--kit-elevated-border);
+
+  box-shadow: var(--kit-card-shadow);
+}
+
+
+/* AI caption surface */
+
+.org-main
+.org-ai-studio
+.ais-caption-card {
+  background:
+    linear-gradient(
+      145deg,
+      var(--kit-elevated-start),
+      var(--kit-elevated-end)
+    );
+
+  border-color: var(--kit-elevated-border);
+
+  box-shadow:
+    inset 0 1px 0 var(--kit-highlight);
+}
+
+
+/* User promotional message */
+
+.org-main
+.org-ai-studio
+.ais-user-message {
+  background: var(--kit-accent-soft);
+
+  color: var(--kit-text);
+
+  border-color: var(--kit-accent-border);
+}
+
+
+/* AI response icon */
+
+.org-main
+.org-ai-studio
+.ais-message-avatar {
+  background: var(--kit-icon-background);
+
+  color: var(--kit-icon-color);
+
+  border-color: var(--kit-icon-border);
+}
+
+
+/* Task suggestion buttons */
+
+.org-main
+.org-ai-studio
+.ais-suggestions button {
+  background: var(--kit-surface-secondary);
+
+  color: var(--kit-text-secondary);
+
+  border-color: var(--kit-border);
+}
+
+.org-main
+.org-ai-studio
+.ais-suggestions button:hover:not(:disabled) {
+  background: var(--kit-accent-soft);
+
+  color: var(--kit-accent-foreground);
+
+  border-color: var(--kit-accent-border);
+}
+
+
+/* Promotional instructions */
+
+.org-main
+.org-ai-studio
+.ais-composer {
+  background: var(--kit-input-background);
+
+  border-color: var(--kit-input-border);
+}
+
+.org-main
+.org-ai-studio
+.ais-composer:focus-within {
+  border-color: var(--kit-accent);
+
+  box-shadow:
+    0 0 0 3px var(--kit-focus);
+}
+
+
+/* Event selector */
+
+.org-main
+.org-ai-studio
+.ais-select {
+  background: var(--kit-surface-secondary);
+
+  border-color: var(--kit-border);
+}
+
+
+/* Send button */
+
+.org-main
+.org-ai-studio
+.ais-send {
+  background: var(--kit-metallic-gradient);
+
+  color: var(--kit-accent-text);
+
+  border-color:
+    rgba(255, 165, 110, 0.30);
+
+  box-shadow: var(--kit-accent-shadow);
+}
+
+.org-main
+.org-ai-studio
+.ais-send:disabled {
+  box-shadow: none;
+}
+
+
+/* Facebook preview panel */
+
+.org-main
+.org-ai-studio
+.ais-preview {
+  background: var(--kit-surface-secondary);
+
+  border-color: var(--kit-elevated-border);
+
+  box-shadow:
+    inset 0 1px 0 var(--kit-highlight);
+}
+
+.org-main
+.org-ai-studio
+.ais-facebook-post {
+  background: var(--kit-surface);
+
+  border-color: var(--kit-border);
+}
+
+
+/* Poster placeholder */
+
+.org-main
+.org-ai-studio
+.ais-poster-empty {
+  background:
+    linear-gradient(
+      145deg,
+      var(--kit-surface-secondary),
+      var(--kit-accent-soft)
+    );
+
+  color: var(--kit-accent-foreground);
+
+  border-color: var(--kit-border-strong);
+}
+
+
+/* ==========================================================
+   25. AI STUDIO FORM COMPATIBILITY
+========================================================== */
+
+.org-main
+.org-ai-studio
+:is(
+  .ais-composer textarea,
+  .ais-caption-editor
+) {
+  background: transparent;
+
+  border: 0;
+
+  color: var(--kit-text);
+
+  box-shadow: none;
+}
+
+.org-main
+.org-ai-studio
+:is(
+  .ais-composer textarea,
+  .ais-caption-editor
+):focus {
+  background: transparent;
+
+  border: 0;
+
+  outline: none;
+
+  box-shadow: none;
+}
+
+.org-main
+.org-ai-studio
+:is(
+  .ais-composer textarea,
+  .ais-caption-editor
+):disabled {
+  background: transparent;
+
+  color: var(--kit-text-muted);
+}
+
+
+/* Select inside the AI composer */
+
+.org-main
+.org-ai-studio
+.ais-select select {
+  background: transparent;
+
+  border: 0;
+
+  color: var(--kit-text);
+
+  box-shadow: none;
+}
+
+.org-main
+.org-ai-studio
+.ais-select select:focus {
+  background: transparent;
+
+  border: 0;
+
+  outline: none;
+
+  box-shadow: none;
+}
+
+.org-main
+.org-ai-studio
+.ais-select select option {
+  background: var(--kit-surface);
+
+  color: var(--kit-text);
+}
+
+.org-main
+.org-ai-studio
+input[type="file"][hidden] {
+  display: none;
+}
+
+
+/* ==========================================================
+   26. EVENT PROMOTION THEME INTEGRATION
+
+   Connects Event Promotion to the unified palette.
+   Preserves its current compact layout.
+========================================================== */
+
+.org-main .org-event-promotion {
+  --ep-elevated-start:
+    var(--kit-elevated-start);
+
+  --ep-elevated-end:
+    var(--kit-elevated-end);
+
+  --ep-elevated-border:
+    var(--kit-elevated-border);
+
+  --ep-highlight:
+    var(--kit-highlight);
+
+  --ep-ambient:
+    var(--kit-ambient);
+
+  --ep-shadow:
+    var(--kit-card-shadow);
+}
+
+
+/* Promotional draft */
+
+.org-main
+.org-event-promotion
+.ep-draft-status {
+  background: var(--kit-surface);
+
+  border-color: var(--kit-elevated-border);
+
+  box-shadow: var(--kit-card-shadow);
+}
+
+.org-main
+.org-event-promotion
+.ep-draft-icon {
+  background: var(--kit-icon-background);
+
+  color: var(--kit-icon-color);
+
+  border-color: var(--kit-icon-border);
+}
+
+
+/* ==========================================================
+   27. REDUCED MOTION ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kit-transition: none;
+
+    --kit-transition-fast: 0.01ms;
+
+    --kit-transition-normal: 0.01ms;
+
+    --kit-transition-slow: 0.01ms;
+  }
+
+  .org-dashboard,
+  .org-main *,
+  .org-topbar * {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================
+   END OF KITAKIT UNIFIED DESIGN SYSTEM
+========================================================== */

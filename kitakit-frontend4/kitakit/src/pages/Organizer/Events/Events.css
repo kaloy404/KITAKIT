@@ -1,0 +1,2409 @@
+/* ==========================================================
+   KITAKIT — EVENTS WORKSPACE
+
+   Editorial event collection
+   Warm neutrals / Espresso / Burnt Orange
+========================================================== */
+
+
+/* ==========================================================
+   01. LIGHT THEME
+========================================================== */
+
+.org-events-page {
+
+  /* GENERAL COLORS */
+
+  --ev-background: #f7f6f3;
+  --ev-surface: #ffffff;
+  --ev-secondary: #f2efeb;
+  --ev-hover: #f5f2ee;
+
+  --ev-text: #25211d;
+  --ev-secondary-text: #625b53;
+  --ev-muted: #81776d;
+
+  --ev-border: #e4dfd8;
+  --ev-border-strong: #cbc1b5;
+  --ev-divider: #e8e3dd;
+
+  /* BRAND */
+
+  --ev-accent: #ea580c;
+  --ev-accent-hover: #c2410c;
+  --ev-accent-text: #b84212;
+  --ev-accent-soft: #fff0e5;
+  --ev-accent-border: #f3d2bc;
+
+  --ev-button-text: #ffffff;
+
+  /* EVENT STATUS */
+
+  --ev-draft: #78716c;
+  --ev-draft-bg: #efebe6;
+
+  --ev-upcoming: #c2410c;
+  --ev-upcoming-bg: #fff0e5;
+
+  --ev-ongoing: #1d4ed8;
+  --ev-ongoing-bg: #eaf1ff;
+
+  --ev-completed: #15803d;
+  --ev-completed-bg: #e7f5ec;
+
+  --ev-cancelled: #b91c1c;
+  --ev-cancelled-bg: #fce8e8;
+
+  /* PROGRESS */
+
+  --ev-progress-start: #c2410c;
+  --ev-progress-end: #f97316;
+  --ev-progress-track: #e8e0d6;
+
+  /* INPUTS */
+
+  --ev-input-background: #ffffff;
+  --ev-focus: rgba(234, 88, 12, 0.12);
+
+  /* SHADOW */
+
+  --ev-dropdown-shadow:
+    0 4px 10px rgba(32, 25, 18, 0.045),
+    0 18px 35px rgba(32, 25, 18, 0.10);
+
+  /* LAYOUT */
+
+  --ev-radius: 8px;
+  --ev-button-radius: 7px;
+  --ev-gap: 24px;
+  --ev-card-gap: 12px;
+
+  --ev-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ev-transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+
+  /* FOUNDATION */
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--ev-gap);
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--ev-text);
+
+  font-family: "Inter Variable", "Inter", sans-serif;
+
+  container-name: events-page;
+  container-type: inline-size;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  transition: var(--ev-transition);
+}
+
+
+/* ==========================================================
+   02. DARK THEME
+========================================================== */
+
+:root[data-organizer-theme="dark"]
+.org-events-page {
+
+  --ev-background: #141210;
+  --ev-surface: #1c1916;
+  --ev-secondary: #24201c;
+  --ev-hover: #2b251f;
+
+  --ev-text: #f5f0e9;
+  --ev-secondary-text: #d0c5b9;
+  --ev-muted: #aa9c8e;
+
+  --ev-border: #39332d;
+  --ev-border-strong: #55483d;
+  --ev-divider: #342e28;
+
+  /* BRAND */
+
+  --ev-accent: #e85d19;
+  --ev-accent-hover: #f97316;
+  --ev-accent-text: #ff9a59;
+  --ev-accent-soft: #38271c;
+  --ev-accent-border: #5d3923;
+
+  --ev-button-text: #1f130c;
+
+  /* EVENT STATUS */
+
+  --ev-draft: #b5aaa0;
+  --ev-draft-bg: #332d27;
+
+  --ev-upcoming: #fb923c;
+  --ev-upcoming-bg: #40291b;
+
+  --ev-ongoing: #60a5fa;
+  --ev-ongoing-bg: #202d44;
+
+  --ev-completed: #4ade80;
+  --ev-completed-bg: #1b3528;
+
+  --ev-cancelled: #f87171;
+  --ev-cancelled-bg: #3d2527;
+
+  /* PROGRESS */
+
+  --ev-progress-start: #ea580c;
+  --ev-progress-end: #ff8533;
+  --ev-progress-track: #49382c;
+
+  /* INPUTS */
+
+  --ev-input-background: #1c1916;
+  --ev-focus: rgba(255, 133, 51, 0.14);
+
+  --ev-dropdown-shadow:
+    0 6px 15px rgba(0, 0, 0, 0.20),
+    0 20px 40px rgba(0, 0, 0, 0.30);
+}
+
+
+/* ==========================================================
+   03. COMPONENT RESET
+========================================================== */
+
+.org-events-page *,
+.org-events-page *::before,
+.org-events-page *::after {
+  box-sizing: border-box;
+}
+
+.org-events-page :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.org-events-page :is(button, input, select) {
+  font-family: inherit;
+}
+
+.org-events-page button {
+  cursor: pointer;
+}
+
+.org-events-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.org-events-page button svg {
+  flex-shrink: 0;
+}
+
+.org-events-page
+:is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--ev-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   04. PAGE HEADER
+========================================================== */
+
+.org-events-page .ev-page-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 3px 0;
+}
+
+.org-events-page .ev-page-heading {
+  min-width: 0;
+}
+
+.org-events-page .ev-page-heading h1 {
+  color: var(--ev-text);
+
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 650;
+
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+.org-events-page .ev-page-heading p {
+  margin-top: 7px;
+
+  color: var(--ev-muted);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   05. SHARED BUTTONS
+========================================================== */
+
+.org-events-page
+:is(
+  .ev-primary-button,
+  .ev-secondary-button
+) {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 38px;
+
+  padding: 9px 14px;
+
+  border-radius: var(--ev-button-radius);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition:
+    var(--ev-transition),
+    transform 200ms var(--ev-ease);
+}
+
+.org-events-page .ev-primary-button {
+  background: var(--ev-accent);
+
+  border: 1px solid transparent;
+
+  color: var(--ev-button-text);
+}
+
+.org-events-page .ev-secondary-button {
+  background: var(--ev-surface);
+
+  border: 1px solid var(--ev-border);
+
+  color: var(--ev-secondary-text);
+}
+
+.org-events-page .ev-create-button {
+  min-height: 40px;
+
+  padding: 10px 17px;
+
+  flex-shrink: 0;
+}
+
+.org-events-page .ev-icon-button {
+  display: grid;
+
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 5px;
+
+  color: var(--ev-muted);
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page .ev-secondary-button.is-active {
+  background: var(--ev-accent-soft);
+
+  border-color: var(--ev-accent-border);
+
+  color: var(--ev-accent-text);
+}
+
+
+/* ==========================================================
+   06. STATUS TABS
+
+   Underline navigation rather than card-like filters.
+========================================================== */
+
+.org-events-page .ev-status-tabs {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+
+  min-width: 0;
+
+  margin-top: -4px;
+
+  border-bottom: 1px solid var(--ev-divider);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+}
+
+.org-events-page
+.ev-status-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.org-events-page .ev-status-tab {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding: 8px 1px 13px;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--ev-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition: color 200ms ease;
+}
+
+.org-events-page .ev-status-tab > span {
+  color: var(--ev-muted);
+
+  font-size: 10px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-events-page .ev-status-tab.is-active {
+  color: var(--ev-text);
+
+  font-weight: 650;
+}
+
+.org-events-page
+.ev-status-tab.is-active > span {
+  color: var(--ev-accent-text);
+}
+
+.org-events-page .ev-status-tab > i {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 2px;
+
+  background: var(--ev-accent);
+
+  border-radius: 2px 2px 0 0;
+}
+
+
+/* ==========================================================
+   07. TOOLBAR
+========================================================== */
+
+.org-events-page .ev-toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  margin-top: -7px;
+}
+
+
+/* SEARCH */
+
+.org-events-page .ev-search {
+  display: flex;
+
+  align-items: center;
+
+  flex: 1;
+
+  gap: 9px;
+
+  min-width: 0;
+  max-width: 360px;
+
+  min-height: 39px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-button-radius);
+
+  background: var(--ev-input-background);
+
+  color: var(--ev-muted);
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page .ev-search > svg {
+  flex-shrink: 0;
+}
+
+.org-events-page .ev-search:focus-within {
+  border-color: var(--ev-accent);
+
+  box-shadow:
+    0 0 0 3px var(--ev-focus);
+}
+
+.org-events-page .ev-search input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 10px 0;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: var(--ev-text);
+
+  font-size: 12px;
+}
+
+.org-events-page .ev-search input:focus {
+  outline: none;
+
+  box-shadow: none;
+}
+
+.org-events-page .ev-search input::placeholder {
+  color: var(--ev-muted);
+
+  opacity: 1;
+}
+
+.org-events-page
+.ev-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.org-events-page .ev-search-clear {
+  display: grid;
+
+  place-items: center;
+
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: var(--ev-muted);
+}
+
+
+/* TOOLBAR ACTIONS */
+
+.org-events-page .ev-toolbar-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+
+/* SORT CONTROL */
+
+.org-events-page .ev-sort {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 38px;
+
+  padding: 0 11px;
+
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-button-radius);
+
+  background: var(--ev-surface);
+
+  color: var(--ev-secondary-text);
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page .ev-sort select {
+  appearance: none;
+
+  min-width: 0;
+
+  padding: 9px 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--ev-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.org-events-page .ev-sort > svg {
+  flex-shrink: 0;
+
+  pointer-events: none;
+}
+
+.org-events-page .ev-sort select option {
+  background: var(--ev-surface);
+
+  color: var(--ev-text);
+}
+
+
+/* ==========================================================
+   08. GRID / LIST SWITCH
+========================================================== */
+
+.org-events-page .ev-view-switch {
+  display: flex;
+
+  align-items: center;
+
+  gap: 2px;
+
+  padding: 3px;
+
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-button-radius);
+
+  background: var(--ev-surface);
+}
+
+.org-events-page .ev-view-switch button {
+  display: grid;
+
+  place-items: center;
+
+  width: 31px;
+  height: 30px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 4px;
+
+  background: transparent;
+
+  color: var(--ev-muted);
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page
+.ev-view-switch button.is-active {
+  background: var(--ev-secondary);
+
+  color: var(--ev-text);
+}
+
+
+/* ==========================================================
+   09. FILTER POPOVER
+========================================================== */
+
+.org-events-page .ev-filter-wrapper {
+  position: relative;
+}
+
+.org-events-page .ev-filter-count {
+  display: grid;
+
+  place-items: center;
+
+  min-width: 17px;
+  height: 17px;
+
+  padding: 0 4px;
+
+  border-radius: 4px;
+
+  background: var(--ev-accent-soft);
+
+  color: var(--ev-accent-text);
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.org-events-page .ev-filter-panel {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  width: 275px;
+
+  padding: 17px;
+
+  background: var(--ev-surface);
+
+  border: 1px solid var(--ev-border);
+  border-radius: 10px;
+
+  box-shadow: var(--ev-dropdown-shadow);
+
+  z-index: 40;
+
+  transform-origin: top right;
+}
+
+.org-events-page .ev-filter-heading {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.org-events-page .ev-filter-heading > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.org-events-page .ev-filter-heading strong {
+  color: var(--ev-text);
+
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.org-events-page .ev-filter-heading small {
+  color: var(--ev-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.org-events-page .ev-filter-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.org-events-page .ev-filter-field > label {
+  color: var(--ev-secondary-text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* FILTER SELECT */
+
+.org-events-page .ev-select-wrapper {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+}
+
+.org-events-page .ev-select-wrapper select {
+  appearance: none;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 37px;
+
+  padding: 9px 30px 9px 11px;
+
+  background: var(--ev-input-background);
+
+  color: var(--ev-text);
+
+  border: 1px solid var(--ev-border);
+  border-radius: 6px;
+
+  font-size: 12px;
+}
+
+.org-events-page .ev-select-wrapper > svg {
+  position: absolute;
+
+  right: 10px;
+
+  color: var(--ev-muted);
+
+  pointer-events: none;
+}
+
+.org-events-page
+.ev-select-wrapper select option {
+  background: var(--ev-surface);
+
+  color: var(--ev-text);
+}
+
+
+/* FILTER OPTIONS */
+
+.org-events-page .ev-filter-options {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.org-events-page .ev-filter-option {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 100%;
+  min-height: 34px;
+
+  padding: 8px 10px;
+
+  border: none;
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: var(--ev-secondary-text);
+
+  font-size: 12px;
+
+  text-align: left;
+}
+
+.org-events-page .ev-filter-option.is-selected {
+  background: var(--ev-accent-soft);
+
+  color: var(--ev-accent-text);
+}
+
+.org-events-page .ev-filter-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding-top: 13px;
+
+  border-top: 1px solid var(--ev-divider);
+}
+
+.org-events-page .ev-reset-button {
+  padding: 5px 0;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--ev-muted);
+
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.org-events-page
+.ev-filter-footer .ev-primary-button {
+  min-height: 32px;
+
+  padding: 7px 13px;
+
+  font-size: 11px;
+}
+
+
+/* ==========================================================
+   10. ACTIVE FILTERS
+========================================================== */
+
+.org-events-page .ev-active-filters {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: -12px;
+}
+
+.org-events-page .ev-active-filters button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 5px 9px;
+
+  background: var(--ev-accent-soft);
+
+  border: 1px solid var(--ev-accent-border);
+  border-radius: 5px;
+
+  color: var(--ev-accent-text);
+
+  font-size: 11px;
+}
+
+.org-events-page
+.ev-active-filters .ev-clear-filters {
+  border-color: transparent;
+
+  background: transparent;
+
+  color: var(--ev-muted);
+}
+
+
+/* ==========================================================
+   11. COLLECTION HEADING
+========================================================== */
+
+.org-events-page .ev-collection-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: -5px;
+  margin-bottom: -8px;
+
+  color: var(--ev-muted);
+
+  font-size: 11px;
+}
+
+.org-events-page
+.ev-collection-heading strong {
+  color: var(--ev-text);
+
+  font-weight: 650;
+}
+
+.org-events-page .ev-collection-label {
+  font-size: 11px;
+}
+
+
+/* ==========================================================
+   12. EDITORIAL EVENT COLLECTION
+========================================================== */
+
+.org-events-page .ev-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  column-gap: 24px;
+  row-gap: 32px;
+
+  min-width: 0;
+
+  align-items: start;
+}
+
+.org-events-page .ev-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--ev-card-gap);
+
+  min-width: 0;
+
+  padding-bottom: 4px;
+
+  background: transparent;
+}
+
+
+/* ==========================================================
+   13. EVENT POSTERS
+========================================================== */
+
+.org-events-page .ev-poster-button {
+  display: block;
+
+  width: 100%;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: var(--ev-radius);
+
+  text-align: left;
+}
+
+.org-events-page .ev-poster {
+  position: relative;
+
+  display: flex;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  border-radius: var(--ev-radius);
+
+  overflow: hidden;
+
+  background: var(--ev-secondary);
+
+  color: var(--ev-text);
+}
+
+.org-events-page .ev-poster img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 450ms var(--ev-ease);
+}
+
+
+/* ==========================================================
+   14. TYPOGRAPHIC POSTER PLACEHOLDERS
+
+   These are fallback layouts, not actual event artwork.
+========================================================== */
+
+.org-events-page .ev-poster {
+  --poster-background: #d5c2ad;
+  --poster-text: #382c21;
+}
+
+.org-events-page .ev-poster-technology {
+  --poster-background: #cdd7cf;
+  --poster-text: #243b32;
+}
+
+.org-events-page .ev-poster-creative {
+  --poster-background: #dca868;
+  --poster-text: #40281e;
+}
+
+.org-events-page .ev-poster-education {
+  --poster-background: #263e6e;
+  --poster-text: #f0eee5;
+}
+
+.org-events-page .ev-poster-networking {
+  --poster-background: #a9b19a;
+  --poster-text: #283125;
+}
+
+.org-events-page .ev-poster-placeholder {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+
+  padding: 17px;
+
+  background: var(--poster-background);
+
+  color: var(--poster-text);
+
+  overflow: hidden;
+}
+
+.org-events-page .ev-poster-top,
+.org-events-page .ev-poster-bottom {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  color: var(--poster-text);
+
+  font-size: 9px;
+  font-weight: 550;
+
+  line-height: 1.4;
+}
+
+.org-events-page .ev-poster-top {
+  text-transform: uppercase;
+
+  letter-spacing: 0.065em;
+}
+
+.org-events-page
+.ev-poster-top > span:last-child {
+  flex-shrink: 0;
+
+  font-size: 9px;
+  font-weight: 750;
+
+  letter-spacing: -0.02em;
+}
+
+.org-events-page .ev-poster-heading {
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+}
+
+.org-events-page .ev-poster-heading h3 {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  overflow: hidden;
+
+  color: var(--poster-text);
+
+  font-size: clamp(19px, 2.2vw, 31px);
+  font-weight: 750;
+
+  line-height: 1.05;
+
+  letter-spacing: -0.055em;
+
+  overflow-wrap: anywhere;
+}
+
+.org-events-page .ev-poster-bottom {
+  border-top: 1px solid currentColor;
+
+  padding-top: 9px;
+
+  font-size: 10px;
+}
+
+.org-events-page .ev-poster-bottom svg {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   15. CARD STATUS AND INFORMATION
+========================================================== */
+
+.org-events-page .ev-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-height: 24px;
+}
+
+.org-events-page .ev-card-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+
+  margin-top: -5px;
+}
+
+.org-events-page .ev-card-title {
+  display: block;
+
+  width: 100%;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--ev-text);
+
+  font-size: 16px;
+  font-weight: 650;
+
+  line-height: 1.45;
+
+  letter-spacing: -0.025em;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+  transition: color 200ms ease;
+}
+
+.org-events-page .ev-card-category {
+  color: var(--ev-muted);
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+
+/* ==========================================================
+   16. EVENT DETAILS
+========================================================== */
+
+.org-events-page .ev-card-details {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.org-events-page .ev-card-details > span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  color: var(--ev-secondary-text);
+
+  font-size: 12px;
+
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+.org-events-page .ev-card-details svg {
+  flex-shrink: 0;
+
+  color: var(--ev-muted);
+}
+
+
+/* ==========================================================
+   17. SHARED EVENT STATUS COLORS
+========================================================== */
+
+.org-events-page .ev-status {
+  --status-text: var(--ev-draft);
+  --status-background: var(--ev-draft-bg);
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  width: fit-content;
+
+  padding: 4px 7px;
+
+  border-radius: 4px;
+
+  background: var(--status-background);
+
+  color: var(--status-text);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  line-height: 1.45;
+
+  white-space: nowrap;
+}
+
+.org-events-page .ev-status i {
+  display: inline-block;
+
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  background: currentColor;
+
+  border-radius: 50%;
+}
+
+.org-events-page .ev-status-upcoming {
+  --status-text: var(--ev-upcoming);
+  --status-background: var(--ev-upcoming-bg);
+}
+
+.org-events-page .ev-status-ongoing {
+  --status-text: var(--ev-ongoing);
+  --status-background: var(--ev-ongoing-bg);
+}
+
+.org-events-page .ev-status-completed {
+  --status-text: var(--ev-completed);
+  --status-background: var(--ev-completed-bg);
+}
+
+.org-events-page .ev-status-cancelled {
+  --status-text: var(--ev-cancelled);
+  --status-background: var(--ev-cancelled-bg);
+}
+
+
+/* ==========================================================
+   18. REGISTRATION CAPACITY
+========================================================== */
+
+.org-events-page .ev-capacity {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding-top: 2px;
+}
+
+.org-events-page .ev-capacity-information {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: var(--ev-muted);
+
+  font-size: 11px;
+}
+
+.org-events-page
+.ev-capacity-information strong {
+  color: var(--ev-text);
+
+  font-size: 11px;
+  font-weight: 650;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.org-events-page
+.ev-capacity-information small {
+  color: var(--ev-muted);
+
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.org-events-page .ev-capacity-track {
+  width: 100%;
+
+  height: 4px;
+
+  border-radius: 3px;
+
+  background: var(--ev-progress-track);
+
+  overflow: hidden;
+}
+
+.org-events-page .ev-capacity-fill {
+  height: 100%;
+
+  max-width: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--ev-progress-start),
+      var(--ev-progress-end)
+    );
+}
+
+
+/* ==========================================================
+   19. EVENT CARD FOOTER
+========================================================== */
+
+.org-events-page .ev-card-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding-top: 11px;
+
+  border-top: 1px solid var(--ev-divider);
+}
+
+.org-events-page .ev-event-type {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--ev-muted);
+
+  font-size: 11px;
+}
+
+.org-events-page .ev-manage-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 3px 0;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--ev-secondary-text);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: color 200ms ease;
+}
+
+.org-events-page .ev-manage-button svg {
+  transition:
+    transform 220ms var(--ev-ease);
+}
+
+
+/* ==========================================================
+   20. CONTEXT MENU
+========================================================== */
+
+.org-events-page .ev-menu {
+  position: relative;
+
+  flex-shrink: 0;
+}
+
+.org-events-page .ev-menu-trigger {
+  display: grid;
+
+  place-items: center;
+
+  width: 29px;
+  height: 29px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 5px;
+
+  color: var(--ev-muted);
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page
+.ev-menu-trigger.is-active {
+  background: var(--ev-secondary);
+
+  color: var(--ev-text);
+}
+
+.org-events-page .ev-menu-dropdown {
+  position: absolute;
+
+  top: calc(100% + 5px);
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  width: 210px;
+
+  padding: 5px;
+
+  border: 1px solid var(--ev-border);
+  border-radius: 8px;
+
+  background: var(--ev-surface);
+
+  box-shadow: var(--ev-dropdown-shadow);
+
+  transform-origin: top right;
+
+  z-index: 30;
+}
+
+.org-events-page .ev-menu-dropdown button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  width: 100%;
+  min-height: 35px;
+
+  padding: 8px 9px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: transparent;
+
+  color: var(--ev-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  text-align: left;
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page .ev-menu-dropdown button svg {
+  color: var(--ev-muted);
+}
+
+.org-events-page .ev-menu-divider {
+  height: 1px;
+
+  margin: 3px 4px;
+
+  background: var(--ev-divider);
+}
+
+.org-events-page
+.ev-menu-dropdown .ev-menu-danger {
+  color: var(--ev-cancelled);
+}
+
+.org-events-page
+.ev-menu-dropdown .ev-menu-danger svg {
+  color: var(--ev-cancelled);
+}
+
+
+/* ==========================================================
+   21. EVENT LIST VIEW
+========================================================== */
+
+.org-events-page .ev-table-container {
+  width: 100%;
+
+  min-width: 0;
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  /* Additional space for the last row's context menu. */
+
+  padding-bottom: 8px;
+
+  border-radius: var(--ev-radius);
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--ev-border-strong)
+    transparent;
+
+  overscroll-behavior-x: contain;
+}
+
+.org-events-page .ev-table {
+  width: 100%;
+
+  min-width: 850px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  text-align: left;
+
+  color: var(--ev-secondary-text);
+}
+
+.org-events-page .ev-table th {
+  padding: 12px 14px;
+
+  background: var(--ev-secondary);
+
+  color: var(--ev-muted);
+
+  border-top: 1px solid var(--ev-border);
+  border-bottom: 1px solid var(--ev-border);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.org-events-page
+.ev-table th:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.org-events-page
+.ev-table th:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.org-events-page .ev-table td {
+  padding: 16px 14px;
+
+  border-bottom: 1px solid var(--ev-divider);
+
+  color: var(--ev-secondary-text);
+
+  font-size: 12px;
+
+  vertical-align: middle;
+
+  transition: var(--ev-transition);
+}
+
+.org-events-page
+.ev-table th:nth-child(1) {
+  min-width: 250px;
+}
+
+.org-events-page
+.ev-table th:nth-child(3) {
+  min-width: 150px;
+}
+
+.org-events-page .ev-table-event {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.org-events-page .ev-poster.is-compact {
+  width: 48px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 6px;
+
+  background: var(--poster-background);
+
+  color: var(--poster-text);
+
+  aspect-ratio: auto;
+}
+
+.org-events-page .ev-table-event-name {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.org-events-page .ev-table-event-name button {
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  color: var(--ev-text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.4;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+.org-events-page .ev-table-event-name small {
+  color: var(--ev-muted);
+
+  font-size: 10px;
+}
+
+.org-events-page .ev-table-date {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.org-events-page .ev-table-date strong {
+  color: var(--ev-secondary-text);
+
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.org-events-page .ev-table-date small {
+  color: var(--ev-muted);
+
+  font-size: 10px;
+}
+
+.org-events-page
+.ev-table .ev-capacity-information > span {
+  display: none;
+}
+
+.org-events-page
+.ev-table .ev-capacity-track {
+  max-width: 150px;
+}
+
+.org-events-page .ev-table-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+}
+
+.org-events-page .ev-table-open {
+  display: grid;
+
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 5px;
+
+  color: var(--ev-muted);
+
+  transition: var(--ev-transition);
+}
+
+
+/* Open the final row's menu upward to reduce clipping. */
+
+.org-events-page
+.ev-table tbody tr:last-child
+.ev-menu-dropdown {
+  top: auto;
+
+  bottom: calc(100% + 5px);
+
+  transform-origin: bottom right;
+}
+
+
+/* ==========================================================
+   22. EMPTY STATE
+========================================================== */
+
+.org-events-page .ev-empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 340px;
+
+  padding: 30px 20px;
+
+  text-align: center;
+}
+
+.org-events-page .ev-empty-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid var(--ev-border);
+  border-radius: 10px;
+
+  background: var(--ev-secondary);
+
+  color: var(--ev-muted);
+}
+
+.org-events-page .ev-empty h3 {
+  color: var(--ev-text);
+
+  font-size: 16px;
+  font-weight: 650;
+
+  letter-spacing: -0.025em;
+}
+
+.org-events-page .ev-empty p {
+  max-width: 310px;
+
+  color: var(--ev-muted);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+.org-events-page
+.ev-empty .ev-primary-button {
+  margin-top: 5px;
+}
+
+
+/* ==========================================================
+   23. PAGE FOOTER
+========================================================== */
+
+.org-events-page .ev-page-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 12px;
+
+  padding: 16px 0 8px;
+
+  border-top: 1px solid var(--ev-divider);
+
+  color: var(--ev-muted);
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+
+/* ==========================================================
+   24. FEEDBACK MESSAGE
+========================================================== */
+
+.org-events-page .ev-message {
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  width: max-content;
+
+  max-width: min(390px, calc(100vw - 32px));
+
+  padding: 13px 15px;
+
+  background: #2a211a;
+
+  color: #f5eadf;
+
+  border: 1px solid #5a4433;
+  border-radius: 9px;
+
+  box-shadow: var(--ev-dropdown-shadow);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  z-index: 150;
+}
+
+.org-events-page .ev-message button {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  color: #c2ad9a;
+}
+
+
+/* ==========================================================
+   25. PURPOSEFUL HOVER INTERACTIONS
+========================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .org-events-page
+  .ev-primary-button:hover:not(:disabled) {
+    background: var(--ev-accent-hover);
+  }
+
+  .org-events-page
+  .ev-secondary-button:hover {
+    background: var(--ev-hover);
+
+    border-color: var(--ev-border-strong);
+
+    color: var(--ev-text);
+  }
+
+  .org-events-page
+  :is(
+    .ev-icon-button,
+    .ev-search-clear,
+    .ev-menu-trigger,
+    .ev-table-open
+  ):hover {
+    background: var(--ev-secondary);
+
+    color: var(--ev-text);
+  }
+
+  .org-events-page .ev-status-tab:hover {
+    color: var(--ev-text);
+  }
+
+  .org-events-page
+  .ev-poster-button:hover img {
+    transform: scale(1.035);
+  }
+
+  .org-events-page .ev-card-title:hover {
+    color: var(--ev-accent-text);
+  }
+
+  .org-events-page .ev-manage-button:hover {
+    color: var(--ev-accent-text);
+  }
+
+  .org-events-page
+  .ev-manage-button:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .org-events-page
+  .ev-menu-dropdown button:hover {
+    background: var(--ev-hover);
+
+    color: var(--ev-text);
+  }
+
+  .org-events-page
+  .ev-menu-dropdown .ev-menu-danger:hover {
+    background: var(--ev-cancelled-bg);
+
+    color: var(--ev-cancelled);
+  }
+
+  .org-events-page .ev-filter-option:hover {
+    background: var(--ev-hover);
+  }
+
+  .org-events-page
+  .ev-view-switch button:hover {
+    color: var(--ev-text);
+  }
+
+  .org-events-page
+  .ev-table tbody tr:hover td {
+    background: var(--ev-hover);
+  }
+
+  .org-events-page
+  .ev-table-event-name button:hover {
+    color: var(--ev-accent-text);
+  }
+}
+
+
+/* ==========================================================
+   26. TABLE KEYBOARD ACCESS
+========================================================== */
+
+.org-events-page .ev-table-container:focus-visible {
+  outline: 2px solid var(--ev-accent);
+
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   27. LARGE DESKTOP
+========================================================== */
+
+@container events-page (min-width: 1500px) {
+
+  .org-events-page .ev-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 30px 24px;
+  }
+}
+
+
+/* ==========================================================
+   28. SMALL LAPTOP
+========================================================== */
+
+@container events-page (max-width: 1100px) {
+
+  .org-events-page .ev-grid {
+    column-gap: 18px;
+    row-gap: 28px;
+  }
+
+  .org-events-page .ev-status-tabs {
+    gap: 20px;
+  }
+
+  .org-events-page .ev-poster-placeholder {
+    padding: 14px;
+  }
+
+  .org-events-page .ev-card-title {
+    font-size: 15px;
+  }
+}
+
+
+/* ==========================================================
+   29. TABLET
+========================================================== */
+
+@container events-page (max-width: 850px) {
+
+  .org-events-page .ev-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    column-gap: 20px;
+    row-gap: 28px;
+  }
+
+  .org-events-page .ev-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .org-events-page .ev-search {
+    max-width: none;
+  }
+
+  .org-events-page .ev-status-tabs {
+    gap: 18px;
+  }
+
+  .org-events-page .ev-card-title {
+    font-size: 15px;
+  }
+
+  .org-events-page .ev-poster-heading h3 {
+    font-size: clamp(20px, 3vw, 30px);
+  }
+}
+
+
+/* ==========================================================
+   30. SMALL TABLET
+========================================================== */
+
+@container events-page (max-width: 620px) {
+
+  .org-events-page .ev-toolbar {
+    align-items: stretch;
+
+    gap: 10px;
+  }
+
+  .org-events-page .ev-search {
+    flex: 1 1 100%;
+  }
+
+  .org-events-page .ev-toolbar-actions {
+    justify-content: space-between;
+
+    width: 100%;
+  }
+
+  .org-events-page .ev-sort {
+    flex: 1;
+
+    justify-content: space-between;
+  }
+
+  .org-events-page .ev-sort select {
+    flex: 1;
+  }
+
+  .org-events-page .ev-grid {
+    column-gap: 16px;
+  }
+
+  .org-events-page .ev-poster-placeholder {
+    padding: 12px;
+  }
+
+  .org-events-page .ev-poster-top,
+  .org-events-page .ev-poster-bottom {
+    font-size: 8px;
+  }
+
+  .org-events-page .ev-card-details > span {
+    font-size: 11px;
+  }
+
+  .org-events-page .ev-filter-panel {
+    right: -45px;
+  }
+}
+
+
+/* ==========================================================
+   31. MOBILE
+========================================================== */
+
+@container events-page (max-width: 480px) {
+
+  .org-events-page .ev-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    row-gap: 30px;
+  }
+
+  .org-events-page .ev-page-heading h1 {
+    font-size: 27px;
+  }
+
+  .org-events-page .ev-page-heading p {
+    font-size: 11px;
+  }
+
+  .org-events-page .ev-page-header {
+    gap: 12px;
+  }
+
+  .org-events-page .ev-create-button {
+    min-height: 39px;
+
+    padding: 9px 12px;
+
+    font-size: 11px;
+  }
+
+  .org-events-page .ev-status-tabs {
+    gap: 19px;
+  }
+
+  .org-events-page .ev-status-tab {
+    font-size: 11px;
+  }
+
+  .org-events-page .ev-poster-placeholder {
+    padding: 18px;
+  }
+
+  .org-events-page .ev-poster-heading h3 {
+    font-size: clamp(25px, 6vw, 35px);
+  }
+
+  .org-events-page .ev-poster-top,
+  .org-events-page .ev-poster-bottom {
+    font-size: 10px;
+  }
+
+  .org-events-page .ev-card-title {
+    font-size: 16px;
+  }
+
+  .org-events-page .ev-card {
+    gap: 11px;
+  }
+
+  .org-events-page .ev-collection-label {
+    display: none;
+  }
+
+  .org-events-page .ev-card-details > span {
+    font-size: 12px;
+  }
+
+  .org-events-page .ev-filter-panel {
+    width: min(275px, calc(100vw - 40px));
+  }
+
+  .org-events-page .ev-page-footer {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+}
+
+
+/* ==========================================================
+   32. EXTRA SMALL MOBILE
+========================================================== */
+
+@container events-page (max-width: 340px) {
+
+  .org-events-page .ev-page-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .org-events-page .ev-create-button {
+    width: 100%;
+  }
+
+  .org-events-page .ev-toolbar-actions {
+    flex-wrap: wrap;
+  }
+
+  .org-events-page .ev-sort {
+    flex-basis: 100%;
+  }
+
+  .org-events-page .ev-filter-wrapper {
+    flex: 1;
+  }
+
+  .org-events-page
+  .ev-filter-wrapper .ev-secondary-button {
+    width: 100%;
+  }
+
+  .org-events-page .ev-filter-panel {
+    right: auto;
+    left: 0;
+  }
+}
+
+
+/* ==========================================================
+   33. MOBILE PAGE SPACING
+========================================================== */
+
+@media (max-width: 640px) {
+
+  .org-events-page {
+    --ev-gap: 19px;
+  }
+
+  .org-events-page .ev-message {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+
+/* ==========================================================
+   34. RESPONSIVE FALLBACK
+========================================================== */
+
+@supports not (container-type: inline-size) {
+
+  @media (max-width: 1100px) {
+
+    .org-events-page .ev-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+
+    .org-events-page .ev-toolbar {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 600px) {
+
+    .org-events-page .ev-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .org-events-page .ev-search {
+      flex-basis: 100%;
+
+      max-width: none;
+    }
+
+    .org-events-page .ev-toolbar-actions {
+      width: 100%;
+
+      flex-wrap: wrap;
+    }
+  }
+}
+
+
+/* ==========================================================
+   35. REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .org-events-page,
+  .org-events-page *,
+  .org-events-page *::before,
+  .org-events-page *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .org-events-page
+  .ev-poster-button:hover img,
+
+  .org-events-page
+  .ev-manage-button:hover svg {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================
+   END OF KITAKIT EVENTS WORKSPACE
+========================================================== */
